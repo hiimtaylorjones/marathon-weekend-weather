@@ -71,3 +71,5 @@ npm run build
 - Save each day's forecast (for example in Vercel Blob) to show how the outlook moved.
 - Rebuild the 1950 to 2026 climate file from the script, and add a climate context view.
 - Update `TARGET.expectedOni` from CPC's outlook automatically.
+
+Hi.
