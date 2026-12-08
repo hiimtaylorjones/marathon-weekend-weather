@@ -20,7 +20,7 @@ export function ForecastPanel({ forecast }: { forecast: Forecast }) {
           <span className="pill">{forecast.status === "out-of-range" ? "Not in range yet" : "Unavailable"}</span>
           {forecast.status === "out-of-range"
             ? forecast.message
-            : "The National Weather Service forecast couldn't be loaded just now. The page tries again every few hours."}
+            : "The National Weather Service forecast couldn't be loaded just now. The page tries again shortly."}
         </p>
         <div className="cap" style={{ marginTop: 6 }}>
           {updated}

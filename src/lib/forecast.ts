@@ -53,7 +53,7 @@ export function buildForecastDays(periods: NwsPeriod[], hourly: NwsPeriod[], dat
   });
 }
 
-/** Cached for 6 hours; the daily cron at /api/cron/refresh also marks it stale. */
+/** Cached for 12 hours; the daily cron at /api/cron/refresh also marks it stale. */
 export async function getRaceForecast(): Promise<Forecast> {
   "use cache";
   cacheTag(FORECAST_TAG);
@@ -69,7 +69,7 @@ export async function getRaceForecast(): Promise<Forecast> {
       })),
     ]);
     const days = buildForecastDays(daily.properties.periods, hourly.properties.periods, TARGET.dates);
-    cacheLife({ stale: 3600, revalidate: 21600, expire: 172800 });
+    cacheLife({ stale: 3600, revalidate: 43200, expire: 172800 });
     if (!days.length) {
       return {
         status: "out-of-range",

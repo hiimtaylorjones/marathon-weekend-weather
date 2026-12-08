@@ -12,7 +12,7 @@ An independent fan project, not affiliated with or endorsed by Disney or runDisn
 ## How it works
 
 - Next.js 16 (App Router, TypeScript) with Cache Components. Historical data is static JSON in `data/`, bundled at build time.
-- `src/lib/forecast.ts` fetches the NWS forecast for EPCOT inside a `"use cache"` function: cached for 6 hours (15 minutes after a failed fetch) and tagged `forecast`.
+- `src/lib/forecast.ts` fetches the NWS forecast for EPCOT inside a `"use cache"` function: cached for 12 hours (15 minutes after a failed fetch) and tagged `forecast`.
 - `src/app/api/cron/refresh/route.ts` marks that tag stale. Vercel Cron calls it daily at 11:00 UTC (6 AM Eastern), set in `vercel.json`.
 - `src/lib/scenarios.ts` holds the scenario rules, summaries, hourly readouts and look-alike matching.
 
