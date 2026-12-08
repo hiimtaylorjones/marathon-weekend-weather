@@ -1,0 +1,73 @@
+# Marathon Weekend Weather Odds
+
+A dashboard for Walt Disney World Marathon Weekend weather: four scenarios for race week, the past race years each one looked like, an hour-by-hour view of race mornings, and a finder that ranks which past race weekend the coming one most resembles. It pulls the National Weather Service forecast for race week every day and feeds it into the scenarios and the finder.
+
+An independent fan project, not affiliated with or endorsed by Disney or runDisney.
+
+## Pages
+
+- `/` **Predicted scenarios**: live forecast panel, the four scenario boards (tap a day for hour-by-hour readings, with the forecast drawn on top once it's in range), and the look-alike finder, pre-filled from the forecast.
+- `/history` **Historical data**: every race weekend since 1994, newest first, with day and hour detail.
+
+## How it works
+
+- Next.js 16 (App Router, TypeScript) with Cache Components. Historical data is static JSON in `data/`, bundled at build time.
+- `src/lib/forecast.ts` fetches the NWS forecast for EPCOT inside a `"use cache"` function: cached for 6 hours (15 minutes after a failed fetch) and tagged `forecast`.
+- `src/app/api/cron/refresh/route.ts` marks that tag stale. Vercel Cron calls it daily at 11:00 UTC (6 AM Eastern), set in `vercel.json`.
+- `src/lib/scenarios.ts` holds the scenario rules, summaries, hourly readouts and look-alike matching.
+
+The NWS 7-day forecast reaches Thursday's 5K around December 31 and the marathon around January 3. Until then the page says so, and the finder matches on El Niño strength alone.
+
+### Scenario rules
+
+Each race weekend (Thursday to Sunday ending on that year's marathon) is sorted by its morning lows and rain at Orlando International Airport:
+
+| Scenario | Rule |
+| --- | --- |
+| Mild, with a rainy front | a day with 0.10" or more rain, no morning at or below 45°F |
+| A front, then a cold snap | both |
+| Cold and dry | a morning at or below 45°F, no wet day |
+| Warm and dry all week | neither |
+
+Strong El Niño means a December to February ONI of 1.4 or more. Afternoon highs don't change the scenario; they show up as flags (80°F or more, or a day at 60°F or below). Cutoffs live in `THRESHOLDS` in `src/lib/data.ts`, and the expected ONI for 2027 in `TARGET`.
+
+The finder scores each past weekend by its average miss per day: lows count fully, highs at half weight, and a rain mismatch counts as 6°F. A forecast day counts as rainy at a 50% chance or more.
+
+## Data
+
+| File | What | Source |
+| --- | --- | --- |
+| `data/race-weekends.json` | daily low, high, rain and ONI for each race weekend, 1994 to 2026 | NOAA ACIS (MCO), NOAA CPC ONI |
+| `data/hourly.json` | 4 AM to 2 PM temperature, dew point and rain/thunder flags for each race day | Iowa Environmental Mesonet ASOS archive (MCO) |
+| `data/jan7-10-1950-2026.json` | Jan 7 to 10 for every year since 1950, used for older climate context and the finder's pre-race option | NOAA ACIS (MCO, gaps filled from Orlando Executive, ORL) |
+| `scripts/race_calendar.json` | each year's marathon date and race notes | Wikipedia's race history; race windows from the 2026 schedule |
+
+To refresh, add the new year's marathon date to `scripts/race_calendar.json`, then:
+
+```bash
+python3 scripts/update_data.py fetch   # needs open internet; IEM is slow and rate-limited
+python3 scripts/update_data.py build
+```
+
+`build` was checked to reproduce the committed JSON exactly from `data/raw/`. `fetch` hasn't been run end to end yet: it was written in an environment that couldn't reach NOAA or IEM, so check its output the first time. The 1950 to 2026 file isn't rebuilt by the script yet.
+
+## Develop
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
+```
+
+## Deploy on Vercel
+
+1. Import this repository at vercel.com/new. The defaults for Next.js work.
+2. Add an environment variable `CRON_SECRET` (any long random string). Vercel sends it to the cron route, which rejects calls without it.
+3. Deploy. The Hobby plan allows one cron run per day, which is what this uses.
+
+## Ideas for later
+
+- Save each day's forecast (for example in Vercel Blob) to show how the outlook moved.
+- Rebuild the 1950 to 2026 climate file from the script, and add a climate context view.
+- Update `TARGET.expectedOni` from CPC's outlook automatically.
