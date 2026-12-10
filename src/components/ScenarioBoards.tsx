@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { RACE_DAYS, RACE_WEEKENDS, SCENARIOS } from "@/lib/data";
-import { hourlyFor, isStrong, pct, summarizeScenarios } from "@/lib/scenarios";
+import { hourlyFor, isStrong, pct, raceWindow, summarizeScenarios } from "@/lib/scenarios";
 import type { ScenarioKey } from "@/lib/types";
 import { HourlyPanel } from "./HourlyPanel";
 
@@ -73,8 +73,9 @@ export function ScenarioBoards({ climateShare, forecastHourly }: Props) {
                 dayIndex={dayOpen}
                 color={s.color}
                 forecast={forecastHourly?.[dayOpen] ?? null}
+                upcoming
                 title={`${RACE_DAYS[dayOpen].day} · ${RACE_DAYS[dayOpen].race}, hour by hour`}
-                caption={`${series.length} race weekends with this pattern: ${series.map((x) => x.y).join(", ")}. Thin lines are single years; the bold line is the typical year. ${RACE_DAYS[dayOpen].windowNote}.`}
+                caption={`${series.length} race weekends with this pattern: ${series.map((x) => x.y).join(", ")}. Thin lines are single years; the bold line is the typical year. ${raceWindow(dayOpen, true).windowNote}.`}
               />
             )}
             <p style={{ margin: 0 }}>{s.blurb}</p>

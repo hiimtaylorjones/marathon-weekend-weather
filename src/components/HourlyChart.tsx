@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { RACE_DAYS } from "@/lib/data";
 import { hourLabel } from "@/lib/format";
-import { HOURS, median, OBS_OFFSET, type HourlySeries } from "@/lib/scenarios";
+import { HOURS, median, OBS_OFFSET, raceWindow, type HourlySeries } from "@/lib/scenarios";
 
 type Values = (number | null)[];
 
@@ -14,6 +13,8 @@ interface Props {
   /** Optional live forecast temperatures for the same hours, drawn on top. */
   forecast?: Values | null;
   label: string;
+  /** Use the coming race's window (2027) instead of the past one. */
+  upcoming?: boolean;
 }
 
 const HEIGHT = 250;
@@ -39,7 +40,7 @@ function typical(series: HourlySeries[], field: "t" | "d"): Values {
   });
 }
 
-export function HourlyChart({ series, dayIndex, color, forecast, label }: Props) {
+export function HourlyChart({ series, dayIndex, color, forecast, label, upcoming = false }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
 
@@ -67,7 +68,7 @@ export function HourlyChart({ series, dayIndex, color, forecast, label }: Props)
   const hi = all.length ? Math.ceil((Math.max(...all) + 3) / 10) * 10 : 90;
   const y = (v: number) => mt + ((hi - v) / (hi - lo)) * (H - mt - mb);
 
-  const [w0, w1] = RACE_DAYS[dayIndex].window;
+  const [w0, w1] = raceWindow(dayIndex, upcoming).window;
   const n = series.length;
   const step = W < 420 ? 2 : 1;
   const grid: number[] = [];

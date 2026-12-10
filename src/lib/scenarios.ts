@@ -94,9 +94,15 @@ export function hourlyFor(weekends: RaceWeekend[], dayIndex: number): HourlySeri
   });
 }
 
+/** The race window for a day: the coming race's window when it differs, otherwise the past one. */
+export function raceWindow(dayIndex: number, upcoming = false): { window: [number, number]; windowNote: string } {
+  const d = RACE_DAYS[dayIndex];
+  return upcoming && d.upcoming ? d.upcoming : { window: d.window, windowNote: d.windowNote };
+}
+
 /** Index into HOURS of the last reading inside a race window. */
-export function windowEndIndex(dayIndex: number): number {
-  const end = RACE_DAYS[dayIndex].window[1];
+export function windowEndIndex(dayIndex: number, upcoming = false): number {
+  const end = raceWindow(dayIndex, upcoming).window[1];
   return Math.min(HOURS.length - 1, Math.round(end - HOURS[0] - OBS_OFFSET));
 }
 
@@ -110,8 +116,8 @@ export interface HourlyReadout {
   years: number;
 }
 
-export function hourlyReadout(series: HourlySeries[], dayIndex: number): HourlyReadout {
-  const end = windowEndIndex(dayIndex);
+export function hourlyReadout(series: HourlySeries[], dayIndex: number, upcoming = false): HourlyReadout {
+  const end = windowEndIndex(dayIndex, upcoming);
   const typicalAt = (k: number, field: "t" | "d") => {
     const v = series.map((s) => s[field][k]).filter((x): x is number => x != null);
     return v.length ? Math.round(median(v)) : null;

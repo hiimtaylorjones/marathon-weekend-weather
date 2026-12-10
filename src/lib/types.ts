@@ -51,6 +51,8 @@ export interface RaceDay {
   /** Race window in decimal local hours, e.g. 4.5 = 4:30 AM. */
   window: [number, number];
   windowNote: string;
+  /** A different window for the coming race only, when the format changed. Past years keep `window`. */
+  upcoming?: { window: [number, number]; windowNote: string };
 }
 
 /** What the live forecast says about one race day. */

@@ -12,6 +12,8 @@ interface Props {
   title?: string;
   caption?: string;
   forecast?: (number | null)[] | null;
+  /** Use the coming race's window (2027) instead of the past one. */
+  upcoming?: boolean;
 }
 
 function dewNote(dp: number | null): string {
@@ -21,8 +23,8 @@ function dewNote(dp: number | null): string {
   return "";
 }
 
-export function HourlyPanel({ series, dayIndex, color, title, caption, forecast }: Props) {
-  const r = hourlyReadout(series, dayIndex);
+export function HourlyPanel({ series, dayIndex, color, title, caption, forecast, upcoming = false }: Props) {
+  const r = hourlyReadout(series, dayIndex, upcoming);
   const day = RACE_DAYS[dayIndex];
   return (
     <div className="hp">
@@ -33,6 +35,7 @@ export function HourlyPanel({ series, dayIndex, color, title, caption, forecast 
         dayIndex={dayIndex}
         color={color}
         forecast={forecast}
+        upcoming={upcoming}
         label={`Hourly temperature, ${day.race} day`}
       />
       <div className="hkey">
@@ -65,7 +68,7 @@ export function HourlyPanel({ series, dayIndex, color, title, caption, forecast 
       </div>
       <div className="hread">
         <div>
-          <b>{r.startTemp ?? "–"}°</b>around the start (about 5 AM)
+          <b>{r.startTemp ?? "–"}°</b>around the first start (about 5 AM)
         </div>
         <div>
           <b>{r.endTemp ?? "–"}°</b>around {hourLabel(r.endHour)}, near the end of the race window

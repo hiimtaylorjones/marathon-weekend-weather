@@ -29,7 +29,19 @@ export const THRESHOLDS = {
 
 /** 2026 race windows (thecastlerun.com schedule) with the 16-minute-mile limit. */
 export const RACE_DAYS: RaceDay[] = [
-  { day: "Thu", race: "5K", window: [5, 7.75], windowNote: "5K race window 5:00 to 7:45 AM" },
+  {
+    day: "Thu",
+    race: "5K",
+    window: [5, 7.75],
+    windowNote: "5K race window 5:00 to 7:45 AM",
+    // New 2027 format (runDisney 5K page): seven start groups from 4:30 AM, the last starting
+    // by about 8:08 AM; at the 16-minute-mile limit its 3.1 miles take about 50 minutes.
+    upcoming: {
+      window: [4.5, 9],
+      windowNote:
+        "2027 5K window 4:30 to about 9:00 AM: seven start groups go between 4:30 and about 8:10, and the last group has about 50 minutes at the 16-minute-mile limit",
+    },
+  },
   { day: "Fri", race: "10K", window: [5, 8], windowNote: "10K race window 5:00 to 8:00 AM, at the 16-minute-mile pace limit" },
   { day: "Sat", race: "Half", window: [5, 9.75], windowNote: "Half race window 5:00 to 9:45 AM, at the 16-minute-mile pace limit" },
   {
