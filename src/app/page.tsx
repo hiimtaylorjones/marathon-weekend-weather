@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { ForecastPanel } from "@/components/ForecastPanel";
 import { LookalikeFinder } from "@/components/LookalikeFinder";
 import { ScenarioBoards } from "@/components/ScenarioBoards";
-import { CLIMATE, RACE_WEEKENDS, SCENARIOS, TARGET } from "@/lib/data";
+import { CLIMATE, RACE_ERA_LABEL, RACE_WEEKENDS, SCENARIOS, TARGET } from "@/lib/data";
 import { getRaceForecast } from "@/lib/forecast";
 import { forecastToInput, isStrong, patternOf } from "@/lib/scenarios";
 import type { ScenarioKey } from "@/lib/types";
@@ -37,7 +37,7 @@ async function LiveSections() {
       <section className="band" id="scenarios">
         <div className="wrap">
           <ForecastPanel forecast={forecast} />
-          <span className="era race">Race weekends, 1994 to 2026</span>
+          <span className="era race">{RACE_ERA_LABEL}</span>
           <h2>
             In strong El Niño race years, {leader.n} of {strongRace.length} weekends were {leader.s.name.toLowerCase()}
           </h2>

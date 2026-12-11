@@ -111,3 +111,8 @@ export const SCENARIOS: Scenario[] = [
     ],
   },
 ];
+
+/** First and latest race years in the data, for labels that move as data is added. */
+export const FIRST_RACE_YEAR = Math.min(...RACE_WEEKENDS.map((w) => w.y));
+export const LATEST_RACE_YEAR = Math.max(...RACE_WEEKENDS.map((w) => w.y));
+export const RACE_ERA_LABEL = `Race weekends, ${FIRST_RACE_YEAR} to ${LATEST_RACE_YEAR}`;

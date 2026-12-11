@@ -1,0 +1,58 @@
+# Refreshes the historical weather data every day and commits any change. A new deploy of
+# the site recalculates the scenario odds and look-alike years from the updated data.
+name: Update historical data
+
+on:
+  schedule:
+    - cron: "30 10 * * *" # daily, 5:30 AM Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # A plain clone rather than actions/checkout, because this repository uses SHA-256
+      # object IDs and git clone detects that by itself.
+      - name: Clone
+        run: git clone --depth 50 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" repo
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download raw data
+        working-directory: repo
+        run: python3 scripts/update_data.py fetch
+
+      - name: Rebuild data files
+        working-directory: repo
+        run: python3 scripts/update_data.py build
+
+      - name: Commit changes and redeploy
+        working-directory: repo
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if git diff --quiet -- data; then
+            echo "No data changes."
+            exit 0
+          fi
+          git diff --stat -- data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Update historical weather data" -m "Automated daily refresh from NOAA ACIS, CPC ONI and IEM."
+          git push origin HEAD:main
+          if [ -n "$DEPLOY_HOOK" ]; then
+            curl -fsS -X POST "$DEPLOY_HOOK" > /dev/null && echo "Triggered Vercel deploy."
+          else
+            echo "No VERCEL_DEPLOY_HOOK secret set; the site picks up the data on its next deploy."
+          fi

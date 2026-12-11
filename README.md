@@ -39,17 +39,25 @@ The finder scores each past weekend by its average miss per day: lows count full
 | --- | --- | --- |
 | `data/race-weekends.json` | daily low, high, rain and ONI for each race weekend, 1994 to 2026 | NOAA ACIS (MCO), NOAA CPC ONI |
 | `data/hourly.json` | 4 AM to 2 PM temperature, dew point and rain/thunder flags for each race day | Iowa Environmental Mesonet ASOS archive (MCO) |
-| `data/jan7-10-1950-2026.json` | Jan 7 to 10 for every year since 1950, used for older climate context and the finder's pre-race option | NOAA ACIS (MCO, gaps filled from Orlando Executive, ORL) |
+| `data/jan7-10-1950-2026.json` | Jan 7 to 10 for every year since 1950, used for the finder's pre-race option; new years are added from MCO | NOAA ACIS (MCO, gaps filled from Orlando Executive, ORL) |
 | `scripts/race_calendar.json` | each year's marathon date and race notes | Wikipedia's race history; race windows from the 2026 schedule |
 
-To refresh, add the new year's marathon date to `scripts/race_calendar.json`, then:
+### Automatic refresh
+
+`.github/workflows/update-data.yml` runs every day at 5:30 AM Eastern (and on demand from the Actions tab). It downloads the latest NOAA ACIS daily readings, the CPC El Niño index and any missing hourly race-day readings, rebuilds the JSON, and commits it if anything changed. The odds and look-alike years are calculated from that JSON, so they update on the next deploy.
+
+- New race years show up by themselves: 2027 is already in `scripts/race_calendar.json`, and the script skips it until all four days have readings. Add each later year's marathon date the same way.
+- Until CPC publishes a year's December to February ONI (around March), the newest season's value stands in.
+- To redeploy as soon as data changes, create a Deploy Hook in Vercel (Settings, then Git) and save its URL as a repository secret named `VERCEL_DEPLOY_HOOK`.
+
+To run it by hand:
 
 ```bash
 python3 scripts/update_data.py fetch   # needs open internet; IEM is slow and rate-limited
 python3 scripts/update_data.py build
 ```
 
-`build` was checked to reproduce the committed JSON exactly from `data/raw/`. `fetch` hasn't been run end to end yet: it was written in an environment that couldn't reach NOAA or IEM, so check its output the first time. The 1950 to 2026 file isn't rebuilt by the script yet.
+`build` reproduces the committed JSON exactly from `data/raw/`, and the hourly parser matches the saved readings when checked against live IEM data.
 
 ## Develop
 
