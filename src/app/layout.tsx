@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import { Sidebar } from "@/components/Sidebar";
+import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
 
 const body = Barlow({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600"] });
