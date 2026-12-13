@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Barlow, Barlow_Condensed } from "next/font/google";
+import { Bowlby_One, Rubik } from "next/font/google";
 import { Sidebar } from "@/components/Sidebar";
 import { RACE_WEEKENDS } from "@/lib/data";
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
+import "./theme.css";
 
-const body = Barlow({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600"] });
-const cond = Barlow_Condensed({ variable: "--font-cond", subsets: ["latin"], weight: ["600", "700"] });
+const body = Rubik({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const cond = Bowlby_One({ variable: "--font-cond", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   title: "Marathon Weekend Weather Odds",

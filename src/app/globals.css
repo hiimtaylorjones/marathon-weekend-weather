@@ -1,5 +1,4 @@
-/* Race-week briefing: pre-dawn indigo band, bib coral; rain teal, front violet, cold blue, warm orange.
-   Type: Barlow Condensed for numbers and headings, Barlow for text. */
+/* Base layout and tokens; the retro park poster look in theme.css restyles colors, type and surfaces on top. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1222);--ink:light-dark(#141726,#eef0f8);--mut:light-dark(#5b6075,#a4a9c0);--line:light-dark(#e3e5ee,#2a2f48);--panel:light-dark(#f5f6fb,#171b31);--night:light-dark(#1f2550,#1a1f45);--coral:#ff5a3c;--cold:light-dark(#2468c9,#6ea8ff);--rain:light-dark(#11877a,#3fcbb7);--front:light-dark(#5a4fcf,#9d94ff);--warm:light-dark(#d4570f,#ff9450);--dim:light-dark(#c9ccd8,#3d4362)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
