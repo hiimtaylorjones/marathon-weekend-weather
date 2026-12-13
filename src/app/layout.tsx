@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import { Barlow, Barlow_Condensed, Bowlby_One, Nunito, Outfit, Poppins, Rubik } from "next/font/google";
-import { LookPicker, LOOK_SCRIPT } from "@/components/LookPicker";
+import { Bowlby_One, Rubik } from "next/font/google";
 import { Sidebar } from "@/components/Sidebar";
 import { RACE_WEEKENDS } from "@/lib/data";
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
-import "./looks.css";
+import "./theme.css";
 
-const body = Barlow({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600"] });
-const cond = Barlow_Condensed({ variable: "--font-cond", subsets: ["latin"], weight: ["600", "700"] });
-// Theme-preview fonts (only the chosen look's fonts will stay once Taylor picks one).
-const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
-const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["600", "700"] });
-const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"], weight: ["400", "600", "700", "800"] });
-const bowlby = Bowlby_One({ variable: "--font-bowlby", subsets: ["latin"], weight: "400" });
-const rubik = Rubik({ variable: "--font-rubik", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const fontVars = [body, cond, outfit, poppins, nunito, bowlby, rubik].map((f) => f.variable).join(" ");
+const body = Rubik({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const cond = Bowlby_One({ variable: "--font-cond", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   title: "Marathon Weekend Weather Odds",
@@ -25,10 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={fontVars} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }} />
-      </head>
+    <html lang="en" className={`${body.variable} ${cond.variable}`}>
       <body>
         <header className="band top">
           <div className="wrap">
@@ -74,7 +63,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </p>
           </div>
         </footer>
-        <LookPicker />
         <Analytics />
       </body>
     </html>
