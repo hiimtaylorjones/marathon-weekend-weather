@@ -13,6 +13,12 @@ const LOOKS = [
 /** Runs before paint: ?look=… wins, then the last look picked. */
 export const LOOK_SCRIPT = `(function(){try{var q=new URLSearchParams(location.search).get("look");var l=q!==null?q:localStorage.getItem("look")||"";if(q!==null)localStorage.setItem("look",q);if(l)document.documentElement.dataset.look=l;}catch(e){}})();`;
 
+function applyLook(key: string) {
+  const root = document.documentElement;
+  if (key) root.setAttribute("data-look", key);
+  else root.removeAttribute("data-look");
+}
+
 export function LookPicker() {
   const [look, setLook] = useState("");
   useEffect(() => {
@@ -22,8 +28,7 @@ export function LookPicker() {
   }, []);
   function pick(key: string) {
     setLook(key);
-    if (key) document.documentElement.dataset.look = key;
-    else delete document.documentElement.dataset.look;
+    applyLook(key);
     try {
       localStorage.setItem("look", key);
     } catch {}
