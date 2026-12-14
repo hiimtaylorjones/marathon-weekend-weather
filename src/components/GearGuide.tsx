@@ -104,12 +104,27 @@ export function GearGuide({ likely }: { likely: LikelyScenario }) {
                   <li key={b}>{b}</li>
                 ))}
               </ul>
-              {gear.byRace[g.race]?.length ? (
-                <>
-                  <h4>For {s.short.toLowerCase()}, also</h4>
-                  <Shifts items={gear.byRace[g.race]!} />
-                </>
-              ) : null}
+              {(() => {
+                const extra = gear.byRace[g.race] ?? [];
+                const adding = extra.filter((x) => x.kind !== "skip");
+                const removing = extra.filter((x) => x.kind === "skip");
+                return (
+                  <>
+                    {adding.length > 0 && (
+                      <>
+                        <h4>Consider adding</h4>
+                        <Shifts items={adding} />
+                      </>
+                    )}
+                    {removing.length > 0 && (
+                      <>
+                        <h4>Consider removing</h4>
+                        <Shifts items={removing} />
+                      </>
+                    )}
+                  </>
+                );
+              })()}
             </article>
           );
         })}
