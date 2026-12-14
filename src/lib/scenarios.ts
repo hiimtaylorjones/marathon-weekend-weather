@@ -190,3 +190,42 @@ export function rankLookalikes(
 export function forecastToInput(days: ForecastDay[]): ForecastInput[] {
   return days.map((d) => ({ low: d.low, high: d.high, wet: (d.pop ?? 0) >= 50 }));
 }
+
+export interface LikelyScenario {
+  key: ScenarioKey;
+  /** Why this one is picked, for display. */
+  reason: string;
+  source: "forecast" | "history";
+}
+
+/**
+ * The scenario to highlight right now. Once the live forecast reaches race week, sort its days the same way as past
+ * weekends (rain chance of 50% or more counts as wet). Before then, use the most common pattern in strong El Niño
+ * race years.
+ */
+export function likelyScenario(weekends: RaceWeekend[], forecast: ForecastDay[] | null): LikelyScenario {
+  const days = (forecast ?? []).filter((d) => d.low != null || d.pop != null);
+  if (days.length) {
+    const wet = days.some((d) => (d.pop ?? 0) >= 50);
+    const cold = days.some((d) => d.low != null && d.low <= THRESHOLDS.coldLowF);
+    const key: ScenarioKey = wet && cold ? "front" : wet ? "rain" : cold ? "cold" : "dry";
+    return {
+      key,
+      source: "forecast",
+      reason: `The National Weather Service forecast for ${days.length} of the 4 race days fits this pattern.`,
+    };
+  }
+  const strong = weekends.filter((w) => isStrong(w.oni));
+  const counts = SCENARIOS.map((s) => ({ key: s.key, n: strong.filter((w) => patternOf(w.d) === s.key).length })).sort(
+    (a, b) => b.n - a.n,
+  );
+  const top = counts[0];
+  return {
+    key: top.key,
+    source: "history",
+    reason: `${top.n} of the ${strong.length} race weekends in strong El Niño winters (${strong
+      .filter((w) => patternOf(w.d) === top.key)
+      .map((w) => w.y)
+      .join(", ")}) had this pattern. This switches to the live forecast once it reaches race week.`,
+  };
+}
