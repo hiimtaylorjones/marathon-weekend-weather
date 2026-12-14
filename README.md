@@ -6,7 +6,7 @@ An independent fan project, not affiliated with or endorsed by Disney or runDisn
 
 ## Pages
 
-- `/` **Predicted scenarios**: live forecast panel, the four scenario boards (tap a day for hour-by-hour readings, with the forecast drawn on top once it's in range), and the look-alike finder, pre-filled from the forecast.
+- `/` **Potential scenarios**: live forecast panel, the four scenario boards (tap a day for hour-by-hour readings, with the forecast drawn on top once it's in range), and the look-alike finder, pre-filled from the forecast.
 - `/history` **Historical data**: every race weekend since 1994, newest first, with day and hour detail.
 
 ## How it works
