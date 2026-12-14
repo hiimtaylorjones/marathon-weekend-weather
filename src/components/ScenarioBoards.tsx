@@ -87,11 +87,6 @@ export function ScenarioBoards({ climateShare, forecastHourly }: Props) {
                 </span>
               ))}
             </div>
-            <ul>
-              {s.plan.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
           </article>
         );
       })}
