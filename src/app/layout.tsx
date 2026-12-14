@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bowlby_One, Rubik } from "next/font/google";
 import { Sidebar } from "@/components/Sidebar";
+import { SiteInfo } from "@/components/SiteInfo";
 import { RACE_WEEKENDS } from "@/lib/data";
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
@@ -49,18 +50,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main className="views">{children}</main>
         </div>
         <footer className="band foot">
-          <div className="wrap">
-            <p>
-              Race weekends are the Thursday to Sunday ending on each year&apos;s marathon date. Weather is from Orlando
-              International Airport: a &quot;wet&quot; day has 0.10&quot; or more of rain, and a &quot;cold&quot; morning
-              is 45°F or below. Strong El Niño means a December to February ONI of 1.4 or more.
-            </p>
-            <p>
-              An independent fan project, not affiliated with or endorsed by Disney or runDisney. Historical odds are not
-              a forecast; check the official forecast and race communications in the week before the race. Data: NOAA
-              ACIS, hourly airport observations via the Iowa Environmental Mesonet, NOAA CPC, the National Weather Service
-              API and Wikipedia&apos;s race history.
-            </p>
+          <div
+            className="wrap"
+            style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px 24px" }}
+          >
+            <div>
+              <p style={{ margin: 0 }}>
+                Made with{" "}
+                <span role="img" aria-label="love" style={{ color: "var(--coral)" }}>
+                  ♥
+                </span>{" "}
+                by{" "}
+                <a href="https://hiimtaylorjones.com" style={{ color: "#f7ecd4", fontWeight: 600 }}>
+                  hiimtaylorjones
+                </a>
+              </p>
+              <p style={{ margin: "4px 0 0", fontSize: 13 }}>
+                An independent fan project, not affiliated with or endorsed by Disney or runDisney.
+              </p>
+            </div>
+            <SiteInfo />
           </div>
         </footer>
         <Analytics />

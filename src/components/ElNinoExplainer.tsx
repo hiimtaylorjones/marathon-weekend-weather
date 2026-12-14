@@ -1,7 +1,8 @@
 import { RACE_WEEKENDS, SCENARIOS, THRESHOLDS } from "@/lib/data";
 import { ensoComparison, latestOni, type EnsoPoint } from "@/lib/enso";
 import { SCENARIO_BY_KEY, pct } from "@/lib/scenarios";
-import { ElNinoDrawer } from "./ElNinoDrawer";
+import { SidePanel } from "./SidePanel";
+import ui from "./SidePanel.module.css";
 import s from "./ElNinoExplainer.module.css";
 
 /** Sources checked December 13, 2026. Keep them dated: the outlook changes every month. */
@@ -143,34 +144,36 @@ export function ElNinoExplainer() {
   const aboveAll = now && top && now.value > top.oni;
 
   return (
-    <div className={s.slot}>
-      <ElNinoDrawer
-        teaser={
+    <div className={ui.slot}>
+      <SidePanel
+        label="El Niño background"
+        titleId="el-nino-title"
+        trigger={
           <>
-            <span className={s.badge}>Background</span>
-            <span className={s.teaserText}>
+            <span className={ui.badge}>Background</span>
+            <span className={ui.teaserText}>
               <b>What is El Niño, and why is 2027 a strange year to predict?</b>
               <span>
                 Only {strong.n} of {RACE_WEEKENDS.length} Marathon Weekends ran in a strong El Niño.
                 {now ? ` This winter’s reading is +${now.value.toFixed(1)}.` : ""}
               </span>
             </span>
-            <span className={s.arrow} aria-hidden>
+            <span className={ui.arrow} aria-hidden>
               →
             </span>
           </>
         }
       >
-        <h2 id="el-nino-title" className={s.title}>
+        <h2 id="el-nino-title" className={ui.title}>
           Does a “super El Niño” change race week?
         </h2>
-        <p className={s.lead}>
+        <p className={ui.lead}>
           This site started with one question: everyone is talking about how strong this El Niño is, but how much does
           that actually change what four pre-dawn mornings at EPCOT feel like? Here is what El Niño is, what it tends to
           do to a Central Florida January, and what the {RACE_WEEKENDS.length} past race weekends say.
         </p>
 
-        <section className={s.sec}>
+        <section className={ui.sec}>
           <h3>What El Niño is</h3>
           <p>
             El Niño is a warm phase of the tropical Pacific. Every few years the trade winds weaken and the ocean along
@@ -186,9 +189,9 @@ export function ElNinoExplainer() {
           </p>
         </section>
 
-        <section className={s.sec}>
+        <section className={ui.sec}>
           <h3>What it usually does to a Florida winter</h3>
-          <ul className={s.list}>
+          <ul className={ui.list}>
             <li>
               <b>A busier storm track.</b> The southern (subtropical) jet stream strengthens and dips over the Gulf, so
               storm systems cross Florida every few days instead of every week or two.
@@ -213,7 +216,7 @@ export function ElNinoExplainer() {
           </p>
         </section>
 
-        <section className={s.sec}>
+        <section className={ui.sec}>
           <h3>Why 2027 is unusual</h3>
           <p>
             {now ? (
@@ -243,7 +246,7 @@ export function ElNinoExplainer() {
           <OniStrip points={points} now={now} />
         </section>
 
-        <section className={s.sec}>
+        <section className={ui.sec}>
           <h3>So, does the strength actually matter?</h3>
           <div className={s.compare}>
             <span />
@@ -282,9 +285,9 @@ export function ElNinoExplainer() {
           </p>
         </section>
 
-        <section className={s.sec}>
+        <section className={ui.sec}>
           <h3>Sources</h3>
-          <ul className={s.sources}>
+          <ul className={ui.sources}>
             {SOURCES.map((src) => (
               <li key={src.href}>
                 <a href={src.href} target="_blank" rel="noreferrer">
@@ -293,12 +296,12 @@ export function ElNinoExplainer() {
               </li>
             ))}
           </ul>
-          <p className={s.fine}>
+          <p className={ui.fine}>
             Outlook figures were checked on December 13, 2026. Race-weekend figures come from this site’s data and update
             with it.
           </p>
         </section>
-      </ElNinoDrawer>
+      </SidePanel>
     </div>
   );
 }
