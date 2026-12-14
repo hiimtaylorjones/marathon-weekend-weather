@@ -21,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${body.variable} ${cond.variable}`}>
       <body>
         <header className="band top">
+          <SiteInfo />
           <div className="wrap">
             <h1>How will Marathon Weekend 2027 feel?</h1>
             <p className="lede">
@@ -52,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="band foot">
           <div
             className="wrap"
-            style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px 24px" }}
+            style={{ display: "flex", justifyContent: "center", textAlign: "center" }}
           >
             <div>
               <p style={{ margin: 0 }}>
@@ -69,7 +70,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 An independent fan project, not affiliated with or endorsed by Disney or runDisney.
               </p>
             </div>
-            <SiteInfo />
           </div>
         </footer>
         <Analytics />

@@ -245,3 +245,21 @@
 .drawer.drawer .panel p.fine {
   color: var(--mut);
 }
+
+/* Site info trigger: top right of the header; on phones it sits above the headline instead of over it. */
+.headerSlot {
+  position: absolute;
+  top: 16px;
+  right: max(2vw, 16px);
+  z-index: 2;
+}
+@media (max-width: 560px) {
+  .headerSlot {
+    position: relative;
+    top: auto;
+    right: auto;
+    display: flex;
+    justify-content: flex-end;
+    margin: -18px 0 18px;
+  }
+}

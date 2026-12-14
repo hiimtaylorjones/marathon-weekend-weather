@@ -31,56 +31,63 @@ const DATA_SOURCES = [
   },
 ];
 
-/** Footer trigger and side panel holding the method notes, data sources and the independence disclaimer. */
+/** Header trigger (top right) and side panel holding the method notes, data sources and the independence disclaimer. */
 export function SiteInfo() {
   return (
-    <SidePanel variant="link" label="Data sources + site info" titleId="site-info-title" trigger="Data sources + site info">
-      <h2 id="site-info-title" className={ui.title}>
-        About this site
-      </h2>
-      <p className={ui.lead}>
-        An independent fan project, not affiliated with or endorsed by Disney or runDisney. Historical odds are not a
-        forecast; check the official forecast and race communications in the week before the race.
-      </p>
-
-      <section className={ui.sec}>
-        <h3>How the numbers work</h3>
-        <ul className={ui.list}>
-          <li>
-            A race weekend is the Thursday to Sunday ending on each year’s marathon date, back to the first race in
-            1994.
-          </li>
-          <li>Weather is from Orlando International Airport, the nearest long-running station to the race courses.</li>
-          <li>A “wet” day has 0.10″ or more of rain. A “cold” morning is 45°F or below.</li>
-          <li>A strong El Niño means a December to February Oceanic Niño Index of 1.4 or more.</li>
-        </ul>
-      </section>
-
-      <section className={ui.sec}>
-        <h3>Data sources</h3>
-        <ul className={ui.list}>
-          {DATA_SOURCES.map((d) => (
-            <li key={d.name}>
-              <a href={d.href} target="_blank" rel="noreferrer">
-                {d.name}
-              </a>
-              : {d.what}
-            </li>
-          ))}
-        </ul>
-        <p className={ui.fine}>Historical data refreshes daily; the live forecast refreshes through the day.</p>
-      </section>
-
-      <section className={ui.sec}>
-        <h3>Open source</h3>
-        <p>
-          The code and data for this site are public on GitHub. Spot a mistake or have an idea?{" "}
-          <a href={REPO} target="_blank" rel="noreferrer">
-            See the project on GitHub
-          </a>
-          .
+    <div className={ui.headerSlot}>
+      <SidePanel
+        variant="link"
+        label="Data sources + site info"
+        titleId="site-info-title"
+        trigger="Data sources + site info"
+      >
+        <h2 id="site-info-title" className={ui.title}>
+          About this site
+        </h2>
+        <p className={ui.lead}>
+          An independent fan project, not affiliated with or endorsed by Disney or runDisney. Historical odds are not a
+          forecast; check the official forecast and race communications in the week before the race.
         </p>
-      </section>
-    </SidePanel>
+
+        <section className={ui.sec}>
+          <h3>How the numbers work</h3>
+          <ul className={ui.list}>
+            <li>
+              A race weekend is the Thursday to Sunday ending on each year’s marathon date, back to the first race in
+              1994.
+            </li>
+            <li>Weather is from Orlando International Airport, the nearest long-running station to the race courses.</li>
+            <li>A “wet” day has 0.10″ or more of rain. A “cold” morning is 45°F or below.</li>
+            <li>A strong El Niño means a December to February Oceanic Niño Index of 1.4 or more.</li>
+          </ul>
+        </section>
+
+        <section className={ui.sec}>
+          <h3>Data sources</h3>
+          <ul className={ui.list}>
+            {DATA_SOURCES.map((d) => (
+              <li key={d.name}>
+                <a href={d.href} target="_blank" rel="noreferrer">
+                  {d.name}
+                </a>
+                : {d.what}
+              </li>
+            ))}
+          </ul>
+          <p className={ui.fine}>Historical data refreshes daily; the live forecast refreshes through the day.</p>
+        </section>
+
+        <section className={ui.sec}>
+          <h3>Open source</h3>
+          <p>
+            The code and data for this site are public on GitHub. Spot a mistake or have an idea?{" "}
+            <a href={REPO} target="_blank" rel="noreferrer">
+              See the project on GitHub
+            </a>
+            .
+          </p>
+        </section>
+      </SidePanel>
+    </div>
   );
 }
