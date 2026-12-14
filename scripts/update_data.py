@@ -203,6 +203,15 @@ def build() -> None:
     notes = {y: v["note"] for y, v in sorted(CALENDAR.items()) if v.get("note")}
     (DATA / "race-weekends.json").write_text(json.dumps({"race": race, "notes": notes}, separators=(",", ":")))
 
+    # Newest three-month ONI, for the El Niño explainer on the predictions page.
+    if oni_file.exists():
+        rows = [r for r in (line.split() for line in oni_text.splitlines()[1:]) if len(r) == 4]
+        if rows:
+            season, year, _, anom = rows[-1]
+            (DATA / "oni-latest.json").write_text(
+                json.dumps({"season": season, "year": int(year), "oni": float(anom)}, separators=(",", ":")) + "\n"
+            )
+
     hourly = {}
     for line in (RAW / "hourly_raw.txt").read_text().splitlines():
         if not line.strip():

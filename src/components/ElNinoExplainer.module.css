@@ -1,0 +1,144 @@
+/* El Niño background panel: the ONI strip chart and the strong vs other comparison. Panel, trigger and text
+   styles live in SidePanel.module.css. */
+
+/* ---- ONI strip chart ---- */
+.fig {
+  margin: 14px 0 4px;
+  background: #fbf4e3;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 10px 10px 8px;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.zone {
+  fill: var(--mustard);
+  opacity: 0.28;
+}
+.zoneLabel {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--mut);
+}
+.axis {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.tick {
+  font-size: 12px;
+  fill: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+.dot {
+  stroke: #fbf4e3;
+  stroke-width: 2;
+}
+.yearLabel {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.now {
+  stroke: var(--coral);
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+}
+.nowLabel {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--coral);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+  color: var(--mut);
+  padding: 4px 4px 0;
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.axisNote {
+  margin-left: auto;
+}
+
+/* ---- Strong vs other comparison ---- */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0;
+  margin: 6px 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fbf4e3;
+}
+.compare > * {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--dim);
+}
+.compare > :nth-last-child(-n + 3) {
+  border-bottom: none;
+}
+.head {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: right;
+}
+.sub {
+  display: block;
+  font-size: 12px;
+  color: var(--mut);
+  text-align: right;
+}
+.rowLabel {
+  font-size: 14px;
+}
+.val {
+  text-align: right;
+  font-family: var(--font-cond), sans-serif;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.compare > :nth-child(3n + 2) {
+  background: rgba(229, 88, 28, 0.1);
+}
+
+.bottom {
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+/* ---- Phones ---- */
+@media (max-width: 560px) {
+  /* The chart scales down to about half size on a phone, so its labels use bigger units to stay readable. */
+  .zoneLabel,
+  .tick,
+  .yearLabel {
+    font-size: 20px;
+  }
+  .nowLabel {
+    font-size: 21px;
+  }
+  .compare {
+    grid-template-columns: 1fr auto auto;
+  }
+  .compare > * {
+    padding: 7px 8px;
+  }
+  .head {
+    font-size: 13px;
+  }
+}
