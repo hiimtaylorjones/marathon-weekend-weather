@@ -6,7 +6,7 @@ An independent fan project, not affiliated with or endorsed by Disney or runDisn
 
 ## Pages
 
-- `/` **Predicted scenarios**: live forecast panel, the four scenario boards (tap a day for hour-by-hour readings, with the forecast drawn on top once it's in range), and the look-alike finder, pre-filled from the forecast.
+- `/` **Potential scenarios**: live forecast panel, the four scenario boards (tap a day for hour-by-hour readings, with the forecast drawn on top once it's in range), and the look-alike finder, pre-filled from the forecast.
 - `/history` **Historical data**: every race weekend since 1994, newest first, with day and hour detail.
 
 ## How it works
@@ -39,7 +39,7 @@ The finder scores each past weekend by its average miss per day: lows count full
 | --- | --- | --- |
 | `data/race-weekends.json` | daily low, high, rain and ONI for each race weekend, 1994 to 2026 | NOAA ACIS (MCO), NOAA CPC ONI |
 | `data/hourly.json` | 4 AM to 2 PM temperature, dew point and rain/thunder flags for each race day | Iowa Environmental Mesonet ASOS archive (MCO) |
-| `data/jan7-10-1950-2026.json` | Jan 7 to 10 for every year since 1950, used for the finder's pre-race option; new years are added from MCO | NOAA ACIS (MCO, gaps filled from Orlando Executive, ORL) |
+| `data/jan7-10-1950-2026.json` | Jan 7 to 10 for every year since 1950, used for the "all Strong El Niño Januaries" share on the scenario cards; new years are added from MCO | NOAA ACIS (MCO, gaps filled from Orlando Executive, ORL) |
 | `scripts/race_calendar.json` | each year's marathon date and race notes | Wikipedia's race history; race windows from the 2026 schedule |
 
 ### Automatic refresh

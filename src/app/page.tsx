@@ -41,17 +41,17 @@ async function LiveSections() {
           <ElNinoExplainer />
           <span className="era race">{RACE_ERA_LABEL}</span>
           <h2>
-            In strong El Niño race years, {leader.n} of {strongRace.length} weekends were {leader.s.name.toLowerCase()}
+            In Strong El Niño race years, {leader.n} of {strongRace.length} weekends were {leader.s.name.toLowerCase()}
           </h2>
           <p className="cap">
             Big odds are the share of the {RACE_WEEKENDS.length} race weekends since 1994 with that pattern. Below them:
-            the {strongRace.length} race weekends in strong El Niño winters ({strongRace.map((w) => w.y).join(", ")}), and
-            all {strongClimate.length} strong El Niño Januaries since 1950. Day figures are the typical morning low and
+            the {strongRace.length} race weekends in Strong El Niño winters ({strongRace.map((w) => w.y).join(", ")}), and
+            all {strongClimate.length} Strong El Niño Januaries since 1950. Day figures are the typical morning low and
             afternoon high (°F) on race weekends with that pattern.
           </p>
           <div className="key" style={{ margin: "0 0 14px", alignItems: "center" }}>
             <span>
-              <span className="yr s">2024</span>Coral year = a strong El Niño winter, like the one forecast for 2027
+              <span className="yr s">2024</span>Coral year = a Strong El Niño winter, like the one forecast for 2027
             </span>
             <span>
               <span className="yr">2023</span>Other race years
