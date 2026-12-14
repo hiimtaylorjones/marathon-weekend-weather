@@ -138,9 +138,8 @@ export function LookalikeFinder({ initial }: Props) {
             Clear
           </button>
         </div>
-        <p className="cap">
-          Matching compares lows day by day, and highs at half weight; a rain mismatch counts like a 6°F miss. A forecast day
-          counts as rainy when the chance of rain is 50% or more. Rows show low/high.
+        <p className="cap" style={{ marginTop: 14 }}>
+          Closest match first. Each box is that day&apos;s low/high, and teal boxes were rainy.
         </p>
       </div>
       <div>
