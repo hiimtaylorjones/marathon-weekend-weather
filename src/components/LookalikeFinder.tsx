@@ -1,9 +1,8 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { CLIMATE, RACE_DAYS, RACE_WEEKENDS, TARGET } from "@/lib/data";
+import { RACE_DAYS, RACE_ERA_LABEL, RACE_WEEKENDS, TARGET } from "@/lib/data";
 import { isWet, marathonDay, patternOf, rankLookalikes, SCENARIO_BY_KEY, type ForecastInput } from "@/lib/scenarios";
-import type { RaceWeekend } from "@/lib/types";
 
 interface Props {
   /** Values from the live forecast, if it reaches race week. */
@@ -30,26 +29,15 @@ const toFields = (input: ForecastInput[] | null): Field[] =>
 const fromArrays = (lows: number[], wets: number[], highs: number[]): Field[] =>
   RACE_DAYS.map((_, i) => ({ low: String(lows[i]), high: String(highs[i]), wet: !!wets[i] }));
 
-/** Pre-race Januaries, shaped like race weekends so one matcher handles both. */
-const PRE_RACE: RaceWeekend[] = CLIMATE.filter((c) => c.y < 1994).map((c) => ({
-  y: c.y,
-  oni: c.oni,
-  dates: [`${c.y}-01-07`, `${c.y}-01-08`, `${c.y}-01-09`, `${c.y}-01-10`],
-  d: c.d,
-  note: "",
-}));
-
 export function LookalikeFinder({ initial }: Props) {
   const [fields, setFields] = useState<Field[]>(() => toFields(initial));
-  const [preRace, setPreRace] = useState(false);
 
   const input: ForecastInput[] = fields.map((f) => ({
     low: f.low === "" ? null : Number(f.low),
     high: f.high === "" ? null : Number(f.high),
     wet: f.wet,
   }));
-  const pool = preRace ? [...RACE_WEEKENDS, ...PRE_RACE] : RACE_WEEKENDS;
-  const matches = rankLookalikes(pool, input, TARGET.expectedOni);
+  const matches = rankLookalikes(RACE_WEEKENDS, input, TARGET.expectedOni);
   const given = input.filter((x) => x.low != null || x.high != null).length;
 
   // Animate re-ranking (FLIP): rows slide from their old slot to the new one; newly ranked rows fade in.
@@ -88,7 +76,7 @@ export function LookalikeFinder({ initial }: Props) {
   return (
     <div className="wrap mgrid">
       <div>
-        <span className="era race">Race weekends first</span>
+        <span className="era race">{RACE_ERA_LABEL}</span>
         <h2>Which past race week will 2027 be most like?</h2>
         <p>
           {initial
@@ -150,10 +138,6 @@ export function LookalikeFinder({ initial }: Props) {
             Clear
           </button>
         </div>
-        <label className="chk">
-          <input type="checkbox" checked={preRace} onChange={(e) => setPreRace(e.target.checked)} />
-          Also search 1950 to 1993 (before the race, Jan 7 to 10)
-        </label>
         <p className="cap">
           Matching compares lows day by day, and highs at half weight; a rain mismatch counts like a 6°F miss. A forecast day
           counts as rainy when the chance of rain is 50% or more. Rows show low/high.
@@ -164,12 +148,11 @@ export function LookalikeFinder({ initial }: Props) {
           {given
             ? `Matched on the ${given} day${given > 1 ? "s" : ""} entered`
             : `Matched on El Niño strength only (this winter forecast near ${TARGET.expectedOni.toFixed(1)})`}
-          , across {pool.length} {preRace ? "race weekends and pre-race Januaries" : "race weekends"}.
+          , across {RACE_WEEKENDS.length} race weekends.
         </div>
         <ol className="rank" ref={listRef} style={{ position: "relative" }}>
           {matches.map(({ weekend: w, score }) => {
             const p = SCENARIO_BY_KEY[patternOf(w.d)];
-            const race = w.y >= 1994;
             return (
               <li key={w.y} data-y={w.y}>
                 <div className="y">{w.y}</div>
@@ -184,7 +167,7 @@ export function LookalikeFinder({ initial }: Props) {
                   {p.short}
                 </span>
                 <div className="sub">
-                  {race ? `Race weekend, marathon ${marathonDay(w)}` : "Before the race · Jan 7 to 10"} · ONI {w.oni.toFixed(2)}
+                  Race weekend, marathon {marathonDay(w)} · ONI {w.oni.toFixed(2)}
                   {given ? ` · off by about ${score.toFixed(1)}°F a day` : ""}
                   {w.note ? ` · ${w.note}` : ""}
                 </div>
