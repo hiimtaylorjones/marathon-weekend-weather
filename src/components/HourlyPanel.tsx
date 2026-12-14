@@ -1,7 +1,7 @@
 "use client";
 
 import { RACE_DAYS } from "@/lib/data";
-import { hourLabel } from "@/lib/format";
+import { clockLabel, hourLabel } from "@/lib/format";
 import { hourlyReadout, type HourlySeries } from "@/lib/scenarios";
 import { HourlyChart } from "./HourlyChart";
 
@@ -51,6 +51,12 @@ export function HourlyPanel({ series, dayIndex, color, title, caption, forecast,
           <i style={{ background: color, opacity: 0.25, height: 10 }} />
           Race on course
         </span>
+        {day.typicalFinish != null && (
+          <span>
+            <i style={{ borderTop: "2px dashed var(--ink)", height: 0 }} />
+            Typical runner finishes
+          </span>
+        )}
         <span>
           <i style={{ background: "var(--rain)", height: 10, width: 8 }} />
           Rain that hour{series.length > 1 ? " (taller = more years)" : ""}
@@ -70,8 +76,13 @@ export function HourlyPanel({ series, dayIndex, color, title, caption, forecast,
         <div>
           <b>{r.startTemp ?? "–"}°</b>around the first start (about 5 AM)
         </div>
+        {day.typicalFinish != null && (
+          <div>
+            <b>{r.typicalFinishTemp ?? "–"}°</b>when a typical runner finishes, about {clockLabel(day.typicalFinish)}
+          </div>
+        )}
         <div>
-          <b>{r.endTemp ?? "–"}°</b>around {hourLabel(r.endHour)}, near the end of the race window
+          <b>{r.endTemp ?? "–"}°</b>around {hourLabel(r.endHour)}, as the last runners finish
         </div>
         <div>
           <b>

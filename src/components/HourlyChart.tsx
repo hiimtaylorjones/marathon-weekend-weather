@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { hourLabel } from "@/lib/format";
+import { clockLabel, hourLabel } from "@/lib/format";
+import { RACE_DAYS } from "@/lib/data";
 import { HOURS, median, OBS_OFFSET, raceWindow, type HourlySeries } from "@/lib/scenarios";
 
 type Values = (number | null)[];
@@ -69,6 +70,10 @@ export function HourlyChart({ series, dayIndex, color, forecast, label, upcoming
   const y = (v: number) => mt + ((hi - v) / (hi - lo)) * (H - mt - mb);
 
   const [w0, w1] = raceWindow(dayIndex, upcoming).window;
+  const tf = RACE_DAYS[dayIndex].typicalFinish;
+  // Put the label left of the line when it sits in the right half, so it never runs off the chart.
+  const flip = tf != null && x(tf) > W * 0.55;
+  const halo = { fill: "var(--ink)", stroke: "var(--bg)", strokeWidth: 4, paintOrder: "stroke" } as const;
   const n = series.length;
   const step = W < 420 ? 2 : 1;
   const grid: number[] = [];
@@ -83,6 +88,17 @@ export function HourlyChart({ series, dayIndex, color, forecast, label, upcoming
           <text x={x(w0) + 4} y={mt + 12} style={{ fill: "var(--ink)" }}>
             Race on course
           </text>
+          {tf != null && (
+            <g>
+              <line x1={x(tf)} x2={x(tf)} y1={mt} y2={H - mb} stroke="var(--ink)" strokeWidth={1.5} strokeDasharray="3 3" />
+              <text x={x(tf) + (flip ? -5 : 5)} y={mt + 30} textAnchor={flip ? "end" : "start"} style={{ ...halo, fontWeight: 600 }}>
+                Typical runner done
+              </text>
+              <text x={x(tf) + (flip ? -5 : 5)} y={mt + 45} textAnchor={flip ? "end" : "start"} style={halo}>
+                about {clockLabel(tf)}
+              </text>
+            </g>
+          )}
           {grid.map((v) => (
             <g key={v}>
               <line x1={ml} x2={W - mr} y1={y(v)} y2={y(v)} stroke="var(--line)" />

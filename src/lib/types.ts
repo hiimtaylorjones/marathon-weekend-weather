@@ -52,6 +52,8 @@ export interface RaceDay {
   /** Race window in decimal local hours, e.g. 4.5 = 4:30 AM. */
   window: [number, number];
   windowNote: string;
+  /** When the middle finisher crosses the line, in decimal local hours (official results, 2022-2026). */
+  typicalFinish?: number;
   /** A different window for the coming race only, when the format changed. Past years keep `window`. */
   upcoming?: { window: [number, number]; windowNote: string };
 }

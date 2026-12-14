@@ -27,7 +27,10 @@ export const THRESHOLDS = {
   coolHighF: 60,
 };
 
-/** 2026 race windows (thecastlerun.com schedule) with the 16-minute-mile limit. */
+/**
+ * 2026 race windows (thecastlerun.com schedule) with the 16-minute-mile limit.
+ * typicalFinish: median finisher clock time in Track Shack results, 2022-2026, added to the start time.
+ */
 export const RACE_DAYS: RaceDay[] = [
   {
     day: "Thu",
@@ -42,12 +45,13 @@ export const RACE_DAYS: RaceDay[] = [
         "2027 5K window 4:30 to about 9:00 AM: seven start groups go between 4:30 and about 8:10, and the last group has about 50 minutes at the 16-minute-mile limit",
     },
   },
-  { day: "Fri", race: "10K", window: [5, 8], windowNote: "10K race window 5:00 to 8:00 AM, at the 16-minute-mile pace limit" },
-  { day: "Sat", race: "Half", window: [5, 9.75], windowNote: "Half race window 5:00 to 9:45 AM, at the 16-minute-mile pace limit" },
+  { day: "Fri", race: "10K", window: [5, 8], typicalFinish: 7 + 5 / 60, windowNote: "10K race window 5:00 to 8:00 AM, at the 16-minute-mile pace limit" },
+  { day: "Sat", race: "Half", window: [5, 9.75], typicalFinish: 8 + 40 / 60, windowNote: "Half race window 5:00 to 9:45 AM, at the 16-minute-mile pace limit" },
   {
     day: "Sun",
     race: "Full",
     window: [4.5, 12.5],
+    typicalFinish: 11,
     windowNote:
       "Marathon race window 4:30 AM to 12:30 PM: the last corral leaves around 5:30 and has 7 hours at the 16-minute-mile limit",
   },

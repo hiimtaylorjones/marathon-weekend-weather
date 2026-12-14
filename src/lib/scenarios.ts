@@ -114,10 +114,13 @@ export interface HourlyReadout {
   yearsWithThunder: number;
   startDewPoint: number | null;
   years: number;
+  /** Typical temperature when the middle finisher crosses the line, when that time is known. */
+  typicalFinishTemp: number | null;
 }
 
 export function hourlyReadout(series: HourlySeries[], dayIndex: number, upcoming = false): HourlyReadout {
   const end = windowEndIndex(dayIndex, upcoming);
+  const tf = RACE_DAYS[dayIndex].typicalFinish;
   const typicalAt = (k: number, field: "t" | "d") => {
     const v = series.map((s) => s[field][k]).filter((x): x is number => x != null);
     return v.length ? Math.round(median(v)) : null;
@@ -131,6 +134,7 @@ export function hourlyReadout(series: HourlySeries[], dayIndex: number, upcoming
     yearsWithThunder: series.filter((s) => inWindow(s).includes("T")).length,
     startDewPoint: typicalAt(0, "d"),
     years: series.length,
+    typicalFinishTemp: tf == null ? null : typicalAt(Math.min(HOURS.length - 1, Math.round(tf - HOURS[0] - OBS_OFFSET)), "t"),
   };
 }
 
