@@ -37,7 +37,9 @@ export function ScenarioBoards({ climateShare, forecastHourly }: Props) {
               <div className="odds">
                 <div className="num">{pct(sum.share)}</div>
                 <small>
-                  strong El Niño race years: {sum.strongYears.length} of {strongTotal}
+                  {sum.strongYears.length
+                    ? `strong El Niño race years: ${sum.strongYears.length} of ${strongTotal}`
+                    : 'No historical "strong" El Niño precedent'}
                   <br />
                   all strong El Niño Januaries: {pct(climateShare[s.key])}
                 </small>
@@ -80,18 +82,13 @@ export function ScenarioBoards({ climateShare, forecastHourly }: Props) {
             )}
             <p style={{ margin: 0 }}>{s.blurb}</p>
             <div className="like">
-              <b>Race years like this:</b>{" "}
+              <b>Similar to:</b>{" "}
               {[...sum.years].reverse().map((w) => (
                 <span key={w.y} className={`yr${isStrong(w.oni) ? " s" : ""}`}>
                   {w.y}
                 </span>
               ))}
             </div>
-            <ul>
-              {s.plan.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
           </article>
         );
       })}

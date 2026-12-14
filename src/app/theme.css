@@ -51,3 +51,31 @@
 :root .tile .ty{font-size:18px}
 @media(max-width:820px){:root .side{border-right:0;border-bottom:3px solid var(--ink);gap:8px;padding:10px 12px}:root .tab{white-space:normal;text-align:center;padding:8px 6px}:root .tab b{font-size:15px}:root .tab[aria-current=page]{box-shadow:3px 3px 0 var(--ink)}}
 @media(max-width:600px){:root .top::before{display:none}:root .top{padding-bottom:96px}}
+/* Weather gear guidance */
+.gseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.gseg button{font:inherit;font-weight:600;font-size:15px;min-height:52px;padding:8px 10px;border:2px solid var(--ink);border-radius:4px;background:#fbf4e3;color:var(--ink);cursor:pointer;border-top:7px solid var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.15}
+.gseg button[aria-pressed=true]{background:var(--c);color:#fbf4e3;box-shadow:4px 4px 0 var(--ink)}
+.gseg em{font-style:normal;font-size:12px;font-weight:600;background:var(--mustard);color:var(--ink);border:2px solid var(--ink);border-radius:4px;padding:0 6px}
+.gbanner,.gcard,.gmulti{border:3px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--ink);background:#fbf4e3;padding:16px 20px}
+.gbanner{border-left:12px solid var(--c);margin-bottom:24px}
+.gbanner h3{color:var(--c)}
+.gbanner p{margin:6px 0}
+.gear h4{font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:24px}
+.gcard{padding-top:0;overflow:hidden}
+.ghd{display:flex;justify-content:space-between;align-items:flex-end;margin:0 -20px;padding:12px 20px;background:var(--c);color:#fbf4e3;border-bottom:3px solid var(--ink)}
+.ghd h3{font-size:26px;text-shadow:3px 3px 0 var(--ink)}
+.ghd .d,.ghd .dist{font-size:14px;font-weight:600}
+.gwx{font-size:14px;margin:12px 0 0;padding:8px 10px;background:var(--panel);border:2px solid var(--ink);border-radius:4px}
+.gwx b{font-family:var(--font-cond),sans-serif;font-weight:400;font-size:17px}
+.gear ul{margin:0;padding:0;list-style:none}
+.gear ul.base li{position:relative;padding-left:22px;margin-bottom:5px}
+.gear ul.base li::before{content:"";position:absolute;left:2px;top:.42em;width:10px;height:10px;border:2px solid var(--ink);border-radius:2px}
+.shifts li{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}
+.shifts .mk{flex:none;width:22px;height:22px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:4px;font-weight:700;font-size:14px;line-height:1;margin-top:1px}
+.shifts .add .mk{background:var(--c);color:#fbf4e3}
+.shifts .swap .mk{background:var(--mustard);color:var(--ink)}
+.shifts .skip .mk{background:#fbf4e3;color:var(--ink)}
+.shifts .skip{color:var(--mut)}
+@media(max-width:820px){.gseg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.gcards{grid-template-columns:minmax(0,1fr)}}

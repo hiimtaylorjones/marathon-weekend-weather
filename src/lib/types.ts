@@ -42,6 +42,7 @@ export interface Scenario {
   short: string;
   color: string;
   blurb: string;
+  /** What-to-bring tips. Not shown on the scenario cards for now; kept to rework into another section. */
   plan: string[];
 }
 

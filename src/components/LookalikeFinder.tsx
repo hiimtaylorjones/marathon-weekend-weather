@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { CLIMATE, RACE_DAYS, RACE_WEEKENDS, TARGET } from "@/lib/data";
 import { isWet, marathonDay, patternOf, rankLookalikes, SCENARIO_BY_KEY, type ForecastInput } from "@/lib/scenarios";
 import type { RaceWeekend } from "@/lib/types";
@@ -51,6 +51,36 @@ export function LookalikeFinder({ initial }: Props) {
   const pool = preRace ? [...RACE_WEEKENDS, ...PRE_RACE] : RACE_WEEKENDS;
   const matches = rankLookalikes(pool, input, TARGET.expectedOni);
   const given = input.filter((x) => x.low != null || x.high != null).length;
+
+  // Animate re-ranking (FLIP): rows slide from their old slot to the new one; newly ranked rows fade in.
+  const listRef = useRef<HTMLOListElement>(null);
+  const lastTops = useRef(new Map<string, number>());
+  const order = matches.map((m) => m.weekend.y).join(",");
+  useLayoutEffect(() => {
+    const ol = listRef.current;
+    if (!ol) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prev = lastTops.current;
+    const next = new Map<string, number>();
+    for (const li of Array.from(ol.children) as HTMLElement[]) {
+      const y = li.dataset.y ?? "";
+      next.set(y, li.offsetTop);
+      if (still || prev.size === 0) continue;
+      const before = prev.get(y);
+      if (before == null) {
+        li.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], {
+          duration: 320,
+          easing: "ease-out",
+        });
+      } else if (Math.abs(before - li.offsetTop) > 1) {
+        li.animate([{ transform: `translateY(${before - li.offsetTop}px)` }, { transform: "none" }], {
+          duration: 450,
+          easing: "cubic-bezier(.2,.8,.2,1)",
+        });
+      }
+    }
+    lastTops.current = next;
+  }, [order]);
 
   const set = (i: number, patch: Partial<Field>) =>
     setFields((fs) => fs.map((f, k) => (k === i ? { ...f, ...patch } : f)));
@@ -136,12 +166,12 @@ export function LookalikeFinder({ initial }: Props) {
             : `Matched on El Niño strength only (this winter forecast near ${TARGET.expectedOni.toFixed(1)})`}
           , across {pool.length} {preRace ? "race weekends and pre-race Januaries" : "race weekends"}.
         </div>
-        <ol className="rank">
+        <ol className="rank" ref={listRef} style={{ position: "relative" }}>
           {matches.map(({ weekend: w, score }) => {
             const p = SCENARIO_BY_KEY[patternOf(w.d)];
             const race = w.y >= 1994;
             return (
-              <li key={w.y}>
+              <li key={w.y} data-y={w.y}>
                 <div className="y">{w.y}</div>
                 <div className="lows">
                   {w.d.map((d, i) => (
