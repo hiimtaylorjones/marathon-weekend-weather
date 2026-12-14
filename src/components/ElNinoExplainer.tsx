@@ -147,7 +147,7 @@ export function ElNinoExplainer() {
       <ElNinoDrawer
         teaser={
           <>
-            <span className={s.badge}>Explainer</span>
+            <span className={s.badge}>Background</span>
             <span className={s.teaserText}>
               <b>What is El Niño, and why is 2027 a strange year to predict?</b>
               <span>

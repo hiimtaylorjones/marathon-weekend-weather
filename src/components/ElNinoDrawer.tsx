@@ -27,8 +27,8 @@ export function ElNinoDrawer({ teaser, children }: { teaser: ReactNode; children
       >
         <div className={s.panel} data-scroll>
           <div className={s.bar}>
-            <span className={s.kicker}>El Niño explainer</span>
-            <button type="button" className={s.close} onClick={close} aria-label="Close the El Niño explainer">
+            <span className={s.kicker}>El Niño background</span>
+            <button type="button" className={s.close} onClick={close} aria-label="Close the El Niño background panel">
               ×
             </button>
           </div>
