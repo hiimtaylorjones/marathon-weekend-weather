@@ -35,7 +35,6 @@ export function GearGuide({ likely }: { likely: LikelyScenario }) {
   const s = SCENARIO_BY_KEY[pick];
   const gear = SCENARIO_GEAR[pick];
   const sum = summaries.find((x) => x.key === pick)!;
-  const likelyName = SCENARIO_BY_KEY[likely.key].short;
 
   return (
     <div className="gear" style={{ "--c": s.color } as React.CSSProperties}>
@@ -64,8 +63,7 @@ export function GearGuide({ likely }: { likely: LikelyScenario }) {
             </>
           ) : (
             <>
-              {sum.years.length} of {RACE_WEEKENDS.length} race weekends since 1994 looked like this. Most likely right
-              now: <button type="button" className="linkish" onClick={() => setPick(likely.key)}>{likelyName}</button>.
+              {sum.years.length} of {RACE_WEEKENDS.length} race weekends since 1994 looked like this.
             </>
           )}
         </p>
