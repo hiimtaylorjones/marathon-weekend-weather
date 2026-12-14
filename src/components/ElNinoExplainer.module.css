@@ -1,0 +1,353 @@
+/* El Niño explainer: a teaser card on the predictions page and a side panel that slides in from the right.
+   Kept in a module so it does not touch the shared theme files. Colors come from the theme's variables. */
+
+.slot {
+  margin: 0 0 22px;
+}
+
+.teaser {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: #fbf4e3;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.teaser:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+.teaser:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 3px;
+}
+.badge {
+  flex: none;
+  font-family: var(--font-cond), sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--night);
+  color: #f7ecd4;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  padding: 4px 9px;
+}
+.teaserText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.teaserText b {
+  font-weight: 600;
+  font-size: 16px;
+}
+.teaserText span {
+  font-size: 14px;
+  color: var(--mut);
+}
+.arrow {
+  margin-left: auto;
+  flex: none;
+  font-size: 22px;
+  color: var(--coral);
+  font-weight: 700;
+}
+
+/* ---- Side panel ---- */
+.drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(620px, 100vw);
+  max-width: 100vw;
+  border: none;
+  border-left: 3px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: -8px 0 0 rgba(29, 43, 45, 0.25);
+}
+.drawer[open] {
+  animation: slideIn 0.22s ease-out;
+}
+.drawer::backdrop {
+  background: rgba(17, 72, 74, 0.55);
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer[open] {
+    animation: none;
+  }
+  .teaser {
+    transition: none;
+  }
+}
+
+.panel {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  padding: 0 clamp(18px, 4vw, 34px) 40px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 calc(-1 * clamp(18px, 4vw, 34px)) 12px;
+  padding: 12px clamp(18px, 4vw, 34px);
+  background: var(--bg);
+  border-bottom: 3px solid var(--ink);
+}
+.close {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--mustard);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+.close:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.kicker {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--coral);
+}
+.title {
+  margin: 0 0 12px;
+  font-family: var(--font-cond), sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(24px, 3.2vw, 30px);
+  line-height: 1.05;
+}
+.lead {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.sec {
+  border-top: 3px solid var(--ink);
+  margin-top: 22px;
+  padding-top: 16px;
+}
+.sec h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-cond), sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  color: var(--night);
+}
+.sec p {
+  margin: 0 0 10px;
+}
+.list {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.list li {
+  margin-bottom: 6px;
+}
+
+/* ---- ONI strip chart ---- */
+.fig {
+  margin: 14px 0 4px;
+  background: #fbf4e3;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 10px 10px 8px;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.zone {
+  fill: var(--mustard);
+  opacity: 0.28;
+}
+.zoneLabel {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--mut);
+}
+.axis {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.tick {
+  font-size: 12px;
+  fill: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+.dot {
+  stroke: #fbf4e3;
+  stroke-width: 2;
+}
+.yearLabel {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.now {
+  stroke: var(--coral);
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+}
+.nowLabel {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--coral);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+  color: var(--mut);
+  padding: 4px 4px 0;
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.axisNote {
+  margin-left: auto;
+}
+
+/* ---- Strong vs other comparison ---- */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0;
+  margin: 6px 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fbf4e3;
+}
+.compare > * {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--dim);
+}
+.compare > :nth-last-child(-n + 3) {
+  border-bottom: none;
+}
+.head {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: right;
+}
+.sub {
+  display: block;
+  font-size: 12px;
+  color: var(--mut);
+  text-align: right;
+}
+.rowLabel {
+  font-size: 14px;
+}
+.val {
+  text-align: right;
+  font-family: var(--font-cond), sans-serif;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.compare > :nth-child(3n + 2) {
+  background: rgba(229, 88, 28, 0.1);
+}
+
+.bottom {
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.sources {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.sources li {
+  margin-bottom: 4px;
+}
+.sources a {
+  color: var(--night);
+}
+.fine {
+  font-size: 12px;
+  color: var(--mut);
+}
+
+/* ---- Phones ---- */
+@media (max-width: 560px) {
+  .teaser {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .teaserText {
+    flex: 1 1 100%;
+    order: 3;
+  }
+  .arrow {
+    order: 2;
+  }
+  /* The chart scales down to about half size on a phone, so its labels use bigger units to stay readable. */
+  .zoneLabel,
+  .tick,
+  .yearLabel {
+    font-size: 20px;
+  }
+  .nowLabel {
+    font-size: 21px;
+  }
+  .compare {
+    grid-template-columns: 1fr auto auto;
+  }
+  .compare > * {
+    padding: 7px 8px;
+  }
+  .head {
+    font-size: 13px;
+  }
+}

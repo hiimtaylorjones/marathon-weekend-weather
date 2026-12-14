@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { ElNinoExplainer } from "@/components/ElNinoExplainer";
 import { ForecastPanel } from "@/components/ForecastPanel";
 import { LookalikeFinder } from "@/components/LookalikeFinder";
 import { ScenarioBoards } from "@/components/ScenarioBoards";
@@ -37,6 +38,7 @@ async function LiveSections() {
       <section className="band" id="scenarios">
         <div className="wrap">
           <ForecastPanel forecast={forecast} />
+          <ElNinoExplainer />
           <span className="era race">{RACE_ERA_LABEL}</span>
           <h2>
             In strong El Niño race years, {leader.n} of {strongRace.length} weekends were {leader.s.name.toLowerCase()}
