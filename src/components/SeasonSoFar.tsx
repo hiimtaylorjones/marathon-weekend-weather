@@ -109,7 +109,7 @@ export function SeasonSoFar() {
           <b>Wet, with warm nights.</b> About {rainX.toFixed(0)}× the usual rain and nights {nightDiff}° warmer than normal,
           while days are {dayDiff === 0 ? "right at" : `${Math.abs(dayDiff)}° ${dayDiff > 0 ? "above" : "below"}`} normal. Clouds
           and rain keep days from heating up and nights from cooling off. That is what a strong El Niño usually does to
-          Florida, so this one is showing up as advertised.
+          Florida, so this one is showing up as predicted.
         </p>
       </div>
 
