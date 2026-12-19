@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import seasonFile from "../../data/season-so-far.json";
 import { RACE_WEEKENDS } from "@/lib/data";
 import { isStrong, patternOf, SCENARIO_BY_KEY } from "@/lib/scenarios";
@@ -95,7 +98,100 @@ function Strip({ m, falls }: { m: Metric; falls: FallYear[] }) {
   );
 }
 
+function Gauge({ m, falls }: { m: Metric; falls: FallYear[] }) {
+  // Position by rank, not by value: 0% = lowest past year, 100% = highest.
+  const vals = falls.map((f) => f[m.key] as number).sort((a, b) => a - b);
+  const n = vals.length;
+  const pos = (v: number) => {
+    const below = vals.filter((x) => x < v).length;
+    const ties = vals.filter((x) => x === v).length;
+    return (below + ties / 2) / n;
+  };
+  const W = 600;
+  const H = 78;
+  const L = 14;
+  const R = W - 14;
+  const x = (p: number) => L + p * (R - L);
+  const cy = 40;
+  const nowP = Math.min(1, pos(S.now[m.key]));
+  const strong = falls.filter((f) => f.oni != null && isStrong(f.oni));
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="ssf-strip" role="img" aria-label={`${m.label}: where this year ranks among past years`}>
+      <rect x={L} y={cy - 9} width={R - L} height={18} rx={9} fill="var(--dim)" opacity={0.55} />
+      <rect x={x(0.25)} y={cy - 9} width={x(0.75) - x(0.25)} height={18} fill="var(--night)" opacity={0.35} />
+      <text x={(x(0.25) + x(0.75)) / 2} y={cy - 14} textAnchor="middle" className="ssf-band" style={{ display: m.key === "rain" ? undefined : "none" }}>
+        typical half of years
+      </text>
+      <line x1={x(pos(S.normal[m.key]))} x2={x(pos(S.normal[m.key]))} y1={cy - 15} y2={cy + 15} stroke="var(--ink)" strokeWidth={2} strokeDasharray="3 3" />
+      {strong.map((f) => (
+        <path key={f.fall} d={`M${x(pos(f[m.key] as number))} ${cy + 12}l-5 9h10z`} fill="var(--coral)">
+          <title>{`Fall ${f.fall} (strong El Niño): ${m.fmt(f[m.key] as number)}`}</title>
+        </path>
+      ))}
+      <text x={L} y={H - 2} className="ssf-tick">
+        lowest · {m.fmt(vals[0])}
+      </text>
+      <text x={R} y={H - 2} textAnchor="end" className="ssf-tick">
+        highest · {m.fmt(vals[n - 1])}
+      </text>
+      <circle cx={x(nowP)} cy={cy} r={11} fill="var(--coral)" stroke="var(--ink)" strokeWidth={3}>
+        <title>{`This year: ${m.fmt(S.now[m.key])}`}</title>
+      </circle>
+      <text x={x(nowP)} y={13} textAnchor="middle" className="ssf-now">
+        {NOW_YEAR}
+      </text>
+    </svg>
+  );
+}
+
+function YearLine({ m, falls }: { m: Metric; falls: FallYear[] }) {
+  const pts = falls.map((f) => ({ y: f.fall, v: f[m.key] as number, strong: f.oni != null && isStrong(f.oni) }));
+  const vals = pts.map((p) => p.v).concat(S.now[m.key], S.normal[m.key]);
+  const lo = Math.min(...vals);
+  const hi = Math.max(...vals);
+  const W = 600;
+  const H = 110;
+  const y0 = falls[0].fall;
+  const x = (yr: number) => 30 + ((yr - y0) / (NOW_YEAR - y0)) * (W - 50);
+  const y = (v: number) => 92 - ((v - lo) / (hi - lo || 1)) * 74;
+  const path = pts.map((p, i) => `${i ? "L" : "M"}${x(p.y)} ${y(p.v)}`).join("");
+  const ticks = [y0, 2000, 2010, 2020].filter((t) => t >= y0);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="ssf-strip" role="img" aria-label={`${m.label} for the fall before each Marathon Weekend, by year`}>
+      <line x1={24} x2={W - 8} y1={y(S.normal[m.key])} y2={y(S.normal[m.key])} stroke="var(--ink)" strokeWidth={1.5} strokeDasharray="4 4" />
+      <text x={W - 8} y={y(S.normal[m.key]) + 13} textAnchor="end" className="ssf-tick">
+        normal
+      </text>
+      <path d={`${path}L${x(NOW_YEAR)} ${y(S.now[m.key])}`} fill="none" stroke="var(--night)" strokeWidth={2} opacity={0.6} />
+      {pts.map((p) => (
+        <circle key={p.y} cx={x(p.y)} cy={y(p.v)} r={p.strong ? 5.5 : 3.5} fill={p.strong ? "#fbf4e3" : "var(--night)"} stroke={p.strong ? "var(--coral)" : "none"} strokeWidth={3}>
+          <title>{`Fall ${p.y}: ${m.fmt(p.v)}${p.strong ? " · strong El Niño" : ""}`}</title>
+        </circle>
+      ))}
+      <circle cx={x(NOW_YEAR)} cy={y(S.now[m.key])} r={9} fill="var(--coral)" stroke="var(--ink)" strokeWidth={3}>
+        <title>{`This year: ${m.fmt(S.now[m.key])}`}</title>
+      </circle>
+      {ticks.map((t) => (
+        <text key={t} x={x(t)} y={H - 2} textAnchor="middle" className="ssf-tick">
+          {t}
+        </text>
+      ))}
+      <text x={x(NOW_YEAR)} y={H - 2} textAnchor="end" className="ssf-now">
+        {NOW_YEAR}
+      </text>
+    </svg>
+  );
+}
+
+type View = "dots" | "gauge" | "years";
+const VIEWS: { key: View; label: string }[] = [
+  { key: "dots", label: "Dots" },
+  { key: "gauge", label: "Gauge" },
+  { key: "years", label: "By year" },
+];
+
 export function SeasonSoFar() {
+  const [view, setView] = useState<View>("dots");
   const falls = S.years.filter((f) => f.race != null && f.race >= 1994);
   const below = (k: keyof Window30) => falls.filter((f) => (f[k] as number) < S.now[k]).length;
   const closest = S.closest
@@ -119,6 +215,13 @@ export function SeasonSoFar() {
       </div>
 
       <div className="ssf-rows">
+        <div className="ssf-views" role="tablist" aria-label="Chart style">
+          {VIEWS.map((v) => (
+            <button key={v.key} role="tab" aria-selected={view === v.key} onClick={() => setView(v.key)}>
+              {v.label}
+            </button>
+          ))}
+        </div>
         {METRICS.map((m) => {
           return (
             <div className="ssf-row" key={m.key}>
@@ -129,14 +232,23 @@ export function SeasonSoFar() {
                   normal {m.fmt(S.normal[m.key])} · more than {below(m.key)} of {falls.length} past years
                 </span>
               </div>
-              <Strip m={m} falls={falls} />
+              {view === "dots" ? <Strip m={m} falls={falls} /> : view === "gauge" ? <Gauge m={m} falls={falls} /> : <YearLine m={m} falls={falls} />}
             </div>
           );
         })}
         <p className="ssf-key">
           <span><span className="k now" /> this year</span>
-          <span><span className="k past" /> same 30 days before a past Marathon Weekend</span>
-          <span><span className="k strong" /> strong El Niño winter</span>
+          {view === "gauge" ? (
+            <>
+              <span><span className="k kband" /> middle half of past years (1994–2026 races)</span>
+              <span><span className="k tri" /> a strong El Niño fall</span>
+            </>
+          ) : (
+            <>
+              <span><span className="k past" /> {view === "years" ? "fall before each past Marathon Weekend" : "same 30 days before a past Marathon Weekend"}</span>
+              <span><span className="k strong" /> strong El Niño winter</span>
+            </>
+          )}
           <span><span className="k norm" /> 1991–2020 normal</span>
         </p>
       </div>
