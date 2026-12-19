@@ -146,8 +146,6 @@ svg text{font:13px var(--font-body),sans-serif;fill:var(--mut);paint-order:strok
 .ssf-key>span{white-space:nowrap}
 .ssf-key .k{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px}
 .ssf-key .k.now{background:var(--coral);border:2px solid var(--ink)}
-.ssf-key .k.past{background:var(--night);opacity:.6}
-.ssf-key .k.strong{background:#fbf4e3;border:3px solid var(--coral)}
 .ssf-key .k.norm{border-radius:0;width:2px;height:14px;background:var(--ink)}
 .ssf-bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .ssf-card{border:3px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--ink);background:#fbf4e3;padding:14px 18px}
@@ -161,10 +159,6 @@ svg text{font:13px var(--font-body),sans-serif;fill:var(--mut);paint-order:strok
   .ssf-verdict{flex-direction:column;align-items:flex-start}
   .ssf-stamp{width:64px;height:64px;font-size:13px}
 }
-.ssf-views{display:flex;gap:6px;margin:2px 0 6px}
-.ssf-views button{font:inherit;font-size:13px;font-weight:600;padding:4px 12px;border:2px solid var(--ink);border-radius:4px;background:#fbf4e3;color:var(--ink);cursor:pointer}
-.ssf-views button[aria-selected=true]{background:var(--mustard);box-shadow:3px 3px 0 var(--ink)}
-.ssf-band{font-size:11px;fill:var(--ink);opacity:.75}
 .ssf-key .k.kband{border-radius:3px;width:18px;background:var(--night);opacity:.45}
 .ssf-key .k.tri{border-radius:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--coral)}
 .ssf-zone{font-size:12px;font-weight:700;fill:var(--ink)}
