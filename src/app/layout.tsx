@@ -9,6 +9,7 @@ import "./theme.css";
 
 const body = Rubik({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const cond = Bowlby_One({ variable: "--font-cond", subsets: ["latin"], weight: "400" });
+const REPO = "https://github.com/hiimtaylorjones/marathon-weekend-weather";
 
 export const metadata: Metadata = {
   title: "Marathon Weekend Weather Odds",
@@ -67,7 +68,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </a>
               </p>
               <p style={{ margin: "4px 0 0", fontSize: 13 }}>
-                An independent fan project, not affiliated with or endorsed by Disney or runDisney.
+                © 2026 Taylor Jones · Code{" "}
+                <a href={`${REPO}/blob/main/LICENSE`} style={{ color: "#f7ecd4", whiteSpace: "nowrap" }}>
+                  Apache 2.0
+                </a>{" "}
+                · Content{" "}
+                <a href={`${REPO}/blob/main/CONTENT-LICENSE.md`} style={{ color: "#f7ecd4", whiteSpace: "nowrap" }}>
+                  CC BY 4.0
+                </a>
+              </p>
+              <p style={{ margin: "4px 0 0", fontSize: 13 }}>
+                An independent fan project. Not affiliated with or endorsed by Disney or runDisney. All
+                trademarks belong to their owners.
               </p>
             </div>
           </div>
