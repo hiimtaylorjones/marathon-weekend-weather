@@ -130,7 +130,7 @@ svg text{font:13px var(--font-body),sans-serif;fill:var(--mut);paint-order:strok
 /* "This winter so far" card on the history page */
 .ssf{display:grid;gap:18px;margin-top:16px}
 .ssf-verdict{display:flex;gap:16px;align-items:center;border:3px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--ink);background:#fbf4e3;padding:14px 18px}
-.ssf-verdict p{margin:0;max-width:70ch}
+.ssf-verdict p{margin:0}
 .ssf-stamp{flex:none;font-family:var(--font-cond),sans-serif;text-transform:uppercase;background:var(--coral);color:#fbf4e3;border:3px solid var(--ink);border-radius:50%;width:78px;height:78px;display:grid;place-items:center;font-size:15px;transform:rotate(-8deg);text-align:center;line-height:1}
 .ssf-rows{border:3px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--ink);background:#fbf4e3;padding:12px 18px}
 .ssf-row{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dashed var(--dim)}
@@ -162,4 +162,5 @@ svg text{font:13px var(--font-body),sans-serif;fill:var(--mut);paint-order:strok
 .ssf-key .k.kband{border-radius:3px;width:18px;background:var(--night);opacity:.45}
 .ssf-key .k.tri{border-radius:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--coral)}
 .ssf-zone{font-size:12px;font-weight:700;fill:var(--ink)}
-.ssf-explain{font-size:14px;color:var(--mut);margin:2px 0 4px;max-width:80ch}
+.ssf-explain{font-size:14px;color:var(--mut);margin:2px 0 4px}
+.ssf p{max-width:none}
