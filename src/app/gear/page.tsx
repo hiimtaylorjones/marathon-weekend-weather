@@ -1,28 +1,27 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { GearGuide } from "@/components/GearGuide";
+import { RaceImpact } from "@/components/RaceImpact";
 import { RACE_WEEKENDS } from "@/lib/data";
 import { getRaceForecast } from "@/lib/forecast";
 import { likelyScenario } from "@/lib/scenarios";
 
-export const metadata: Metadata = { title: "Weather gear guidance · Marathon Weekend Weather Odds" };
+export const metadata: Metadata = { title: "How the weather could change your race · Marathon Weekend Weather Odds" };
 
 async function Guide() {
   const forecast = await getRaceForecast();
   const likely = likelyScenario(RACE_WEEKENDS, forecast.status === "ok" ? forecast.days : null);
-  return <GearGuide likely={likely} />;
+  return <RaceImpact likely={likely} />;
 }
 
 export default function GearPage() {
   return (
     <section className="band" id="gear">
       <div className="wrap">
-        <span className="era race">Packing for 2027</span>
-        <h2>Weather gear guidance</h2>
+        <span className="era race">Race day, 2027</span>
+        <h2>How the weather could change your race</h2>
         <p>
-          A base list for each race, then what changes under each of the four weather scenarios. The most likely one is
-          picked for you; tap another to see how your bag would change. Temperatures come from past race weekends with
-          the same pattern at Orlando International Airport.
+          Pick a weather scenario to see whether past races in that weather ran faster or slower, what each part of race
+          morning feels like, and how to layer. The most likely scenario is picked for you.
         </p>
         <Suspense fallback={<p className="cap">Loading the latest forecast…</p>}>
           <Guide />
