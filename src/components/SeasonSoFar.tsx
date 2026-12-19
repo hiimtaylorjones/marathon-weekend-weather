@@ -36,12 +36,12 @@ function shortDate(iso: string): string {
 }
 
 
-type Metric = { key: keyof Window30; label: string; unit: string; fmt: (v: number) => string; lowWord: string };
+type Metric = { key: keyof Window30; label: string; unit: string; fmt: (v: number) => string; zones: [string, string] };
 const METRICS: Metric[] = [
-  { key: "rain", label: "Rain", unit: "in", fmt: (v) => `${v.toFixed(1)}"`, lowWord: "rain" },
-  { key: "wet", label: "Wet days", unit: "days", fmt: (v) => `${Math.round(v)}`, lowWord: "wet days" },
-  { key: "lo", label: "Average low", unit: "°F", fmt: (v) => `${Math.round(v)}°`, lowWord: "warmest nights" },
-  { key: "hi", label: "Average high", unit: "°F", fmt: (v) => `${Math.round(v)}°`, lowWord: "warmest days" },
+  { key: "rain", label: "Rain", unit: "in", fmt: (v) => `${v.toFixed(1)}"`, zones: ["Drier than usual", "Wetter than usual"] },
+  { key: "wet", label: "Wet days", unit: "days", fmt: (v) => `${Math.round(v)}`, zones: ["Fewer wet days", "More wet days"] },
+  { key: "lo", label: "Average low", unit: "°F", fmt: (v) => `${Math.round(v)}°`, zones: ["Cooler nights", "Warmer nights"] },
+  { key: "hi", label: "Average high", unit: "°F", fmt: (v) => `${Math.round(v)}°`, zones: ["Cooler days", "Warmer days"] },
 ];
 
 function Strip({ m, falls }: { m: Metric; falls: FallYear[] }) {
@@ -119,21 +119,24 @@ function Gauge({ m, falls }: { m: Metric; falls: FallYear[] }) {
     <svg viewBox={`0 0 ${W} ${H}`} className="ssf-strip" role="img" aria-label={`${m.label}: where this year ranks among past years`}>
       <rect x={L} y={cy - 9} width={R - L} height={18} rx={9} fill="var(--dim)" opacity={0.55} />
       <rect x={x(0.25)} y={cy - 9} width={x(0.75) - x(0.25)} height={18} fill="var(--night)" opacity={0.35} />
-      <text x={(x(0.25) + x(0.75)) / 2} y={cy - 14} textAnchor="middle" className="ssf-band" style={{ display: m.key === "rain" ? undefined : "none" }}>
-        typical half of years
-      </text>
+
       <line x1={x(pos(S.normal[m.key]))} x2={x(pos(S.normal[m.key]))} y1={cy - 15} y2={cy + 15} stroke="var(--ink)" strokeWidth={2} strokeDasharray="3 3" />
       {strong.map((f) => (
         <path key={f.fall} d={`M${x(pos(f[m.key] as number))} ${cy + 12}l-5 9h10z`} fill="var(--coral)">
           <title>{`Fall ${f.fall} (strong El Niño): ${m.fmt(f[m.key] as number)}`}</title>
         </path>
       ))}
-      <text x={L} y={H - 2} className="ssf-tick">
-        lowest · {m.fmt(vals[0])}
+      <text x={x(0.125)} y={H - 2} textAnchor="middle" className="ssf-tick">
+        {m.zones[0]}
       </text>
-      <text x={R} y={H - 2} textAnchor="end" className="ssf-tick">
-        highest · {m.fmt(vals[n - 1])}
+      <text x={x(0.5)} y={H - 2} textAnchor="middle" className="ssf-zone">
+        Usual: {m.fmt(vals[Math.floor(n * 0.25)])} to {m.fmt(vals[Math.ceil(n * 0.75) - 1])}
       </text>
+      <text x={x(0.875)} y={H - 2} textAnchor="middle" className="ssf-tick">
+        {m.zones[1]}
+      </text>
+      <line x1={x(0.25)} x2={x(0.25)} y1={cy + 10} y2={H - 14} stroke="var(--dim)" strokeWidth={1.5} />
+      <line x1={x(0.75)} x2={x(0.75)} y1={cy + 10} y2={H - 14} stroke="var(--dim)" strokeWidth={1.5} />
       <circle cx={x(nowP)} cy={cy} r={11} fill="var(--coral)" stroke="var(--ink)" strokeWidth={3}>
         <title>{`This year: ${m.fmt(S.now[m.key])}`}</title>
       </circle>
@@ -222,6 +225,12 @@ export function SeasonSoFar() {
             </button>
           ))}
         </div>
+        {view === "gauge" && (
+          <p className="ssf-explain">
+            &ldquo;Usual&rdquo; is the range where half of past years landed. Of the {falls.length} falls before a past
+            Marathon Weekend, {falls.length / 2} were inside it, a quarter were below it and a quarter were above it.
+          </p>
+        )}
         {METRICS.map((m) => {
           return (
             <div className="ssf-row" key={m.key}>
@@ -240,7 +249,7 @@ export function SeasonSoFar() {
           <span><span className="k now" /> this year</span>
           {view === "gauge" ? (
             <>
-              <span><span className="k kband" /> middle half of past years (1994–2026 races)</span>
+              <span><span className="k kband" /> usual range</span>
               <span><span className="k tri" /> a strong El Niño fall</span>
             </>
           ) : (

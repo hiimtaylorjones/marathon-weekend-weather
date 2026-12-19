@@ -167,3 +167,5 @@ svg text{font:13px var(--font-body),sans-serif;fill:var(--mut);paint-order:strok
 .ssf-band{font-size:11px;fill:var(--ink);opacity:.75}
 .ssf-key .k.kband{border-radius:3px;width:18px;background:var(--night);opacity:.45}
 .ssf-key .k.tri{border-radius:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid var(--coral)}
+.ssf-zone{font-size:12px;font-weight:700;fill:var(--ink)}
+.ssf-explain{font-size:14px;color:var(--mut);margin:2px 0 4px;max-width:80ch}
