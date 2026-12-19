@@ -2,7 +2,9 @@
 
 A dashboard for Walt Disney World Marathon Weekend weather: four scenarios for race week, the past race years each one looked like, an hour-by-hour view of race mornings, and a finder that ranks which past race weekend the coming one most resembles. It pulls the National Weather Service forecast for race week every day and feeds it into the scenarios and the finder.
 
-An independent fan project, not affiliated with or endorsed by Disney or runDisney.
+© 2026 Taylor Jones. Code under [Apache 2.0](LICENSE), content under [CC BY 4.0](CONTENT-LICENSE.md).
+
+An independent fan project. Not affiliated with or endorsed by Disney or runDisney. All trademarks belong to their owners.
 
 ## Pages
 
@@ -73,6 +75,16 @@ npm run build
 1. Import this repository at vercel.com/new. The defaults for Next.js work.
 2. Add an environment variable `CRON_SECRET` (any long random string). Vercel sends it to the cron route, which rejects calls without it.
 3. Deploy. The Hobby plan allows one cron run per day, which is what this uses.
+
+## License and credit
+
+Copyright © 2026 Taylor Jones.
+
+- **Code** is licensed under the [Apache License 2.0](LICENSE). If you copy or fork it, keep the copyright notice, the license and the [NOTICE](NOTICE) file, which asks you to credit this project and its author.
+- **Content** (the writing, the analysis and the original artwork) is licensed under [CC BY 4.0](CONTENT-LICENSE.md). Reuse it with credit to Taylor Jones and a link back to this repository.
+- **Name and branding are not licensed.** Forks and copies must use their own name, title and look, so readers can tell them apart from this site.
+- **Disney trademarks.** This is an independent fan project, not affiliated with or endorsed by Disney or runDisney. Disney, runDisney, Walt Disney World, EPCOT and related race and park names belong to their owners and are used only to describe the events. The art is original and uses no Disney logos or characters.
+- **Data.** NOAA weather data is in the public domain. Race results are facts from public results pages, credited where they're used.
 
 ## Ideas for later
 

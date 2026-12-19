@@ -1,0 +1,24 @@
+Marathon Weekend Weather Odds
+Copyright 2026 Taylor Jones
+https://github.com/hiimtaylorjones/marathon-weekend-weather
+
+This product includes software and content created by Taylor Jones.
+
+If you copy, fork or redistribute this project, keep this NOTICE file and
+credit the original project and author in a place readers will see it, such
+as your README and your site's footer.
+
+The project's name, title and visual identity are not licensed for reuse.
+Forks and copies must use their own name and branding.
+
+The source code is licensed under the Apache License, Version 2.0 (LICENSE).
+The written content, analysis and original artwork are licensed under the
+Creative Commons Attribution 4.0 International License (CONTENT-LICENSE.md).
+
+This is an independent fan project. It is not affiliated with, sponsored by
+or endorsed by Disney or runDisney. Disney, runDisney, Walt Disney World,
+EPCOT and related race and park names are trademarks of their respective
+owners and are used here only to describe the events.
+
+Weather data comes from NOAA (ACIS, CPC, National Weather Service) and the
+Iowa Environmental Mesonet ASOS archive. NOAA data is in the public domain.
