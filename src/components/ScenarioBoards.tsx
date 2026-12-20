@@ -7,13 +7,15 @@ import type { ScenarioKey } from "@/lib/types";
 import { HourlyPanel } from "./HourlyPanel";
 
 interface Props {
+  /** Today's odds for each scenario (see currentOdds), shown as the big numbers. */
+  odds: Record<ScenarioKey, number>;
   /** Share of strong El Niño Januaries since 1950 with each pattern. */
   climateShare: Record<ScenarioKey, number>;
   /** Live forecast temperatures by race day (4 AM to 2 PM), when available. */
   forecastHourly?: ((number | null)[] | null)[];
 }
 
-export function ScenarioBoards({ climateShare, forecastHourly }: Props) {
+export function ScenarioBoards({ odds, climateShare, forecastHourly }: Props) {
   const [open, setOpen] = useState<Partial<Record<ScenarioKey, number>>>({});
   const total = RACE_WEEKENDS.length;
   const strongTotal = RACE_WEEKENDS.filter((w) => isStrong(w.oni)).length;
@@ -31,11 +33,11 @@ export function ScenarioBoards({ climateShare, forecastHourly }: Props) {
               <div>
                 <h3>{s.name}</h3>
                 <div className="cap">
-                  {sum.years.length} of {total} race weekends
+                  {sum.years.length} of {total} race weekends ({pct(sum.share)})
                 </div>
               </div>
               <div className="odds">
-                <div className="num">{pct(sum.share)}</div>
+                <div className="num">{pct(odds[s.key])}</div>
                 <small>
                   {sum.strongYears.length
                     ? `Strong El Niño race years: ${sum.strongYears.length} of ${strongTotal}`

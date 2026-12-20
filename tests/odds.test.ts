@@ -24,7 +24,9 @@ import {
   type Outlook,
 } from "../src/lib/outlooks";
 import {
+  currentOdds,
   historyWithToday,
+  likelyFromOdds,
   leaderOf,
   LOOKALIKE_COUNT,
   ODDS_HISTORY,
@@ -469,5 +471,31 @@ describe("oddsChanges", () => {
 describe("leaderOf", () => {
   it("picks the highest odds", () => {
     assert.equal(leaderOf(base("x", { rain: 0.2, front: 0.1, cold: 0.6, dry: 0.1 })), "cold");
+  });
+});
+
+// ---- One set of odds across the site --------------------------------------------------------------------
+
+describe("currentOdds", () => {
+  const at = "2026-12-20T15:00:00.000Z";
+  it("uses the outlooks when the forecast failed, so the cards never go blank", () => {
+    const s = currentOdds({ status: "error", fetchedAt: at, days: [] });
+    assert.deepEqual(s, snapshotOdds([], "2026-12-20"));
+  });
+  it("dates the odds in Orlando time", () => {
+    // 3 AM UTC on Dec 21 is still Dec 20 in Orlando.
+    assert.equal(currentOdds({ status: "out-of-range", fetchedAt: "2026-12-21T03:00:00.000Z", days: [] }).date, "2026-12-20");
+  });
+  it("switches to the forecast once it covers race week", () => {
+    const s = currentOdds({ status: "ok", fetchedAt: "2027-01-03T15:00:00.000Z", days: FULL([58, 50, 44, 42], [60, 20, 10, 10]) });
+    assert.equal(s.basis, "forecast");
+  });
+});
+
+describe("likelyFromOdds", () => {
+  it("picks the scenario with the best odds, the same one the headline names", () => {
+    const s = snapshotOdds([], "2026-12-20");
+    assert.equal(likelyFromOdds(s).key, leaderOf(s));
+    assert.match(likelyFromOdds(s).reason, /% chance, based on/);
   });
 });

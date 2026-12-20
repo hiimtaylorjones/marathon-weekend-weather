@@ -2,8 +2,8 @@ import historyFile from "../../data/odds-history.json";
 import oniFile from "../../data/oni-latest.json";
 import { RACE_WEEKENDS, SCENARIOS, TARGET } from "./data";
 import { outlookFor, outlookOdds, OUTLOOKS, PRODUCT_INFO, chanceText, type Outlook } from "./outlooks";
-import { forecastToInput, isStrong, patternOf, rankLookalikes } from "./scenarios";
-import type { ForecastDay, RaceWeekend, ScenarioKey } from "./types";
+import { forecastToInput, isStrong, patternOf, rankLookalikes, type LikelyScenario } from "./scenarios";
+import type { Forecast, ForecastDay, RaceWeekend, ScenarioKey } from "./types";
 
 /**
  * One day's reading of the scenario odds, as this site showed them. Each day uses the most detailed look ahead
@@ -77,6 +77,21 @@ export function snapshotOdds(
   }
   const strong = weekends.filter((w) => isStrong(w.oni));
   return { date, basis: "elnino", forecastDays: covered, odds: shares(strong), years: strong.map((w) => w.y), oni };
+}
+
+/**
+ * The odds the whole site shows right now: the scenario cards, the headline, the tracker and the race guide's
+ * "most likely" pick. Dated by the cached forecast's fetch time, since reading the clock would break prerendering.
+ * When the forecast failed, the outlooks still apply.
+ */
+export function currentOdds(forecast: Forecast): OddsSnapshot {
+  return snapshotOdds(forecast.status === "ok" ? forecast.days : [], easternDate(new Date(forecast.fetchedAt)));
+}
+
+/** The scenario with the best odds, for the race guide. */
+export function likelyFromOdds(s: OddsSnapshot): LikelyScenario {
+  const key = leaderOf(s);
+  return { key, source: s.basis, reason: `${Math.round(s.odds[key] * 100)}% chance, based on ${basisLabel(s)}.` };
 }
 
 /** The saved history, with today's live reading in place of (or after) any saved entry for today. */
