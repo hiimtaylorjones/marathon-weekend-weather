@@ -1,8 +1,8 @@
 /**
  * Save today's scenario odds to data/odds-history.json, so the site can show how they have shifted.
  *
- *     npx tsx scripts/record-odds.ts
- *     npx tsx scripts/record-odds.ts --date 2026-12-08 --no-forecast --rebuilt   # fill in a past day
+ *     npx --yes tsx@4 scripts/record-odds.ts
+ *     npx --yes tsx@4 scripts/record-odds.ts --date 2026-12-08 --no-forecast --rebuilt   # fill in a past day
  *
  * The daily GitHub Actions job runs it after rebuilding the historical data. It fetches the National Weather
  * Service forecast for EPCOT; if that fails the day is skipped rather than saved without the forecast, since a

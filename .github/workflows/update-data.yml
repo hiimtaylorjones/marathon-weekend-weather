@@ -46,7 +46,7 @@ jobs:
         working-directory: repo
         run: |
           npm ci --no-audit --no-fund
-          npx tsx scripts/record-odds.ts
+          npx --yes tsx@4 scripts/record-odds.ts
 
       - name: Commit changes and redeploy
         working-directory: repo
