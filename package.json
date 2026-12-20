@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "record-odds": "tsx scripts/record-odds.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -20,6 +22,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }

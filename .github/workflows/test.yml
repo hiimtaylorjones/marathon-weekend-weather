@@ -1,0 +1,32 @@
+# Runs the unit tests (npm test) on every pull request and on pushes to main, including the
+# daily data refresh, so a change that shifts the odds math or breaks the data shows up.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # A plain clone rather than actions/checkout, because this repository uses SHA-256
+      # object IDs and git clone detects that by itself.
+      - name: Clone
+        run: |
+          git clone --depth 50 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" repo
+          cd repo && git fetch --depth 50 origin "${{ github.event.pull_request.head.sha || github.sha }}" && git checkout -q FETCH_HEAD
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install
+        working-directory: repo
+        run: npm ci --no-audit --no-fund
+
+      - name: Test
+        working-directory: repo
+        run: npm test
