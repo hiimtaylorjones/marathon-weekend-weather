@@ -26,7 +26,7 @@ function speedLine(m: MorningType, race: "half" | "full") {
   const pct = race === "half" ? e.half : e.full;
   if (m === "mild") return "the baseline";
   if (e.withinNoise)
-    return `about the same (${pct}% slower, too small to call)`;
+    return "no notable change";
   return `about ${pct}% slower (≈${minutesOf(pct, race)} min)`;
 }
 
