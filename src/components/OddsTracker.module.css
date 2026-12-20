@@ -1,0 +1,182 @@
+/* "How the odds have shifted" panel. Colors come from the theme's variables. */
+
+.now {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.now li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 8px 10px;
+  background: #fbf4e3;
+  border: 2px solid var(--ink);
+  border-left: 8px solid var(--c);
+  border-radius: 4px;
+}
+.name {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.num {
+  font-family: var(--font-cond), sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+.delta {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 4px 0 6px;
+}
+.grid {
+  stroke: var(--ink);
+  stroke-opacity: 0.12;
+  stroke-width: 1;
+}
+.base {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.axis {
+  font-size: 11px;
+  fill: var(--mut);
+}
+.axisBold {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.zone {
+  fill: var(--ink);
+  fill-opacity: 0.05;
+}
+.race {
+  fill: var(--mustard);
+  fill-opacity: 0.35;
+}
+.zoneLabel {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.log {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.log li {
+  padding: 8px 0 8px 12px;
+  border-left: 3px solid var(--night);
+  margin-bottom: 8px;
+}
+.log b {
+  display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--night);
+}
+
+.table summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--night);
+}
+.table table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.table th,
+.table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid rgba(29, 43, 45, 0.2);
+  text-align: right;
+}
+.table th:first-child,
+.table td:last-child {
+  text-align: left;
+}
+
+@media (max-width: 480px) {
+  .now {
+    grid-template-columns: 1fr;
+  }
+}
+
+.basis {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: #fbf4e3;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  font-size: 15px;
+}
+.switch {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.legend .switchKey {
+  width: 0;
+  height: 14px;
+  border-left: 2px dashed var(--ink);
+  border-radius: 0;
+}
+.skill {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin: 4px 0 8px;
+}
+.skill th,
+.skill td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 6px;
+  border-bottom: 1px solid rgba(29, 43, 45, 0.2);
+}
+.skill thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mut);
+}
+.skill tr[aria-current="true"] {
+  background: rgba(233, 178, 48, 0.3);
+}

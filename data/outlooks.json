@@ -1,0 +1,85 @@
+{
+ "raceWeek": [
+  "2027-01-07",
+  "2027-01-10"
+ ],
+ "checkedFiles": [
+  "monthupd_temp_202608.zip",
+  "monthupd_temp_202609.zip",
+  "monthupd_temp_202610.zip",
+  "monthupd_temp_202611.zip",
+  "seastemp_202608.zip",
+  "seastemp_202609.zip",
+  "seastemp_202610.zip",
+  "seastemp_202611.zip",
+  "seastemp_202612.zip",
+  "wk34temp_20261218.zip"
+ ],
+ "outlooks": [
+  {
+   "product": "seasonal",
+   "issued": "2026-10-15",
+   "valid": "NDJ 2026-2027",
+   "temp": {
+    "cat": "EC",
+    "prob": 33
+   },
+   "prcp": {
+    "cat": "Above",
+    "prob": 60
+   }
+  },
+  {
+   "product": "seasonal",
+   "issued": "2026-11-19",
+   "valid": "DJF 2026-2027",
+   "temp": {
+    "cat": "EC",
+    "prob": 33
+   },
+   "prcp": {
+    "cat": "Above",
+    "prob": 70
+   }
+  },
+  {
+   "product": "seasonal",
+   "issued": "2026-12-17",
+   "valid": "JFM 2027",
+   "temp": {
+    "cat": "EC",
+    "prob": 33
+   },
+   "prcp": {
+    "cat": "Above",
+    "prob": 80
+   }
+  },
+  {
+   "product": "monthly",
+   "issued": "2026-12-17",
+   "valid": "Jan 2027",
+   "temp": {
+    "cat": "EC",
+    "prob": 33
+   },
+   "prcp": {
+    "cat": "Above",
+    "prob": 70
+   }
+  },
+  {
+   "product": "week34",
+   "issued": "2026-12-18",
+   "valid": "2027-01-02 to 2027-01-15",
+   "temp": {
+    "cat": "EC",
+    "prob": 33
+   },
+   "prcp": {
+    "cat": "Above",
+    "prob": 50
+   }
+  }
+ ]
+}

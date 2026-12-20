@@ -2,9 +2,11 @@ import { Suspense } from "react";
 import { ElNinoExplainer } from "@/components/ElNinoExplainer";
 import { ForecastPanel } from "@/components/ForecastPanel";
 import { LookalikeFinder } from "@/components/LookalikeFinder";
+import { OddsTracker } from "@/components/OddsTracker";
 import { ScenarioBoards } from "@/components/ScenarioBoards";
 import { CLIMATE, RACE_ERA_LABEL, RACE_WEEKENDS, SCENARIOS, TARGET } from "@/lib/data";
 import { getRaceForecast } from "@/lib/forecast";
+import { easternDate, snapshotOdds } from "@/lib/oddsHistory";
 import { forecastToInput, isStrong, patternOf } from "@/lib/scenarios";
 import type { ScenarioKey } from "@/lib/types";
 
@@ -33,6 +35,9 @@ async function LiveSections() {
         ),
       )
     : null;
+  // Today's reading for the odds tracker; skipped when the forecast failed, so a glitch doesn't look like a shift.
+  // Dated by the cached forecast's fetch time: reading the clock here would break prerendering.
+  const today = forecast.status === "error" ? null : snapshotOdds(forecast.days, easternDate(new Date(forecast.fetchedAt)));
   return (
     <>
       <section className="band" id="scenarios">
@@ -57,6 +62,7 @@ async function LiveSections() {
               <span className="yr">2023</span>Other race years
             </span>
           </div>
+          <OddsTracker today={today} />
           <ScenarioBoards climateShare={climateShare} forecastHourly={hourly} />
         </div>
       </section>
