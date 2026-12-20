@@ -202,7 +202,7 @@ export const SCENARIO_IMPACT: Record<ScenarioKey, ScenarioImpact> = {
     morning: "cold",
     verdict:
       "About the same as a mild morning. Cold doesn't make the field faster here.",
-    goal: "Past cold starts ran about 1% slower than mild ones, which is too small to call. Being too bundled or too chilled costs more than the cold itself.",
+    goal: "Past cold starts showed no notable change in finish times compared with mild ones. Being too bundled or too chilled costs more than the cold itself.",
     stages: [
       {
         when: "In the corral",
