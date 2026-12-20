@@ -36,7 +36,8 @@ async function LiveSections() {
       )
     : null;
   // Today's reading for the odds tracker; skipped when the forecast failed, so a glitch doesn't look like a shift.
-  const today = forecast.status === "error" ? null : snapshotOdds(forecast.days, easternDate());
+  // Dated by the cached forecast's fetch time: reading the clock here would break prerendering.
+  const today = forecast.status === "error" ? null : snapshotOdds(forecast.days, easternDate(new Date(forecast.fetchedAt)));
   return (
     <>
       <section className="band" id="scenarios">
