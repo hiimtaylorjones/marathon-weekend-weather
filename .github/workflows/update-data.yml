@@ -1,4 +1,4 @@
-# Refreshes the historical weather data every day and commits any change. A new deploy of
+# Refreshes the historical weather data and records the day's scenario odds every day, and commits any change. A new deploy of
 # the site recalculates the scenario odds and look-alike years from the updated data.
 name: Update historical data
 
@@ -36,6 +36,18 @@ jobs:
         working-directory: repo
         run: python3 scripts/update_data.py build
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Saves today's scenario odds (from the live forecast once it reaches race week) for the
+      # "How the odds have shifted" panel.
+      - name: Record today's odds
+        working-directory: repo
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsx scripts/record-odds.ts
+
       - name: Commit changes and redeploy
         working-directory: repo
         env:
@@ -49,7 +61,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git commit -m "Update historical weather data" -m "Automated daily refresh from NOAA ACIS, CPC ONI and IEM."
+          git commit -m "Update historical weather data" -m "Automated daily refresh from NOAA ACIS, CPC ONI, IEM and the NWS forecast."
           git push origin HEAD:main
           if [ -n "$DEPLOY_HOOK" ]; then
             curl -fsS -X POST "$DEPLOY_HOOK" > /dev/null && echo "Triggered Vercel deploy."
