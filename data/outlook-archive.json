@@ -1,0 +1,786 @@
+[
+ {
+  "y": 2013,
+  "product": "seasonal",
+  "issued": "2012-11-15",
+  "valid": "DJF 2012-2013",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2013,
+  "product": "monthly",
+  "issued": "2012-12-20",
+  "valid": "Jan 2013",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2013,
+  "product": "8-14",
+  "issued": "2013-01-02",
+  "valid": "2013-01-10 to 2013-01-16",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2013,
+  "product": "6-10",
+  "issued": "2013-01-04",
+  "valid": "2013-01-10 to 2013-01-14",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2014,
+  "product": "seasonal",
+  "issued": "2013-11-21",
+  "valid": "DJF 2013-2014",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2014,
+  "product": "monthly",
+  "issued": "2013-12-19",
+  "valid": "Jan 2014",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2014,
+  "product": "8-14",
+  "issued": "2014-01-01",
+  "valid": "2014-01-09 to 2014-01-15",
+  "temp": {
+   "cat": "Above",
+   "prob": 50
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2014,
+  "product": "6-10",
+  "issued": "2014-01-03",
+  "valid": "2014-01-09 to 2014-01-13",
+  "temp": {
+   "cat": "Above",
+   "prob": 50
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2015,
+  "product": "seasonal",
+  "issued": "2014-11-20",
+  "valid": "DJF 2014-2015",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2015,
+  "product": "monthly",
+  "issued": "2014-12-18",
+  "valid": "Jan 2015",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2015,
+  "product": "8-14",
+  "issued": "2014-12-31",
+  "valid": "2015-01-08 to 2015-01-14",
+  "temp": {
+   "cat": "Above",
+   "prob": 60
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2015,
+  "product": "6-10",
+  "issued": "2015-01-02",
+  "valid": "2015-01-08 to 2015-01-12",
+  "temp": {
+   "cat": "Below",
+   "prob": 40
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2016,
+  "product": "seasonal",
+  "issued": "2015-11-19",
+  "valid": "DJF 2015-2016",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 70
+  }
+ },
+ {
+  "y": 2016,
+  "product": "monthly",
+  "issued": "2015-12-17",
+  "valid": "Jan 2016",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 50
+  }
+ },
+ {
+  "y": 2016,
+  "product": "8-14",
+  "issued": "2015-12-30",
+  "valid": "2016-01-07 to 2016-01-13",
+  "temp": {
+   "cat": "Above",
+   "prob": 60
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2016,
+  "product": "6-10",
+  "issued": "2016-01-01",
+  "valid": "2016-01-07 to 2016-01-11",
+  "temp": {
+   "cat": "Above",
+   "prob": 60
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 50
+  }
+ },
+ {
+  "y": 2017,
+  "product": "seasonal",
+  "issued": "2016-11-17",
+  "valid": "DJF 2016-2017",
+  "temp": {
+   "cat": "Above",
+   "prob": 40
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 50
+  }
+ },
+ {
+  "y": 2017,
+  "product": "monthly",
+  "issued": "2016-12-15",
+  "valid": "Jan 2017",
+  "temp": {
+   "cat": "Above",
+   "prob": 40
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2017,
+  "product": "8-14",
+  "issued": "2016-12-28",
+  "valid": "2017-01-05 to 2017-01-11",
+  "temp": {
+   "cat": "Above",
+   "prob": 40
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2017,
+  "product": "6-10",
+  "issued": "2016-12-30",
+  "valid": "2017-01-05 to 2017-01-09",
+  "temp": {
+   "cat": "Above",
+   "prob": 50
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2018,
+  "product": "seasonal",
+  "issued": "2017-11-16",
+  "valid": "DJF 2017-2018",
+  "temp": {
+   "cat": "Above",
+   "prob": 40
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2018,
+  "product": "monthly",
+  "issued": "2017-12-21",
+  "valid": "Jan 2018",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2018,
+  "product": "8-14",
+  "issued": "2017-12-27",
+  "valid": "2018-01-04 to 2018-01-10",
+  "temp": {
+   "cat": "Below",
+   "prob": 40
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2018,
+  "product": "6-10",
+  "issued": "2017-12-29",
+  "valid": "2018-01-04 to 2018-01-08",
+  "temp": {
+   "cat": "Below",
+   "prob": 40
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2019,
+  "product": "seasonal",
+  "issued": "2018-11-15",
+  "valid": "DJF 2018-2019",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 50
+  }
+ },
+ {
+  "y": 2019,
+  "product": "monthly",
+  "issued": "2018-12-20",
+  "valid": "Jan 2019",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2019,
+  "product": "8-14",
+  "issued": "2019-01-02",
+  "valid": "2019-01-10 to 2019-01-16",
+  "temp": {
+   "cat": "Above",
+   "prob": 40
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2019,
+  "product": "6-10",
+  "issued": "2019-01-04",
+  "valid": "2019-01-10 to 2019-01-14",
+  "temp": {
+   "cat": "Normal",
+   "prob": 36
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2020,
+  "product": "seasonal",
+  "issued": "2019-11-21",
+  "valid": "DJF 2019-2020",
+  "temp": {
+   "cat": "Above",
+   "prob": 40
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2020,
+  "product": "monthly",
+  "issued": "2019-12-19",
+  "valid": "Jan 2020",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2020,
+  "product": "8-14",
+  "issued": "2020-01-01",
+  "valid": "2020-01-09 to 2020-01-15",
+  "temp": {
+   "cat": "Above",
+   "prob": 80
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2020,
+  "product": "6-10",
+  "issued": "2020-01-03",
+  "valid": "2020-01-09 to 2020-01-13",
+  "temp": {
+   "cat": "Above",
+   "prob": 80
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2022,
+  "product": "seasonal",
+  "issued": "2021-11-18",
+  "valid": "DJF 2021-2022",
+  "temp": {
+   "cat": "Above",
+   "prob": 50
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2022,
+  "product": "monthly",
+  "issued": "2021-12-16",
+  "valid": "Jan 2022",
+  "temp": {
+   "cat": "Above",
+   "prob": 40
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2022,
+  "product": "8-14",
+  "issued": "2021-12-29",
+  "valid": "2022-01-06 to 2022-01-12",
+  "temp": {
+   "cat": "Above",
+   "prob": 60
+  },
+  "prcp": {
+   "cat": "Normal",
+   "prob": 36
+  }
+ },
+ {
+  "y": 2022,
+  "product": "6-10",
+  "issued": "2021-12-31",
+  "valid": "2022-01-06 to 2022-01-10",
+  "temp": {
+   "cat": "Above",
+   "prob": 50
+  },
+  "prcp": {
+   "cat": "Normal",
+   "prob": 36
+  }
+ },
+ {
+  "y": 2023,
+  "product": "seasonal",
+  "issued": "2022-11-17",
+  "valid": "DJF 2022-2023",
+  "temp": {
+   "cat": "Above",
+   "prob": 40
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 50
+  }
+ },
+ {
+  "y": 2023,
+  "product": "monthly",
+  "issued": "2022-12-15",
+  "valid": "Jan 2023",
+  "temp": {
+   "cat": "Above",
+   "prob": 40
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2023,
+  "product": "week34",
+  "issued": "2022-12-16",
+  "valid": "2022-12-31 to 2023-01-13",
+  "temp": {
+   "cat": "Below",
+   "prob": 60
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2023,
+  "product": "8-14",
+  "issued": "2022-12-28",
+  "valid": "2023-01-05 to 2023-01-11",
+  "temp": {
+   "cat": "Above",
+   "prob": 50
+  },
+  "prcp": {
+   "cat": "Normal",
+   "prob": 36
+  }
+ },
+ {
+  "y": 2023,
+  "product": "6-10",
+  "issued": "2022-12-30",
+  "valid": "2023-01-05 to 2023-01-09",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "Normal",
+   "prob": 36
+  }
+ },
+ {
+  "y": 2024,
+  "product": "seasonal",
+  "issued": "2023-11-16",
+  "valid": "DJF 2023-2024",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 60
+  }
+ },
+ {
+  "y": 2024,
+  "product": "monthly",
+  "issued": "2023-12-21",
+  "valid": "Jan 2024",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 50
+  }
+ },
+ {
+  "y": 2024,
+  "product": "week34",
+  "issued": "2023-12-15",
+  "valid": "2023-12-30 to 2024-01-12",
+  "temp": {
+   "cat": "Below",
+   "prob": 60
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 60
+  }
+ },
+ {
+  "y": 2024,
+  "product": "8-14",
+  "issued": "2023-12-27",
+  "valid": "2024-01-04 to 2024-01-10",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 50
+  }
+ },
+ {
+  "y": 2024,
+  "product": "6-10",
+  "issued": "2023-12-29",
+  "valid": "2024-01-04 to 2024-01-08",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 50
+  }
+ },
+ {
+  "y": 2025,
+  "product": "seasonal",
+  "issued": "2024-11-21",
+  "valid": "DJF 2024-2025",
+  "temp": {
+   "cat": "Above",
+   "prob": 50
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 50
+  }
+ },
+ {
+  "y": 2025,
+  "product": "monthly",
+  "issued": "2024-12-19",
+  "valid": "Jan 2025",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 50
+  }
+ },
+ {
+  "y": 2025,
+  "product": "week34",
+  "issued": "2024-12-20",
+  "valid": "2025-01-04 to 2025-01-17",
+  "temp": {
+   "cat": "Below",
+   "prob": 55
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 50
+  }
+ },
+ {
+  "y": 2025,
+  "product": "8-14",
+  "issued": "2025-01-01",
+  "valid": "2025-01-09 to 2025-01-15",
+  "temp": {
+   "cat": "Below",
+   "prob": 70
+  },
+  "prcp": {
+   "cat": "Above",
+   "prob": 40
+  }
+ },
+ {
+  "y": 2025,
+  "product": "6-10",
+  "issued": "2025-01-03",
+  "valid": "2025-01-09 to 2025-01-13",
+  "temp": {
+   "cat": "Below",
+   "prob": 80
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2026,
+  "product": "seasonal",
+  "issued": "2025-11-20",
+  "valid": "DJF 2025-2026",
+  "temp": {
+   "cat": "Above",
+   "prob": 50
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2026,
+  "product": "monthly",
+  "issued": "2025-12-18",
+  "valid": "Jan 2026",
+  "temp": {
+   "cat": "Above",
+   "prob": 50
+  },
+  "prcp": {
+   "cat": "Below",
+   "prob": 50
+  }
+ },
+ {
+  "y": 2026,
+  "product": "week34",
+  "issued": "2025-12-19",
+  "valid": "2026-01-03 to 2026-01-16",
+  "temp": {
+   "cat": "EC",
+   "prob": 33
+  },
+  "prcp": {
+   "cat": "EC",
+   "prob": 33
+  }
+ },
+ {
+  "y": 2026,
+  "product": "8-14",
+  "issued": "2025-12-31",
+  "valid": "2026-01-08 to 2026-01-14",
+  "temp": {
+   "cat": "Above",
+   "prob": 70
+  },
+  "prcp": {
+   "cat": "Normal",
+   "prob": 36
+  }
+ },
+ {
+  "y": 2026,
+  "product": "6-10",
+  "issued": "2026-01-02",
+  "valid": "2026-01-08 to 2026-01-12",
+  "temp": {
+   "cat": "Above",
+   "prob": 70
+  },
+  "prcp": {
+   "cat": "Normal",
+   "prob": 36
+  }
+ }
+]

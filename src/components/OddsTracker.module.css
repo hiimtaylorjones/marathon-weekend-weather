@@ -138,3 +138,45 @@
     grid-template-columns: 1fr;
   }
 }
+
+.basis {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: #fbf4e3;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  font-size: 15px;
+}
+.switch {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.legend .switchKey {
+  width: 0;
+  height: 14px;
+  border-left: 2px dashed var(--ink);
+  border-radius: 0;
+}
+.skill {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin: 4px 0 8px;
+}
+.skill th,
+.skill td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 6px;
+  border-bottom: 1px solid rgba(29, 43, 45, 0.2);
+}
+.skill thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mut);
+}
+.skill tr[aria-current="true"] {
+  background: rgba(233, 178, 48, 0.3);
+}

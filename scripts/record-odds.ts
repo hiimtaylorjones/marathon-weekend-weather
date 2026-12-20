@@ -38,7 +38,7 @@ async function main() {
   const history = JSON.parse(readFileSync(FILE, "utf8")) as OddsSnapshot[];
   const next = [...history.filter((s) => s.date !== date), snap].sort((a, b) => a.date.localeCompare(b.date));
   writeFileSync(FILE, `[\n${next.map((s) => JSON.stringify(s)).join(",\n")}\n]\n`);
-  console.log(`Saved odds for ${date}: ${JSON.stringify(snap.odds)} from ${snap.basis} (${snap.years.join(", ")}).`);
+  console.log(`Saved odds for ${date}: ${JSON.stringify(snap.odds)} from ${snap.basis === "outlook" ? `${snap.outlook!.product} outlook issued ${snap.outlook!.issued}` : `${snap.basis} (${snap.years.join(", ")})`}.`);
 }
 
 main().catch((err) => {

@@ -10,7 +10,19 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, it } from "node:test";
-import { RACE_WEEKENDS, SCENARIOS, THRESHOLDS } from "../src/lib/data";
+import { CLIMATE, RACE_WEEKENDS, SCENARIOS, THRESHOLDS } from "../src/lib/data";
+import {
+  OUTLOOK_ARCHIVE,
+  OUTLOOKS,
+  outlookFor,
+  outlookOdds,
+  outlookSkill,
+  PRODUCT_ORDER,
+  TERCILES,
+  thirdChances,
+  weekendThirds,
+  type Outlook,
+} from "../src/lib/outlooks";
 import {
   historyWithToday,
   leaderOf,
@@ -166,13 +178,136 @@ describe("scenario cards", () => {
   });
 });
 
+// ---- NOAA outlooks ---------------------------------------------------------------------------------------
+
+const EVEN: Pick<Outlook, "temp" | "prcp"> = { temp: { cat: "EC", prob: 33 }, prcp: { cat: "EC", prob: 33 } };
+const lean = (temp: Outlook["temp"], prcp: Outlook["prcp"]): Pick<Outlook, "temp" | "prcp"> => ({ temp, prcp });
+const ol = (product: Outlook["product"], issued: string, prcpProb = 50): Outlook => ({
+  product,
+  issued,
+  valid: "",
+  temp: { cat: "EC", prob: 33 },
+  prcp: { cat: "Above", prob: prcpProb },
+});
+
+describe("thirdChances", () => {
+  for (const c of [
+    { cat: "EC", prob: 33 },
+    { cat: "Above", prob: 40 },
+    { cat: "Above", prob: 70 },
+    { cat: "Below", prob: 90 },
+    { cat: "Normal", prob: 40 },
+  ] as Outlook["temp"][]) {
+    it(`adds up to 100% for ${c.cat} ${c.prob}%`, () => {
+      const t = thirdChances(c);
+      assert.ok(Math.abs(t.Above + t.Normal + t.Below - 1) < 1e-9);
+      for (const v of Object.values(t)) assert.ok(v > 0);
+      if (c.cat !== "EC") assert.equal(t[c.cat as "Above" | "Normal" | "Below"], c.prob / 100);
+    });
+  }
+  it("keeps near normal at a third when one side is favored, as NOAA does", () => {
+    assert.ok(Math.abs(thirdChances({ cat: "Above", prob: 50 }).Normal - 1 / 3) < 1e-9);
+  });
+});
+
+describe("terciles", () => {
+  it("split the 1991-2020 Jan 7-10 temperatures into thirds", () => {
+    const temps = CLIMATE.filter((c) => c.y >= 1991 && c.y <= 2020).map(
+      (c) => c.d.reduce((a, x) => a + (x[0] + (x[1] ?? x[0])) / 2, 0) / 4,
+    );
+    const below = temps.filter((t) => t < TERCILES.temp[0]).length;
+    const above = temps.filter((t) => t >= TERCILES.temp[1]).length;
+    assert.equal(temps.length, 30);
+    assert.equal(below, 10);
+    assert.equal(above, 10);
+  });
+  it("count a dry weekend as below normal rain", () => {
+    const dryYear = RACE_WEEKENDS.find((w) => w.d.every((d) => d[2] === 0))!;
+    assert.equal(weekendThirds(dryYear).prcp, "Below");
+  });
+});
+
+describe("outlookOdds", () => {
+  it("with no lean equals the plain share of all race weekends (the card numbers)", () => {
+    const even = outlookOdds(EVEN);
+    for (const s of summarizeScenarios(RACE_WEEKENDS)) assert.equal(even[s.key], Math.round(s.share * 100) / 100, s.key);
+  });
+  it("adds up to 100%", () => {
+    for (const o of [EVEN, lean({ cat: "Above", prob: 70 }, { cat: "Below", prob: 60 }), lean({ cat: "Normal", prob: 40 }, { cat: "Above", prob: 80 })])
+      assert.ok(Math.abs(sum(outlookOdds(o)) - 1) <= SUM_TOLERANCE);
+  });
+  it("raises the wet scenarios when the outlook leans wet", () => {
+    const even = outlookOdds(EVEN);
+    const wet = outlookOdds(lean({ cat: "EC", prob: 33 }, { cat: "Above", prob: 70 }));
+    assert.ok(wet.rain + wet.front > even.rain + even.front);
+    assert.ok(wet.dry + wet.cold < even.dry + even.cold);
+  });
+  it("raises the cold scenarios when the outlook leans cold", () => {
+    const even = outlookOdds(EVEN);
+    const cold = outlookOdds(lean({ cat: "Below", prob: 70 }, { cat: "EC", prob: 33 }));
+    assert.ok(cold.cold + cold.front > even.cold + even.front);
+  });
+  it("matches a hand calculation for a 70% wet lean", () => {
+    // Weights: rain third Above 0.70, Normal 0.267, Below 0.033 (times 3); temperature even.
+    const w = { Above: 0.7 * 3, Normal: (1 - 0.7 - 0.033) * 3, Below: 0.033 * 3 };
+    let total = 0;
+    const by: Record<string, number> = {};
+    for (const y of RACE_WEEKENDS) {
+      const k = weekendThirds(y).prcp;
+      total += w[k];
+      by[patternOf(y.d)] = (by[patternOf(y.d)] ?? 0) + w[k];
+    }
+    const got = outlookOdds(lean({ cat: "EC", prob: 33 }, { cat: "Above", prob: 70 }));
+    for (const k of ["rain", "front", "cold", "dry"] as ScenarioKey[]) assert.equal(got[k], Math.round(((by[k] ?? 0) / total) * 100) / 100, k);
+  });
+});
+
+describe("outlookFor", () => {
+  const list = [ol("seasonal", "2026-11-19"), ol("monthly", "2026-12-17"), ol("week34", "2026-12-18"), ol("8-14", "2026-12-27"), ol("8-14", "2026-12-28")];
+  it("uses nothing before the first outlook", () => assert.equal(outlookFor("2026-11-19", list), null));
+  it("waits a day for each new outlook", () => assert.equal(outlookFor("2026-12-17", list)!.product, "seasonal"));
+  it("prefers the more detailed outlook", () => {
+    assert.equal(outlookFor("2026-12-18", list)!.product, "monthly");
+    assert.equal(outlookFor("2026-12-19", list)!.product, "week34");
+  });
+  it("takes the newest of the most detailed kind", () => assert.equal(outlookFor("2026-12-29", list)!.issued, "2026-12-28"));
+});
+
+describe("saved outlooks", () => {
+  it("cover race week and have valid categories", () => {
+    for (const o of OUTLOOKS) {
+      assert.ok(PRODUCT_ORDER.includes(o.product));
+      for (const c of [o.temp, o.prcp]) {
+        assert.ok(["Above", "Normal", "Below", "EC"].includes(c.cat));
+        assert.ok(c.prob >= 33 && c.prob <= 100);
+      }
+    }
+  });
+});
+
+describe("outlookSkill", () => {
+  const skill = outlookSkill();
+  it("scores every kind of outlook in the archive", () => {
+    assert.deepEqual(
+      skill.map((k) => k.product),
+      PRODUCT_ORDER.filter((p) => OUTLOOK_ARCHIVE.some((a) => a.product === p)),
+    );
+  });
+  it("finds the 8-14 and 6-10 day outlooks helpful in past race weeks", () => {
+    for (const p of ["8-14", "6-10"]) {
+      const k = skill.find((x) => x.product === p)!;
+      assert.ok(k.with > k.without + 0.05, `${p}: ${k.without} -> ${k.with}`);
+      assert.ok(k.helped > k.hurt);
+    }
+  });
+});
+
 // ---- Today's odds ------------------------------------------------------------------------------------
 
-describe("snapshotOdds before the forecast reaches race week", () => {
-  const snap = snapshotOdds([], "2026-12-20", THROUGH_2026);
+describe("snapshotOdds with no outlook and no forecast", () => {
+  const snap = snapshotOdds([], "2026-12-20", THROUGH_2026, []);
   it("uses the Strong El Niño race years", () => {
     assert.equal(snap.basis, "elnino");
-    assert.equal(snap.forecastDays, 0);
     assert.deepEqual(snap.years, [1998, 2010, 2016, 2024]);
   });
   it("gives 75% rainy front and 25% cold and dry", () => {
@@ -183,24 +318,37 @@ describe("snapshotOdds before the forecast reaches race week", () => {
     const strongTotal = THROUGH_2026.filter((w) => isStrong(w.oni)).length;
     for (const s of sums) assert.equal(snap.odds[s.key], Math.round((s.strongYears.length / strongTotal) * 100) / 100, s.key);
   });
-  it("ignores forecast days outside race week", () => {
-    const other = snapshotOdds([fc("2027-01-06", 40, 60, 90), fc("2027-01-11", 40, 60, 90)], "2027-01-03");
-    assert.equal(other.basis, "elnino");
+});
+
+describe("snapshotOdds with outlooks", () => {
+  const list = [ol("seasonal", "2026-11-19", 70), ol("week34", "2026-12-18", 50)];
+  it("uses the latest outlook", () => {
+    const s = snapshotOdds([], "2026-12-20", RACE_WEEKENDS, list);
+    assert.equal(s.basis, "outlook");
+    assert.equal(s.outlook!.product, "week34");
+    assert.deepEqual(s.odds, outlookOdds(list[1]));
   });
-  it("treats a forecast day with only a rain chance as not yet covered", () => {
-    assert.equal(snapshotOdds([fc("2027-01-07", null, null, 80)], "2026-12-31").basis, "elnino");
+  it("keeps the outlook while the forecast covers only some race days", () => {
+    const s = snapshotOdds([fc("2027-01-07", 58, 74, 60)], "2026-12-31", RACE_WEEKENDS, list);
+    assert.equal(s.basis, "outlook");
+    assert.equal(s.forecastDays, 1);
+  });
+  it("ignores forecast days outside race week", () => {
+    assert.equal(snapshotOdds([fc("2027-01-06", 40, 60, 90), fc("2027-01-11", 40, 60, 90)], "2027-01-03", RACE_WEEKENDS, list).forecastDays, 0);
   });
 });
 
-describe("snapshotOdds once the forecast reaches race week", () => {
-  it("counts the race days the forecast covers", () => {
-    const s = snapshotOdds([fc("2027-01-07", 58, 74, 60), fc("2027-01-08", 50, 68, 20)], "2027-01-01");
+const FULL = (lows: number[], pops: number[]) =>
+  ["2027-01-07", "2027-01-08", "2027-01-09", "2027-01-10"].map((d, i) => fc(d, lows[i], lows[i] + 16, pops[i]));
+
+describe("snapshotOdds once the forecast covers race week", () => {
+  it("switches to the forecast", () => {
+    const s = snapshotOdds(FULL([58, 50, 44, 42], [60, 20, 10, 10]), "2027-01-03");
     assert.equal(s.basis, "forecast");
-    assert.equal(s.forecastDays, 2);
+    assert.equal(s.forecastDays, 4);
   });
   it("takes the top look-alike years and their patterns", () => {
-    const forecast = [fc("2027-01-07", 58, 74, 60), fc("2027-01-08", 50, 68, 20)];
-    const s = snapshotOdds(forecast, "2027-01-01");
+    const s = snapshotOdds(FULL([58, 50, 44, 42], [60, 20, 10, 10]), "2027-01-03");
     assert.equal(s.years.length, LOOKALIKE_COUNT);
     const picked = RACE_WEEKENDS.filter((w) => s.years.includes(w.y));
     for (const sc of SCENARIOS) {
@@ -214,8 +362,7 @@ describe("snapshotOdds once the forecast reaches race week", () => {
       const copy = w.d.map((d, i) =>
         fc(["2027-01-07", "2027-01-08", "2027-01-09", "2027-01-10"][i], d[0], d[1], (d[2] === "T" ? 0 : d[2]) >= 0.1 ? 80 : 0),
       );
-      const s = snapshotOdds(copy, "2027-01-03");
-      assert.equal(s.years[0], w.y, `${w.y} ranks first for its own weather`);
+      assert.equal(snapshotOdds(copy, "2027-01-03").years[0], w.y, `${w.y} ranks first for its own weather`);
     }
   });
 });
@@ -259,6 +406,7 @@ describe("saved odds history", () => {
   it("matches a fresh calculation for rebuilt days", () => {
     for (const s of ODDS_HISTORY.filter((x) => x.rebuilt)) {
       const fresh = snapshotOdds([], s.date, THROUGH_2026);
+      assert.equal(s.basis, fresh.basis, s.date);
       assert.deepEqual(s.odds, fresh.odds, s.date);
       assert.deepEqual(s.years, fresh.years, s.date);
     }
@@ -288,11 +436,21 @@ describe("oddsChanges", () => {
   it("notes when the forecast reaches race week, and the new odds", () => {
     const c = oddsChanges([
       base("2026-12-30", EL),
-      base("2026-12-31", { rain: 0.5, front: 0.5, cold: 0, dry: 0 }, { basis: "forecast", forecastDays: 1, years: [1, 2, 3, 4, 5, 6] }),
+      base("2026-12-31", { rain: 0.5, front: 0.5, cold: 0, dry: 0 }, { basis: "forecast", forecastDays: 4, years: [1, 2, 3, 4, 5, 6] }),
     ]);
     assert.equal(c[1].date, "2026-12-31");
-    assert.match(c[1].text, /forecast reached race week/);
+    assert.match(c[1].text, /forecast now covers all four race days/);
     assert.match(c[1].text, /Odds now: 50% rainy front, 50% front, then cold/);
+  });
+  it("names a new outlook and what it says", () => {
+    const o1 = { ...ol("monthly", "2026-12-17", 70) };
+    const o2 = { ...ol("week34", "2026-12-18", 50) };
+    const c = oddsChanges([
+      base("2026-12-18", EL, { basis: "outlook", years: [], outlook: o1 }),
+      base("2026-12-19", { rain: 0.27, front: 0.29, cold: 0.27, dry: 0.17 }, { basis: "outlook", years: [], outlook: o2 }),
+    ]);
+    assert.match(c[0].text, /January outlook \(issued Dec 17\): 70% chance it's wetter than normal/);
+    assert.match(c[1].text, /New outlook\. NOAA's Week 3-4 outlook \(issued Dec 18\): 50% chance it's wetter than normal; temperature: no lean/);
   });
   it("names a new most-likely scenario", () => {
     const c = oddsChanges([base("2027-01-01", EL), base("2027-01-02", { rain: 0.17, front: 0, cold: 0.83, dry: 0 })]);

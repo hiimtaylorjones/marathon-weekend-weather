@@ -1,11 +1,13 @@
 import { RACE_WEEKENDS, SCENARIOS, TARGET } from "@/lib/data";
-import { historyWithToday, leaderOf, LOOKALIKE_COUNT, oddsChanges, type OddsSnapshot } from "@/lib/oddsHistory";
+import { basisLabel, historyWithToday, leaderOf, oddsChanges, outlookText, type OddsSnapshot } from "@/lib/oddsHistory";
+import { outlookSkill, PRODUCT_INFO, PRODUCT_ORDER, type OutlookProduct, type Skill } from "@/lib/outlooks";
+import { summarizeScenarios } from "@/lib/scenarios";
 import { SidePanel } from "./SidePanel";
 import ui from "./SidePanel.module.css";
 import s from "./OddsTracker.module.css";
 
-/** The National Weather Service 7-day forecast first reaches Thursday's 5K around this date. */
-const FORECAST_REACH = "2026-12-31";
+/** NOAA's 8-14 day outlook, the first with a track record for race week, covers all four race days from about here. */
+const PROVEN_FROM = "2026-12-27";
 const RACE_START = TARGET.dates[0];
 const RACE_END = TARGET.dates[3];
 
@@ -15,6 +17,7 @@ const fromDay = (n: number) => new Date(n * DAY_MS).toISOString().slice(0, 10);
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const label = (iso: string) => `${MONTHS[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}`;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
+const summary = Object.fromEntries(summarizeScenarios(RACE_WEEKENDS).map((x) => [x.key, x.share]));
 
 function weekChange(now: number, before: number | undefined): string {
   if (before == null) return "new this week";
@@ -41,7 +44,7 @@ function OddsChart({ history }: { history: OddsSnapshot[] }) {
   const x = (day: number) => left + (day - first) * col;
   const y = (share: number) => top + plotH * (1 - share);
   const byDay = new Map(history.map((h) => [toDay(h.date), h]));
-  const reach = toDay(FORECAST_REACH);
+  const reach = toDay(PROVEN_FROM);
   const raceStart = toDay(RACE_START);
   // A date label each week, and on the forecast and race-week markers.
   const ticks = Array.from({ length: n }, (_, i) => first + i).filter(
@@ -58,7 +61,7 @@ function OddsChart({ history }: { history: OddsSnapshot[] }) {
       <rect x={x(reach)} y={top} width={x(last + 1) - x(reach)} height={plotH} className={s.zone} />
       <rect x={x(raceStart)} y={top} width={x(last + 1) - x(raceStart)} height={plotH} className={s.race} />
       <text x={x(reach) + 4} y={top - 8} className={s.zoneLabel}>
-        Forecast reaches race week
+        Outlooks with a track record
       </text>
       {[0, 0.25, 0.5, 0.75, 1].map((g) => (
         <g key={g}>
@@ -102,13 +105,21 @@ function OddsChart({ history }: { history: OddsSnapshot[] }) {
           </g>
         );
       })}
+      {/* A dashed line where the odds switched to a newer outlook or the forecast */}
+      {history.slice(1).map((h, i) =>
+        sourceKey(h) !== sourceKey(history[i]) ? (
+          <line key={`c${h.date}`} x1={x(toDay(h.date))} x2={x(toDay(h.date))} y1={top - 4} y2={y(0)} className={s.switch}>
+            <title>{`${label(h.date)}: now based on ${basisLabel(h)}`}</title>
+          </line>
+        ) : null,
+      )}
       {ticks.map((d) => (
         <text key={d} x={x(d) + col / 2} y={H - bottom + 16} className={s.axis} textAnchor="middle">
           {label(fromDay(d))}
         </text>
       ))}
       <text x={x(reach) + col / 2} y={H - bottom + 16} className={s.axis} textAnchor="middle">
-        {label(FORECAST_REACH)}
+        {label(PROVEN_FROM)}
       </text>
       <text x={x(raceStart) + (x(last + 1) - x(raceStart)) / 2} y={H - bottom + 16} className={s.axisBold} textAnchor="middle">
         Race week
@@ -117,6 +128,18 @@ function OddsChart({ history }: { history: OddsSnapshot[] }) {
     </svg>
   );
 }
+
+/** Which kind of look-ahead a day used; the chart marks a change of kind, not each daily re-issue. */
+const sourceKey = (h: OddsSnapshot) => `${h.basis}|${h.outlook?.product ?? ""}`;
+
+function basisShort(h: OddsSnapshot): string {
+  if (h.basis === "outlook" && h.outlook) return `${PRODUCT_INFO[h.outlook.product].name}, ${label(h.outlook.issued)}`;
+  if (h.basis === "forecast") return "NWS forecast";
+  return "Strong El Niño years";
+}
+
+const SKILL_WORDS = (k: Skill) =>
+  k.with - k.without >= 0.06 ? "Helps a lot" : k.with - k.without >= 0.02 ? "Helps a little" : "No real help";
 
 export function OddsTracker({ today }: { today: OddsSnapshot | null }) {
   const history = historyWithToday(today);
@@ -131,10 +154,9 @@ export function OddsTracker({ today }: { today: OddsSnapshot | null }) {
   const changes = oddsChanges(history).reverse();
   const anyRebuilt = history.some((h) => h.rebuilt);
   const firstRecorded = history.find((h) => !h.rebuilt);
-  const basisText =
-    now.basis === "forecast"
-      ? `the ${now.years.length} past race weekends that look most like the forecast for ${now.forecastDays} of the 4 race days (${now.years.join(", ")})`
-      : `the ${now.years.length} race weekends in Strong El Niño winters (${now.years.join(", ")})`;
+  const skill = outlookSkill();
+  const skillOf = (p: OutlookProduct) => skill.find((k) => k.product === p);
+  const nowSkill = now.outlook ? skillOf(now.outlook.product) : undefined;
 
   return (
     <div className={ui.slot}>
@@ -147,22 +169,22 @@ export function OddsTracker({ today }: { today: OddsSnapshot | null }) {
             <span className={ui.teaserText}>
               <b>How have the odds shifted?</b>
               <span>
-                {now.basis === "elnino" ? "For a Strong El Niño year like this one, " : "With the latest forecast, "}
                 {tied.length > 1 ? (
                   <>
-                    it&apos;s a toss-up today between {tied.map((x) => x.name.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}, at{" "}
+                    With {basisLabel(now)}, it&apos;s a toss-up between{" "}
+                    {tied.map((x) => x.name.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}, at{" "}
                     {pct(now.odds[lead])} each.
                   </>
                 ) : (
                   <>
-                    {leadName.toLowerCase()} has been most likely
+                    With {basisLabel(now)}, {leadName.toLowerCase()} leads at {pct(now.odds[lead])}
                     {lastOther < 0
-                      ? ` every day since ${label(history[0].date)}`
-                      : ` for ${streak === 1 ? "1 day" : `${streak} days`}`}
-                    , at {pct(now.odds[lead])} today.
+                      ? `, as it has every day since ${label(history[0].date)}.`
+                      : streak > 1
+                        ? `, ${streak} days running.`
+                        : ", new today."}
                   </>
                 )}
-                {now.basis === "elnino" ? " Expect movement once the forecast reaches race week." : ""}
               </span>
             </span>
             <span className={ui.arrow} aria-hidden>
@@ -175,12 +197,29 @@ export function OddsTracker({ today }: { today: OddsSnapshot | null }) {
           How the odds have shifted
         </h2>
         <p className={ui.lead}>
-          Every morning this site saves the odds it shows for each kind of race week, so you can see which way things are
-          leaning and when that changed. Today&apos;s odds come from {basisText}.
+          Every morning this site works out the odds for each kind of race week from the latest look ahead, and saves
+          them, so you can see which way things are leaning and when that changed.
         </p>
-        <p className={ui.fine}>
-          These are the odds for a year like this one, so they differ from the big numbers on the cards, which count all{" "}
-          {RACE_WEEKENDS.length} race weekends since 1994.
+        <p className={s.basis}>
+          <b>Today&apos;s odds use {basisLabel(now)}.</b>{" "}
+          {now.basis === "outlook" && now.outlook ? (
+            <>
+              It gives a {outlookText(now.outlook)}. All {RACE_WEEKENDS.length} past race weekends count, but the ones
+              that match that lean count more.
+            </>
+          ) : now.basis === "forecast" ? (
+            <>
+              The odds come from the {now.years.length} past race weekends that look most like it ({now.years.join(", ")}).
+            </>
+          ) : (
+            <>No outlook covers race week, so the odds come from the race weekends in Strong El Niño winters.</>
+          )}
+          {nowSkill && (
+            <>
+              {" "}
+              In past race weeks this kind of outlook {SKILL_WORDS(nowSkill) === "No real help" ? "hasn't helped much" : SKILL_WORDS(nowSkill).toLowerCase()}.
+            </>
+          )}
         </p>
 
         <ul className={s.now}>
@@ -192,6 +231,11 @@ export function OddsTracker({ today }: { today: OddsSnapshot | null }) {
             </li>
           ))}
         </ul>
+        <p className={ui.fine}>
+          With no outlook at all, the {RACE_WEEKENDS.length} race weekends split{" "}
+          {SCENARIOS.map((sc) => `${pct(summary[sc.key])} ${sc.short.toLowerCase()}`).join(", ")}: the big numbers on
+          the cards.
+        </p>
 
         <section className={ui.sec}>
           <h3>Day by day</h3>
@@ -202,28 +246,15 @@ export function OddsTracker({ today }: { today: OddsSnapshot | null }) {
                 {sc.short}
               </span>
             ))}
+            <span>
+              <i className={s.switchKey} />
+              Switched to a more detailed outlook
+            </span>
           </div>
           <OddsChart history={history} />
           <p className={ui.fine}>
             Each column is one day; hover or tap it for the numbers. The empty columns are the days still to come.
           </p>
-        </section>
-
-        <section className={ui.sec}>
-          <h3>Why the odds move, and why they haven&apos;t yet</h3>
-          <ul className={ui.list}>
-            <li>
-              <b>Until about {label(FORECAST_REACH)}</b>, nobody can forecast race week day by day. The odds come from the
-              race weekends in Strong El Niño winters, and those don&apos;t change, so the odds hold steady. New El
-              Niño readings are noted below, but they don&apos;t change which past winters were strong.
-            </li>
-            <li>
-              <b>From about {label(FORECAST_REACH)}</b>, the National Weather Service 7-day forecast starts to reach the
-              5K, and by about Jan 3 it covers the marathon. The odds then come from the {LOOKALIKE_COUNT} past race
-              weekends that look most like that forecast (the same years as &ldquo;Which past race week will 2027 be most
-              like?&rdquo; below), so they can shift every day as the forecast firms up.
-            </li>
-          </ul>
         </section>
 
         <section className={ui.sec}>
@@ -235,7 +266,55 @@ export function OddsTracker({ today }: { today: OddsSnapshot | null }) {
               </li>
             ))}
           </ul>
-          {changes.length === 1 && <p className={ui.fine}>No changes since then.</p>}
+        </section>
+
+        <section className={ui.sec}>
+          <h3>Which look-aheads are worth watching</h3>
+          <p>
+            NOAA&apos;s Climate Prediction Center gives the chance that a stretch runs warmer or colder, and wetter or
+            drier, than normal. Each new one replaces a broader one. To see how much each kind has helped, we took the
+            one NOAA issued before each past race week since 2013 and checked how much chance it put on the pattern
+            that actually happened.
+          </p>
+          <table className={s.skill}>
+            <thead>
+              <tr>
+                <th scope="col">Look-ahead</th>
+                <th scope="col">Covers race week</th>
+                <th scope="col">Past race weeks</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PRODUCT_ORDER.map((p) => {
+                const k = skillOf(p);
+                return (
+                  <tr key={p} aria-current={now.outlook?.product === p ? "true" : undefined}>
+                    <th scope="row">{PRODUCT_INFO[p].name}</th>
+                    <td>{PRODUCT_INFO[p].when}</td>
+                    <td>
+                      {k ? (
+                        <>
+                          <b>{SKILL_WORDS(k)}</b>: {pct(k.without)} → {pct(k.with)} chance on what happened; helped{" "}
+                          {k.helped} of {k.races} years{k.races < 8 ? " (too few years to tell)" : ""}
+                        </>
+                      ) : (
+                        "No past outlooks to check"
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+              <tr aria-current={now.basis === "forecast" ? "true" : undefined}>
+                <th scope="row">NWS 7-day forecast</th>
+                <td>about Jan 3</td>
+                <td>The look-alike finder below uses it day by day</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className={ui.fine}>
+            So the odds should move most from about {label(PROVEN_FROM)}, when the 8-14 day outlook reaches race week.
+            Outlooks speak to a week or more at a time, so they lean the odds but can&apos;t say which day it rains.
+          </p>
         </section>
 
         <section className={ui.sec}>
@@ -260,7 +339,7 @@ export function OddsTracker({ today }: { today: OddsSnapshot | null }) {
                     {SCENARIOS.map((sc) => (
                       <td key={sc.key}>{pct(h.odds[sc.key])}</td>
                     ))}
-                    <td>{h.basis === "forecast" ? `Forecast, ${h.forecastDays} of 4 days` : "El Niño history"}</td>
+                    <td>{basisShort(h)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -269,7 +348,7 @@ export function OddsTracker({ today }: { today: OddsSnapshot | null }) {
           {anyRebuilt && (
             <p className={ui.fine}>
               Daily saving started {firstRecorded ? label(firstRecorded.date) : "today"}. Earlier days, back to the site&apos;s
-              launch, were rebuilt from the data the site had then; the forecast didn&apos;t reach race week on any of them.
+              launch, were rebuilt from the outlooks NOAA had issued by each morning.
             </p>
           )}
         </section>
