@@ -6,7 +6,7 @@ import { OddsTracker } from "@/components/OddsTracker";
 import { ScenarioBoards } from "@/components/ScenarioBoards";
 import { CLIMATE, RACE_ERA_LABEL, RACE_WEEKENDS, SCENARIOS, TARGET } from "@/lib/data";
 import { getRaceForecast } from "@/lib/forecast";
-import { easternDate, snapshotOdds } from "@/lib/oddsHistory";
+import { basisLabel, currentOdds, leaderOf } from "@/lib/oddsHistory";
 import { forecastToInput, isStrong, patternOf } from "@/lib/scenarios";
 import type { ScenarioKey } from "@/lib/types";
 
@@ -15,10 +15,6 @@ const strongClimate = CLIMATE.filter((c) => isStrong(c.oni));
 const climateShare = Object.fromEntries(
   SCENARIOS.map((s) => [s.key, strongClimate.filter((c) => patternOf(c.d) === s.key).length / strongClimate.length]),
 ) as Record<ScenarioKey, number>;
-
-const leader = SCENARIOS.map((s) => ({ s, n: strongRace.filter((w) => patternOf(w.d) === s.key).length })).sort(
-  (a, b) => b.n - a.n,
-)[0];
 
 async function LiveSections() {
   const forecast = await getRaceForecast();
@@ -35,9 +31,10 @@ async function LiveSections() {
         ),
       )
     : null;
-  // Today's reading for the odds tracker; skipped when the forecast failed, so a glitch doesn't look like a shift.
-  // Dated by the cached forecast's fetch time: reading the clock here would break prerendering.
-  const today = forecast.status === "error" ? null : snapshotOdds(forecast.days, easternDate(new Date(forecast.fetchedAt)));
+  // One set of odds for the cards, the headline and the tracker.
+  const now = currentOdds(forecast);
+  const lead = SCENARIOS.find((s) => s.key === leaderOf(now))!;
+  const tied = SCENARIOS.filter((s) => now.odds[s.key] === now.odds[lead.key]);
   return (
     <>
       <section className="band" id="scenarios">
@@ -46,13 +43,16 @@ async function LiveSections() {
           <ElNinoExplainer />
           <span className="era race">{RACE_ERA_LABEL}</span>
           <h2>
-            In Strong El Niño race years, {leader.n} of {strongRace.length} weekends were {leader.s.name.toLowerCase()}
+            {tied.length > 1
+              ? `Right now it's close: ${tied.map((s) => s.name.toLowerCase()).join(" or ").replace(/ or (?=.* or )/g, ", ")}, at ${Math.round(now.odds[lead.key] * 100)}% each`
+              : `Right now, ${lead.name.toLowerCase()} is most likely, at ${Math.round(now.odds[lead.key] * 100)}%`}
           </h2>
           <p className="cap">
-            Big odds are the share of the {RACE_WEEKENDS.length} race weekends since 1994 with that pattern. Below them:
-            the {strongRace.length} race weekends in Strong El Niño winters ({strongRace.map((w) => w.y).join(", ")}), and
-            all {strongClimate.length} Strong El Niño Januaries since 1950. Day figures are the typical morning low and
-            afternoon high (°F) on race weekends with that pattern.
+            Big odds are today&apos;s odds, based on {basisLabel(now)}. They use all {RACE_WEEKENDS.length} race
+            weekends since 1994, with the ones that fit the latest outlook counting more, and they update every morning.
+            Below them: how many race weekends had that pattern, the {strongRace.length} race weekends in Strong El Niño
+            winters ({strongRace.map((w) => w.y).join(", ")}), and all {strongClimate.length} Strong El Niño Januaries
+            since 1950. Day figures are the typical morning low and afternoon high (°F) on race weekends with that pattern.
           </p>
           <div className="key" style={{ margin: "0 0 14px", alignItems: "center" }}>
             <span>
@@ -62,8 +62,8 @@ async function LiveSections() {
               <span className="yr">2023</span>Other race years
             </span>
           </div>
-          <OddsTracker today={today} />
-          <ScenarioBoards climateShare={climateShare} forecastHourly={hourly} />
+          <OddsTracker today={now} />
+          <ScenarioBoards odds={now.odds} climateShare={climateShare} forecastHourly={hourly} />
         </div>
       </section>
       <section className="band match" id="lookalike" style={{ background: "var(--panel)" }}>

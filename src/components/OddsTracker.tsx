@@ -141,7 +141,7 @@ function basisShort(h: OddsSnapshot): string {
 const SKILL_WORDS = (k: Skill) =>
   k.with - k.without >= 0.06 ? "Helps a lot" : k.with - k.without >= 0.02 ? "Helps a little" : "No real help";
 
-export function OddsTracker({ today }: { today: OddsSnapshot | null }) {
+export function OddsTracker({ today }: { today: OddsSnapshot }) {
   const history = historyWithToday(today);
   if (!history.length) return null;
   const now = history.at(-1)!;
@@ -233,8 +233,8 @@ export function OddsTracker({ today }: { today: OddsSnapshot | null }) {
         </ul>
         <p className={ui.fine}>
           With no outlook at all, the {RACE_WEEKENDS.length} race weekends split{" "}
-          {SCENARIOS.map((sc) => `${pct(summary[sc.key])} ${sc.short.toLowerCase()}`).join(", ")}: the big numbers on
-          the cards.
+          {SCENARIOS.map((sc) => `${pct(summary[sc.key])} ${sc.short.toLowerCase()}`).join(", ")}. That&apos;s the
+          figure in brackets under each card&apos;s name.
         </p>
 
         <section className={ui.sec}>

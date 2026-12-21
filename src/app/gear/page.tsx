@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { RaceImpact } from "@/components/RaceImpact";
-import { RACE_WEEKENDS } from "@/lib/data";
 import { getRaceForecast } from "@/lib/forecast";
-import { likelyScenario } from "@/lib/scenarios";
+import { currentOdds, likelyFromOdds } from "@/lib/oddsHistory";
 
 export const metadata: Metadata = { title: "How the weather could change your race · Marathon Weekend Weather Odds" };
 
 async function Guide() {
   const forecast = await getRaceForecast();
-  const likely = likelyScenario(RACE_WEEKENDS, forecast.status === "ok" ? forecast.days : null);
+  const likely = likelyFromOdds(currentOdds(forecast));
   return <RaceImpact likely={likely} />;
 }
 
