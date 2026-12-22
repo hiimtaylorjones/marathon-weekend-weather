@@ -8,7 +8,7 @@ An independent fan project. Not affiliated with or endorsed by Disney or runDisn
 
 ## Pages
 
-- `/` **Potential scenarios**: live forecast panel, the four scenario boards (tap a day for hour-by-hour readings, with the forecast drawn on top once it's in range), and the look-alike finder, pre-filled from the forecast.
+- `/` **Potential scenarios**: the forecast and odds tracker (a side panel with the live race-week forecast, how the scenario odds have shifted, and which outlooks they rest on), the four scenario boards (tap a day for hour-by-hour readings, with the forecast drawn on top once it's in range), and the look-alike finder, pre-filled from the forecast.
 - `/season` **Current El Niño season**: the last 30 days in Orlando next to the same 30 days before every past race weekend.
 - `/history` **Past race weekends**: every race weekend since 1994, newest first, with day and hour detail.
 

@@ -26,17 +26,15 @@
 :root .tab{border-radius:4px}
 :root .tab[aria-current=page]{background:#e9b230;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 :root .tab[aria-current=page] span{color:var(--ink)}
-:root .board,:root .tld,:root .fc{border:3px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--ink);background:#fbf4e3}
+:root .board,:root .tld{border:3px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--ink);background:#fbf4e3}
 :root .board{border-top:3px solid var(--ink);padding-top:0;overflow:hidden}
 :root .board .hd{margin:0 -20px;padding:14px 20px;background:var(--c);color:#fbf4e3;border-bottom:3px solid var(--ink)}
 :root .board .hd .cap,:root .board .odds small{color:#fbf4e3;opacity:.92}
 :root .board .odds .num{color:#fbf4e3;text-shadow:3px 3px 0 var(--ink)}
-:root .bib,:root .tld .dd,:root .hread div,:root .fc .dd{border-radius:4px;background:var(--panel)}
+:root .bib,:root .tld .dd,:root .hread div{border-radius:4px;background:var(--panel)}
 :root .bib{border:2px solid var(--ink)}
-:root .fc .dd{border:2px solid var(--ink)}
 :root .yr{border:2px solid var(--ink);border-radius:4px}
 :root .yr.s,:root .era.race{background:#e5581c;border:2px solid var(--ink);color:#fbf4e3;border-radius:4px;box-shadow:2px 2px 0 var(--ink)}
-:root .fc .pill{background:#e9b230;color:var(--ink);border:2px solid var(--ink);border-radius:4px}
 :root .match{background:#e7d3a6 !important;background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(29,43,45,.04) 22px 44px) !important;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
 :root .tile{border:2px solid var(--ink);border-top:7px solid var(--c);border-radius:4px;background:#fbf4e3}
 :root .tile.s{box-shadow:4px 4px 0 #e5581c}

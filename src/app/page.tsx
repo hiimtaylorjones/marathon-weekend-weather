@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { ElNinoExplainer } from "@/components/ElNinoExplainer";
-import { ForecastPanel } from "@/components/ForecastPanel";
 import { LookalikeFinder } from "@/components/LookalikeFinder";
 import { OddsTracker } from "@/components/OddsTracker";
 import { ScenarioBoards } from "@/components/ScenarioBoards";
@@ -39,7 +38,6 @@ async function LiveSections() {
     <>
       <section className="band" id="scenarios">
         <div className="wrap">
-          <ForecastPanel forecast={forecast} />
           <ElNinoExplainer />
           <span className="era race">{RACE_ERA_LABEL}</span>
           <h2>
@@ -62,7 +60,7 @@ async function LiveSections() {
               <span className="yr">2023</span>Other race years
             </span>
           </div>
-          <OddsTracker today={now} />
+          <OddsTracker today={now} forecast={forecast} />
           <ScenarioBoards odds={now.odds} climateShare={climateShare} forecastHourly={hourly} />
         </div>
       </section>

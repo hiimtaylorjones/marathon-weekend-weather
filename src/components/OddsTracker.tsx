@@ -2,6 +2,8 @@ import { RACE_WEEKENDS, SCENARIOS, TARGET } from "@/lib/data";
 import { basisLabel, historyWithToday, leaderOf, oddsChanges, outlookText, type OddsSnapshot } from "@/lib/oddsHistory";
 import { outlookSkill, PRODUCT_INFO, PRODUCT_ORDER, type OutlookProduct, type Skill } from "@/lib/outlooks";
 import { summarizeScenarios } from "@/lib/scenarios";
+import type { Forecast } from "@/lib/types";
+import { RaceForecast, RaceForecastGlance } from "./RaceForecast";
 import { SidePanel } from "./SidePanel";
 import ui from "./SidePanel.module.css";
 import s from "./OddsTracker.module.css";
@@ -141,7 +143,14 @@ function basisShort(h: OddsSnapshot): string {
 const SKILL_WORDS = (k: Skill) =>
   k.with - k.without >= 0.06 ? "Helps a lot" : k.with - k.without >= 0.02 ? "Helps a little" : "No real help";
 
-export function OddsTracker({ today }: { today: OddsSnapshot }) {
+/** The same verdicts, to follow "in past race weeks this kind of outlook". */
+const SKILL_PAST = {
+  "Helps a lot": "has helped a lot",
+  "Helps a little": "has helped a little",
+  "No real help": "hasn't helped much",
+} as const;
+
+export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast: Forecast }) {
   const history = historyWithToday(today);
   if (!history.length) return null;
   const now = history.at(-1)!;
@@ -161,13 +170,13 @@ export function OddsTracker({ today }: { today: OddsSnapshot }) {
   return (
     <div className={ui.slot}>
       <SidePanel
-        label="How the odds have shifted"
+        label="Forecast and odds tracker"
         titleId="odds-tracker-title"
         trigger={
           <>
             <span className={ui.badge}>Tracker</span>
             <span className={ui.teaserText}>
-              <b>How have the odds shifted?</b>
+              <b>What&apos;s the latest forecast, and how have the odds shifted?</b>
               <span>
                 {tied.length > 1 ? (
                   <>
@@ -186,6 +195,7 @@ export function OddsTracker({ today }: { today: OddsSnapshot }) {
                   </>
                 )}
               </span>
+              <RaceForecastGlance forecast={forecast} />
             </span>
             <span className={ui.arrow} aria-hidden>
               →
@@ -194,7 +204,7 @@ export function OddsTracker({ today }: { today: OddsSnapshot }) {
         }
       >
         <h2 id="odds-tracker-title" className={ui.title}>
-          How the odds have shifted
+          The latest forecast and how the odds have shifted
         </h2>
         <p className={ui.lead}>
           Every morning this site works out the odds for each kind of race week from the latest look ahead, and saves
@@ -204,7 +214,8 @@ export function OddsTracker({ today }: { today: OddsSnapshot }) {
           <b>Today&apos;s odds use {basisLabel(now)}.</b>{" "}
           {now.basis === "outlook" && now.outlook ? (
             <>
-              It gives a {outlookText(now.outlook)}. All {RACE_WEEKENDS.length} past race weekends count, but the ones
+              It gives {now.outlook.prcp.cat === "EC" ? "" : "a "}
+              {outlookText(now.outlook)}. All {RACE_WEEKENDS.length} past race weekends count, but the ones
               that match that lean count more.
             </>
           ) : now.basis === "forecast" ? (
@@ -217,7 +228,7 @@ export function OddsTracker({ today }: { today: OddsSnapshot }) {
           {nowSkill && (
             <>
               {" "}
-              In past race weeks this kind of outlook {SKILL_WORDS(nowSkill) === "No real help" ? "hasn't helped much" : SKILL_WORDS(nowSkill).toLowerCase()}.
+              In past race weeks this kind of outlook {SKILL_PAST[SKILL_WORDS(nowSkill)]}.
             </>
           )}
         </p>
@@ -237,8 +248,10 @@ export function OddsTracker({ today }: { today: OddsSnapshot }) {
           figure in brackets under each card&apos;s name.
         </p>
 
+        <RaceForecast forecast={forecast} />
+
         <section className={ui.sec}>
-          <h3>Day by day</h3>
+          <h3>Odds day by day</h3>
           <div className={s.legend}>
             {SCENARIOS.map((sc) => (
               <span key={sc.key}>
@@ -307,7 +320,7 @@ export function OddsTracker({ today }: { today: OddsSnapshot }) {
               <tr aria-current={now.basis === "forecast" ? "true" : undefined}>
                 <th scope="row">NWS 7-day forecast</th>
                 <td>about Jan 3</td>
-                <td>The look-alike finder below uses it day by day</td>
+                <td>Matched day by day to the most similar past race weekends</td>
               </tr>
             </tbody>
           </table>
