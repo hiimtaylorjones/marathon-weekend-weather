@@ -5,7 +5,7 @@ import { OddsTracker } from "@/components/OddsTracker";
 import { ScenarioBoards } from "@/components/ScenarioBoards";
 import { CLIMATE, RACE_ERA_LABEL, RACE_WEEKENDS, SCENARIOS, TARGET } from "@/lib/data";
 import { getRaceForecast } from "@/lib/forecast";
-import { basisLabel, currentOdds, leaderOf } from "@/lib/oddsHistory";
+import { basisLabel, currentOdds, leaderOf, type OddsSnapshot } from "@/lib/oddsHistory";
 import { forecastToInput, isStrong, patternOf } from "@/lib/scenarios";
 import type { ScenarioKey } from "@/lib/types";
 
@@ -14,6 +14,14 @@ const strongClimate = CLIMATE.filter((c) => isStrong(c.oni));
 const climateShare = Object.fromEntries(
   SCENARIOS.map((s) => [s.key, strongClimate.filter((c) => patternOf(c.d) === s.key).length / strongClimate.length]),
 ) as Record<ScenarioKey, number>;
+
+/** Which past race weekends today's odds come from; it changes with what the odds are based on. */
+function oddsSource(now: OddsSnapshot): string {
+  if (now.basis === "forecast") return `They come from the ${now.years.length} past race weekends that look most like it (${now.years.join(", ")})`;
+  if (now.basis === "outlook")
+    return `They use all ${RACE_WEEKENDS.length} race weekends since 1994, with the ones that fit the latest outlook counting more`;
+  return `They come from the ${now.years.length} race weekends in strong El Niño winters`;
+}
 
 async function LiveSections() {
   const forecast = await getRaceForecast();
@@ -46,8 +54,8 @@ async function LiveSections() {
               : `Right now, ${lead.name.toLowerCase()} is most likely, at ${Math.round(now.odds[lead.key] * 100)}%`}
           </h2>
           <p className="cap" style={{ maxWidth: "none" }}>
-            Big odds are today&apos;s odds, based on {basisLabel(now)}. They use all {RACE_WEEKENDS.length} race
-            weekends since 1994, with the ones that fit the latest outlook counting more, and they update every morning.
+            Big odds are today&apos;s odds, based on {basisLabel(now)}. {oddsSource(now)}, and
+            they update every morning.
             Below them: how many race weekends had that pattern, the {strongRace.length} race weekends in strong El Niño
             winters ({strongRace.map((w) => w.y).join(", ")}), and all {strongClimate.length} strong El Niño Januaries
             since 1950. Day figures are the typical morning low and afternoon high (°F) on race weekends with that pattern.
