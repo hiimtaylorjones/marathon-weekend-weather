@@ -24,6 +24,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import statistics
 import sys
 import time
 import urllib.request
@@ -39,6 +40,10 @@ HOURS = list(range(4, 15))  # 4 AM to 2 PM local; readings come at about :53
 UA = {"User-Agent": "marathon-weekend-weather data script"}
 
 ACIS = "https://data.rcc-acis.org/StnData?sid=MCO&sdate={y0}-01-01&edate={y1}-01-16&elems=mint,maxt,pcpn&output=csv"
+# Every November to mid-January day since 1952, for the Current El Niño season tab.
+SEASON_ACIS = "https://data.rcc-acis.org/StnData?sid=MCO&sdate=1952-11-01&edate={end}&elems=mint,maxt,pcpn&output=csv"
+SEASON_DAYS = 30
+SEASON_MIN_DAYS = 27  # skip a year with more than three missing days in the window
 ONI = "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
 IEM = (
     "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=MCO&data=tmpf,dwpf,p01i,wxcodes"
@@ -82,6 +87,14 @@ def fetch() -> None:
         if len(parts) == 4 and parts[0][5:7] == "01" and int(parts[0][8:10]) <= 16:
             rows.append(line)
     (RAW / "raw_mco_jan1_16_1994_2026.csv").write_text("\n".join(rows) + "\n")
+
+    print("ACIS season so far...")
+    # Yesterday is the newest full day; today's row may hold part of a day.
+    text = get(SEASON_ACIS.format(end=today - timedelta(days=1)))
+    rows = [ln for ln in text.splitlines() if ln.count(",") == 3 and in_season(ln[5:10])]
+    if len(rows) < 5000:
+        raise SystemExit(f"ACIS returned only {len(rows)} season days; expected over 5,000.")
+    (RAW / "raw_mco_season.csv").write_text("\n".join(rows) + "\n")
 
     print("CPC ONI...")
     (RAW / "oni.ascii.txt").write_text(get(ONI))
@@ -170,6 +183,93 @@ def latest_anomaly(text: str) -> float | None:
     return float(rows[-1][3]) if rows else None
 
 
+def in_season(month_day: str) -> bool:
+    """True for "11-01" to "01-16", the part of the year the season tab can need."""
+    return month_day >= "11-01" or month_day <= "01-16"
+
+
+def season_window(last: date) -> tuple[int, date, date]:
+    """The season's race year and its 30-day window, given the newest day with full readings.
+
+    The window ends on that newest day and stops at the day before the 5K, so race week itself never counts.
+    A new season starts once 30 days fit after November 1."""
+    started = [y for y in race_years() if date(y - 1, 11, 1) + timedelta(days=SEASON_DAYS - 1) <= last]
+    race = max(started)
+    end = min(last, date.fromisoformat(weekend_dates(race)[0]) - timedelta(days=1))
+    return race, end - timedelta(days=SEASON_DAYS - 1), end
+
+
+def window_stats(rows: dict[str, list], start: date) -> dict | None:
+    """Average high and low (°F), total rain (inches) and wet days for 30 days, or None with too many gaps."""
+    days = [rows.get((start + timedelta(days=i)).isoformat()) for i in range(SEASON_DAYS)]
+    lo, hi, rain = ([d[k] for d in days if d and d[k] is not None] for k in range(3))
+    if min(len(lo), len(hi), len(rain)) < SEASON_MIN_DAYS:
+        return None
+    return {
+        "hi": round(statistics.mean(hi), 1),
+        "lo": round(statistics.mean(lo), 1),
+        "rain": round(sum(rain), 2),
+        "wet": sum(v >= 0.1 for v in rain),
+    }
+
+
+def correlation(a: list[float], b: list[float]) -> float:
+    ma, mb = statistics.mean(a), statistics.mean(b)
+    top = sum((x - ma) * (y - mb) for x, y in zip(a, b))
+    return round(top / (sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b)) ** 0.5, 2)
+
+
+def build_season(text: str, oni: dict[int, float], climate: list[dict]) -> dict:
+    """The last 30 days in Orlando next to the same dates in every past year (data/season-so-far.json)."""
+    rows = {}
+    for line in text.splitlines():
+        day, *vals = line.split(",")
+        # M is missing; S and A mark rain carried into a later day's total.
+        lo, hi, p = ("" if v in ("M", "S") else v.rstrip("A") for v in vals)
+        rows[day] = [int(lo) if lo else None, int(hi) if hi else None, 0.0 if p == "T" else float(p) if p else None]
+    last = date.fromisoformat(max(d for d, v in rows.items() if None not in v))
+    race, start, end = season_window(last)
+    now = window_stats(rows, start)
+    if now is None:
+        raise SystemExit(f"Too many missing days in {start} to {end}.")
+
+    races = set(race_years())
+    years = []
+    for fall in range(1952, race - 1):
+        w = window_stats(rows, start.replace(year=fall))
+        if w:
+            years.append({"fall": fall, "race": fall + 1 if fall + 1 in races else None, "oni": oni.get(fall + 1), **w})
+    keys = ("hi", "lo", "rain", "wet")
+    base = [y for y in years if 1991 <= y["fall"] <= 2020]
+    normal = {k: round(statistics.mean(y[k] for y in base), 2 if k == "rain" else 1) for k in keys}
+
+    # Closest past seasons: rain, lows and highs, each measured in standard deviations.
+    raced = [y for y in years if y["race"]]
+    sd = {k: statistics.stdev(y[k] for y in raced) for k in ("rain", "lo", "hi")}
+    closest = sorted(raced, key=lambda y: sum(((y[k] - now[k]) / sd[k]) ** 2 for k in sd))[:3]
+
+    # How well this window has tracked January 7-10 of the same winter.
+    jan = {c["y"]: c["d"] for c in climate}
+    pairs = [(y, jan[y["fall"] + 1]) for y in years if y["fall"] + 1 in jan]
+    inches = lambda p: 0.0 if p in ("T", "M") else p
+    return {
+        "start": start.isoformat(),
+        "end": end.isoformat(),
+        "days": SEASON_DAYS,
+        "now": now,
+        "normal": normal,
+        "normalPeriod": "1991-2020",
+        "correlation": {
+            "lo": correlation([y["lo"] for y, _ in pairs], [statistics.mean(x[0] for x in d) for _, d in pairs]),
+            "rain": correlation([y["rain"] for y, _ in pairs], [sum(inches(x[2]) for x in d) for _, d in pairs]),
+            "n": len(pairs),
+            "from": years[0]["fall"],
+        },
+        "closest": [y["fall"] for y in closest],
+        "years": years,
+    }
+
+
 def build() -> None:
     daily = {}
     for line in (RAW / "raw_mco_jan1_16_1994_2026.csv").read_text().splitlines():
@@ -234,6 +334,13 @@ def build() -> None:
         if all(d in daily for d in days):
             climate.append({"y": y, "oni": oni_for(oni, y, latest, old_oni), "src": "MCO", "d": [daily[d] for d in days]})
     climate_path.write_text(json.dumps(climate, separators=(",", ":")))
+
+    # The Current El Niño season tab. Until the first fetch, the saved file stays as it is.
+    season_file = RAW / "raw_mco_season.csv"
+    if season_file.exists():
+        season = build_season(season_file.read_text(), {**old_oni, **oni}, climate)
+        (DATA / "season-so-far.json").write_text(json.dumps(season, indent=1) + "\n")
+        print(f"Season so far: {season['start']} to {season['end']}.")
     print(f"Built {len(race)} race weekends, {len(hourly)} hourly days and {len(climate)} climate years.")
 
 
