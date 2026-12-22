@@ -1,8 +1,10 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
+import { oniText } from "@/lib/format";
 import { RACE_DAYS, RACE_ERA_LABEL, RACE_WEEKENDS, TARGET } from "@/lib/data";
 import { isWet, marathonDay, patternOf, rankLookalikes, SCENARIO_BY_KEY, type ForecastInput } from "@/lib/scenarios";
+import { RainDrop } from "./RainDrop";
 
 interface Props {
   /** Values from the live forecast, if it reaches race week. */
@@ -87,7 +89,9 @@ export function LookalikeFinder({ initial }: Props) {
           {RACE_DAYS.map((d, i) => (
             <div key={d.day}>
               <label htmlFor={`lo${i}`}>
-                {d.day} {d.race} low
+                {d.day}
+                <br />
+                {d.race} low
               </label>
               <input
                 type="number"
@@ -139,14 +143,14 @@ export function LookalikeFinder({ initial }: Props) {
           </button>
         </div>
         <p className="cap" style={{ marginTop: 14 }}>
-          Closest match first. Each box is that day&apos;s low/high, and teal boxes were rainy.
+          Closest match first. Each box is that day&apos;s low/high. <RainDrop /> marks a rainy day.
         </p>
       </div>
       <div>
         <div className="mode">
           {given
             ? `Matched on the ${given} day${given > 1 ? "s" : ""} entered`
-            : `Matched on El Niño strength only (this winter forecast near ${TARGET.expectedOni.toFixed(1)})`}
+            : `Matched on El Niño strength only (this winter's index is forecast to be near +${TARGET.expectedOni.toFixed(1)})`}
           , across {RACE_WEEKENDS.length} race weekends.
         </div>
         <ol className="rank" ref={listRef} style={{ position: "relative" }}>
@@ -159,6 +163,7 @@ export function LookalikeFinder({ initial }: Props) {
                   {w.d.map((d, i) => (
                     <span key={i} className={isWet(d) ? "w" : ""}>
                       {d[0]}°<small style={{ color: "var(--mut)" }}>/{d[1] ?? "–"}</small>
+                      {isWet(d) && <RainDrop />}
                     </span>
                   ))}
                 </div>
@@ -166,8 +171,8 @@ export function LookalikeFinder({ initial }: Props) {
                   {p.short}
                 </span>
                 <div className="sub">
-                  Race weekend, marathon {marathonDay(w)} · ONI {w.oni.toFixed(2)}
-                  {given ? ` · off by about ${score.toFixed(1)}°F a day` : ""}
+                  Race weekend, marathon {marathonDay(w)} · El Niño index {oniText(w.oni)}
+                  {given ? ` · match score ${score.toFixed(1)} (lower is closer)` : ""}
                   {w.note ? ` · ${w.note}` : ""}
                 </div>
               </li>

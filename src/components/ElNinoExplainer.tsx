@@ -1,5 +1,6 @@
 import { RACE_WEEKENDS, SCENARIOS, THRESHOLDS } from "@/lib/data";
 import { ensoComparison, latestOni, type EnsoPoint } from "@/lib/enso";
+import { oniText } from "@/lib/format";
 import { SCENARIO_BY_KEY, pct } from "@/lib/scenarios";
 import { SidePanel } from "./SidePanel";
 import ui from "./SidePanel.module.css";
@@ -73,7 +74,7 @@ function OniStrip({ points, now }: { points: EnsoPoint[]; now: { label: string; 
           pattern.{" "}
           {points
             .filter((p) => p.oni >= THRESHOLDS.strongOni)
-            .map((p) => `${p.y}: ONI ${p.oni.toFixed(2)}, ${SCENARIO_BY_KEY[p.pattern].short}.`)
+            .map((p) => `${p.y}: El Niño index ${oniText(p.oni)}, ${SCENARIO_BY_KEY[p.pattern].short}.`)
             .join(" ")}
           {now ? ` This winter so far: ${now.value.toFixed(2)}.` : ""}
         </desc>
@@ -101,7 +102,7 @@ function OniStrip({ points, now }: { points: EnsoPoint[]; now: { label: string; 
         ))}
         {dots.map(({ p, cx, cy }) => (
           <circle key={p.y} cx={cx} cy={cy} r={R} fill={SCENARIO_BY_KEY[p.pattern].color} className={s.dot}>
-            <title>{`${p.y}: ONI ${p.oni.toFixed(2)}, ${SCENARIO_BY_KEY[p.pattern].name}`}</title>
+            <title>{`${p.y}: El Niño index ${oniText(p.oni)}, ${SCENARIO_BY_KEY[p.pattern].name}`}</title>
           </circle>
         ))}
         {dots
@@ -128,7 +129,7 @@ function OniStrip({ points, now }: { points: EnsoPoint[]; now: { label: string; 
             {sc.short}
           </span>
         ))}
-        <span className={s.axisNote}>Axis: December to February ONI, °C</span>
+        <span className={s.axisNote}>Axis: December to February El Niño index, °C</span>
       </figcaption>
     </figure>
   );
@@ -182,9 +183,9 @@ export function ElNinoExplainer() {
           </p>
           <p>
             Forecasters measure it with the Oceanic Niño Index (ONI): how far a three-month average of sea temperature in
-            the central Pacific sits above normal, in °C. +0.5 is the start of El Niño, +1.5 is strong and +2.0 is very
+            the central Pacific sits above normal, in °C. This site calls it the El Niño index. +0.5 is the start of El Niño, +1.5 is strong and +2.0 is very
             strong. “Super El Niño” is not an official category; it is the nickname for the very strong events, like
-            1982-83, 1997-98 and 2015-16. This site calls a winter strong at a December to February ONI of{" "}
+            1982-83, 1997-98 and 2015-16. This site calls a winter strong at a December to February index of{" "}
             {THRESHOLDS.strongOni} or more, slightly below the usual +1.5, so that 2010 (at +1.47) counts.
           </p>
         </section>
@@ -221,7 +222,7 @@ export function ElNinoExplainer() {
           <p>
             {now ? (
               <>
-                The latest ONI ({now.label}) is <b>+{now.value.toFixed(2)}</b>.{" "}
+                The latest El Niño index ({now.label}) is <b>+{now.value.toFixed(2)}</b>.{" "}
                 {aboveAll && top
                   ? `That is already above every winter the race has run in; the strongest was ${top.y} at +${top.oni.toFixed(2)}.`
                   : ""}{" "}
@@ -241,7 +242,7 @@ export function ElNinoExplainer() {
               .sort((a, b) => a.y - b.y)
               .map((w) => `${w.y} (+${w.oni.toFixed(2)})`)
               .join(", ")}
-            . Every odds figure on this page leans on that small group.
+            . That is too few to build odds on, so the odds draw on all {RACE_WEEKENDS.length} race weekends.
           </p>
           <OniStrip points={points} now={now} />
         </section>
@@ -280,7 +281,7 @@ export function ElNinoExplainer() {
           <p className={s.bottom}>
             <b>The honest answer:</b> the El Niño headlines are a good reason to pack for rain and expect humid
             mornings. Whether this one ends up “very strong” or “record” probably matters less than when the next front
-            happens to cross Orlando. That is the question this dashboard will answer in January, by comparing the real
+            happens to cross Orlando. That is the question this site will answer in January, by comparing the real
             forecast and the real race weekend with these numbers.
           </p>
         </section>

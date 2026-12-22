@@ -26,7 +26,7 @@ function speedLine(m: MorningType, race: "half" | "full") {
   const pct = race === "half" ? e.half : e.full;
   if (m === "mild") return "the baseline";
   if (e.withinNoise)
-    return "no notable change";
+    return "no clear change";
   return `about ${pct}% slower (≈${minutesOf(pct, race)} min)`;
 }
 
@@ -107,7 +107,8 @@ function Method() {
             </table>
             <p className={ui.fine}>
               Year-to-year noise is about ±1%, so only the warm and sticky gap
-              is clear.
+              is clear. Cold half marathons ran {MORNING_EFFECTS.cold.half}% slower, but
+              that is only {MORNING_EFFECTS.cold.years[0]} races, too few to be sure.
             </p>
           </section>
           <section className={ui.sec}>

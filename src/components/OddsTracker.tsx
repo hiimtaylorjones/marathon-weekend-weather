@@ -1,6 +1,6 @@
 import { RACE_WEEKENDS, SCENARIOS, TARGET } from "@/lib/data";
 import { basisLabel, historyWithToday, leaderOf, oddsChanges, outlookText, type OddsSnapshot } from "@/lib/oddsHistory";
-import { outlookSkill, PRODUCT_INFO, PRODUCT_ORDER, type OutlookProduct, type Skill } from "@/lib/outlooks";
+import { outlookSkill, PRODUCT_INFO, PRODUCT_ORDER, type OutlookProduct } from "@/lib/outlooks";
 import { summarizeScenarios } from "@/lib/scenarios";
 import type { Forecast } from "@/lib/types";
 import { RaceForecast, RaceForecastGlance } from "./RaceForecast";
@@ -131,24 +131,14 @@ function OddsChart({ history }: { history: OddsSnapshot[] }) {
   );
 }
 
-/** Which kind of look-ahead a day used; the chart marks a change of kind, not each daily re-issue. */
+/** Which kind of outlook a day used; the chart marks a change of kind, not each daily re-issue. */
 const sourceKey = (h: OddsSnapshot) => `${h.basis}|${h.outlook?.product ?? ""}`;
 
 function basisShort(h: OddsSnapshot): string {
   if (h.basis === "outlook" && h.outlook) return `${PRODUCT_INFO[h.outlook.product].name}, ${label(h.outlook.issued)}`;
-  if (h.basis === "forecast") return "NWS forecast";
+  if (h.basis === "forecast") return "7-day forecast";
   return "Strong El Niño years";
 }
-
-const SKILL_WORDS = (k: Skill) =>
-  k.with - k.without >= 0.06 ? "Helps a lot" : k.with - k.without >= 0.02 ? "Helps a little" : "No real help";
-
-/** The same verdicts, to follow "in past race weeks this kind of outlook". */
-const SKILL_PAST = {
-  "Helps a lot": "has helped a lot",
-  "Helps a little": "has helped a little",
-  "No real help": "hasn't helped much",
-} as const;
 
 export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast: Forecast }) {
   const history = historyWithToday(today);
@@ -180,18 +170,19 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
               <span>
                 {tied.length > 1 ? (
                   <>
-                    With {basisLabel(now)}, it&apos;s a toss-up between{" "}
+                    It&apos;s a toss-up between{" "}
                     {tied.map((x) => x.name.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}, at{" "}
-                    {pct(now.odds[lead])} each.
+                    {pct(now.odds[lead])} each, based on {basisLabel(now)}.
                   </>
                 ) : (
                   <>
-                    With {basisLabel(now)}, {leadName.toLowerCase()} leads at {pct(now.odds[lead])}
+                    In the lead: {leadName.toLowerCase()}, at {pct(now.odds[lead])}
                     {lastOther < 0
-                      ? `, as it has every day since ${label(history[0].date)}.`
+                      ? `, as it has been every day since ${label(history[0].date)}`
                       : streak > 1
-                        ? `, ${streak} days running.`
-                        : ", new today."}
+                        ? `, for ${streak} days running`
+                        : ", new today"}
+                    . Based on {basisLabel(now)}.
                   </>
                 )}
               </span>
@@ -207,16 +198,15 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
           The latest forecast and how the odds have shifted
         </h2>
         <p className={ui.lead}>
-          Every morning this site works out the odds for each kind of race week from the latest look ahead, and saves
+          Every morning this site works out the odds for each kind of race week from the latest outlook or forecast, and saves
           them, so you can see which way things are leaning and when that changed.
         </p>
         <p className={s.basis}>
           <b>Today&apos;s odds use {basisLabel(now)}.</b>{" "}
           {now.basis === "outlook" && now.outlook ? (
             <>
-              It gives {now.outlook.prcp.cat === "EC" ? "" : "a "}
-              {outlookText(now.outlook)}. All {RACE_WEEKENDS.length} past race weekends count, but the ones
-              that match that lean count more.
+              It {outlookText(now.outlook)}. All {RACE_WEEKENDS.length} past race weekends count, but the ones
+              that match it best count more.
             </>
           ) : now.basis === "forecast" ? (
             <>
@@ -228,7 +218,7 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
           {nowSkill && (
             <>
               {" "}
-              In past race weeks this kind of outlook {SKILL_PAST[SKILL_WORDS(nowSkill)]}.
+              This kind of outlook helped in {nowSkill.helped} of the last {nowSkill.races} race weeks checked.
             </>
           )}
         </p>
@@ -244,7 +234,7 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
         </ul>
         <p className={ui.fine}>
           With no outlook at all, the {RACE_WEEKENDS.length} race weekends split{" "}
-          {SCENARIOS.map((sc) => `${pct(summary[sc.key])} ${sc.short.toLowerCase()}`).join(", ")}. That&apos;s the
+          {SCENARIOS.map((sc) => `${pct(summary[sc.key])} ${sc.short.toLowerCase()}`).join("; ")}. That&apos;s the
           figure in brackets under each card&apos;s name.
         </p>
 
@@ -282,17 +272,17 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
         </section>
 
         <section className={ui.sec}>
-          <h3>Which look-aheads are worth watching</h3>
+          <h3>Which outlooks are worth watching</h3>
           <p>
             NOAA&apos;s Climate Prediction Center gives the chance that a stretch runs warmer or colder, and wetter or
             drier, than normal. Each new one replaces a broader one. To see how much each kind has helped, we took the
-            one NOAA issued before each past race week since 2013 and checked how much chance it put on the pattern
-            that actually happened.
+            one NOAA issued before each past race week since 2013 and checked it against what happened. &ldquo;Helped&rdquo;
+            means it raised the odds of the weather that race week got; &ldquo;hurt&rdquo; means it lowered them.
           </p>
           <table className={s.skill}>
             <thead>
               <tr>
-                <th scope="col">Look-ahead</th>
+                <th scope="col">Outlook</th>
                 <th scope="col">Covers race week</th>
                 <th scope="col">Past race weeks</th>
               </tr>
@@ -307,8 +297,10 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
                     <td>
                       {k ? (
                         <>
-                          <b>{SKILL_WORDS(k)}</b>: {pct(k.without)} → {pct(k.with)} chance on what happened; helped{" "}
-                          {k.helped} of {k.races} years{k.races < 8 ? " (too few years to tell)" : ""}
+                          <b>
+                            Helped in {k.helped} of {k.races} years
+                          </b>
+                          , hurt in {k.hurt}{k.races < 8 ? " (too few years to tell)" : ""}
                         </>
                       ) : (
                         "No past outlooks to check"
@@ -318,7 +310,7 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
                 );
               })}
               <tr aria-current={now.basis === "forecast" ? "true" : undefined}>
-                <th scope="row">NWS 7-day forecast</th>
+                <th scope="row">National Weather Service 7-day forecast</th>
                 <td>about Jan 3</td>
                 <td>Matched day by day to the most similar past race weekends</td>
               </tr>

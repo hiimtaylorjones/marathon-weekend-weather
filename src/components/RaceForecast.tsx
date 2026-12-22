@@ -101,7 +101,7 @@ export function RaceForecast({ forecast }: { forecast: Forecast }) {
           <p>
             {forecast.status === "out-of-range"
               ? `${forecast.message} Once it covers all four race days, the odds switch to it.`
-              : "The National Weather Service forecast couldn't be loaded just now. The page tries again shortly."}
+              : "The National Weather Service forecast couldn't be loaded just now. The site tries again shortly."}
           </p>
           <p className={ui.fine}>{updated}</p>
         </>

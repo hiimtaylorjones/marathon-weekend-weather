@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <h1>How will Marathon Weekend 2027 feel?</h1>
             <p className="lede">
               Four pre-dawn starts, Thursday January 7 to Sunday January 10, in what may be the strongest El Niño on
-              record. The race has run since 1994, so this page is built on the {RACE_WEEKENDS.length} Marathon Weekends that actually
+              record. The race has run since 1994, so this site is built on the {RACE_WEEKENDS.length} Marathon Weekends that actually
               happened.
             </p>
             <div className="facts">

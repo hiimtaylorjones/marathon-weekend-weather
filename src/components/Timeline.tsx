@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { HOURLY, NO_RACE, RACE_DAYS, RACE_WEEKENDS, SCENARIOS, THRESHOLDS } from "@/lib/data";
-import { dayOfMonth } from "@/lib/format";
+import { dayOfMonth, oniText } from "@/lib/format";
 import { heatFlags, isStrong, isWet, marathonDay, patternOf, rainInches, SCENARIO_BY_KEY } from "@/lib/scenarios";
 import type { RaceWeekend } from "@/lib/types";
 import { HourlyPanel } from "./HourlyPanel";
+import { DROP_PATH, RainDrop } from "./RainDrop";
 
 const T0 = 25;
 const T1 = 90;
@@ -13,27 +14,23 @@ const T1 = 90;
 function MiniBars({ w, color }: { w: RaceWeekend; color: string }) {
   const W = 100;
   const H = 76;
+  // Room under the bars for a raindrop on wet days.
+  const DROPS = 15;
   const y = (v: number) => H - 2 - ((v - T0) / (T1 - T0)) * (H - 4);
   const bw = 16;
   const gap = (W - 4 * bw) / 5;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+    <svg viewBox={`0 0 ${W} ${H + DROPS}`} preserveAspectRatio="none" aria-hidden="true">
       <line x1={0} x2={W} y1={y(THRESHOLDS.coldLowF)} y2={y(THRESHOLDS.coldLowF)} stroke="var(--cold)" strokeDasharray="3 3" strokeWidth={1} />
       {w.d.map((d, i) => {
         const y1 = y(d[1] ?? d[0]);
         const y0 = y(d[0]);
-        const wet = isWet(d);
+        const x = gap + i * (bw + gap);
         return (
-          <rect
-            key={i}
-            x={gap + i * (bw + gap)}
-            y={y1}
-            width={bw}
-            height={Math.max(2, y0 - y1)}
-            rx={3}
-            fill={wet ? "var(--rain)" : color}
-            opacity={wet ? 1 : 0.85}
-          />
+          <g key={i}>
+            <rect x={x} y={y1} width={bw} height={Math.max(2, y0 - y1)} rx={3} fill={color} opacity={0.85} />
+            {isWet(d) && <path d={DROP_PATH} transform={`translate(${x + bw / 2 - 5} ${H + 1})`} fill="var(--rain)" />}
+          </g>
         );
       })}
     </svg>
@@ -50,7 +47,7 @@ function YearDetail({ w }: { w: RaceWeekend }) {
         {w.y} · <span style={{ color: p.color }}>{p.name}</span>
       </h3>
       <div className="cap">
-        Marathon {marathonDay(w)} · El Niño index (ONI) {w.oni.toFixed(2)}
+        Marathon {marathonDay(w)} · El Niño index {oniText(w.oni)}
         {isStrong(w.oni) ? " · strong El Niño" : ""}
       </div>
       {w.note && (
@@ -104,6 +101,23 @@ export function Timeline() {
             {s.name}
           </span>
         ))}
+      </div>
+      <div className="key">
+        <span>
+          <RainDrop /> A day with {THRESHOLDS.wetInches.toFixed(2)}&quot; or more rain
+        </span>
+        <span>
+          <span className="kdash" />
+          {THRESHOLDS.coldLowF}°F
+        </span>
+        <span>
+          <span className="kstrong" />
+          Strong El Niño winter
+        </span>
+        <span>
+          <span className="kstar">★</span>
+          Something happened at the race
+        </span>
       </div>
       {sel && <YearDetail key={sel.y} w={sel} />}
       <div className="tl">

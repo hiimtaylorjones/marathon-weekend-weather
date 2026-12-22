@@ -29,7 +29,7 @@ const NOW_YEAR = Number(S.end.slice(0, 4));
 
 function shortDate(iso: string): string {
   const d = new Date(iso + "T12:00:00");
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return d.toLocaleDateString("en-US", { month: "long", day: "numeric" });
 }
 
 
@@ -66,14 +66,14 @@ function Gauge({ m, falls }: { m: Metric; falls: FallYear[] }) {
       <line x1={x(pos(S.normal[m.key]))} x2={x(pos(S.normal[m.key]))} y1={cy - 15} y2={cy + 15} stroke="var(--ink)" strokeWidth={2} strokeDasharray="3 3" />
       {strong.map((f) => (
         <path key={f.fall} d={`M${x(pos(f[m.key] as number))} ${cy + 12}l-5 9h10z`} fill="var(--coral)">
-          <title>{`Fall ${f.fall} (strong El Niño): ${m.fmt(f[m.key] as number)}`}</title>
+          <title>{`Late fall ${f.fall} (strong El Niño): ${m.fmt(f[m.key] as number)}`}</title>
         </path>
       ))}
       <text x={x(0.125)} y={H - 2} textAnchor="middle" className="ssf-tick">
         {m.zones[0]}
       </text>
       <text x={x(0.5)} y={H - 2} textAnchor="middle" className="ssf-zone">
-        Usual: {m.fmt(vals[Math.floor(n * 0.25)])} to {m.fmt(vals[Math.ceil(n * 0.75) - 1])}
+        Usual range: {m.fmt(vals[Math.floor(n * 0.25)])} to {m.fmt(vals[Math.ceil(n * 0.75) - 1])}
       </text>
       <text x={x(0.875)} y={H - 2} textAnchor="middle" className="ssf-tick">
         {m.zones[1]}
@@ -106,8 +106,8 @@ export function SeasonSoFar() {
       <div className="ssf-verdict">
         <div className="ssf-stamp">So far</div>
         <p>
-          <b>Wet, with warm nights.</b> About {rainX.toFixed(0)}× the usual rain and nights {nightDiff}° warmer than normal,
-          while days are {dayDiff === 0 ? "right at" : `${Math.abs(dayDiff)}° ${dayDiff > 0 ? "above" : "below"}`} normal. Clouds
+          <b>Wet, with warm nights.</b> About {rainX.toFixed(0)}× the average rain and nights {nightDiff}° warmer than average,
+          while days are {dayDiff === 0 ? "right at" : `${Math.abs(dayDiff)}° ${dayDiff > 0 ? "above" : "below"}`} average. Clouds
           and rain keep days from heating up and nights from cooling off. That is what a strong El Niño usually does to
           Florida, so this one is showing up as predicted.
         </p>
@@ -115,8 +115,9 @@ export function SeasonSoFar() {
 
       <div className="ssf-rows">
         <p className="ssf-explain">
-          &ldquo;Usual&rdquo; is the range where half of past years landed. Of the {falls.length} falls before a past
+          The &ldquo;usual range&rdquo; is where half of past years landed. Of the {falls.length} late falls before a past
           Marathon Weekend, {falls.length / 2} were inside it, a quarter were below it and a quarter were above it.
+          &ldquo;Average&rdquo; is the 1991–2020 average.
         </p>
         {METRICS.map((m) => {
           return (
@@ -125,7 +126,7 @@ export function SeasonSoFar() {
                 <span className="ssf-name">{m.label}</span>
                 <span className="num">{m.fmt(S.now[m.key])}</span>
                 <span className="ssf-sub">
-                  normal {m.fmt(S.normal[m.key])} · more than {below(m.key)} of {falls.length} past years
+                  average {m.fmt(S.normal[m.key])} · more than {below(m.key)} of {falls.length} past years
                 </span>
               </div>
               <Gauge m={m} falls={falls} />
@@ -135,21 +136,21 @@ export function SeasonSoFar() {
         <p className="ssf-key">
           <span><span className="k now" /> this year</span>
           <span><span className="k kband" /> usual range</span>
-          <span><span className="k tri" /> a strong El Niño fall</span>
-          <span><span className="k norm" /> 1991–2020 normal</span>
+          <span><span className="k tri" /> a strong El Niño year</span>
+          <span><span className="k norm" /> 1991–2020 average</span>
         </p>
       </div>
 
       <div className="ssf-bottom">
         <div className="ssf-card">
-          <h3>Closest past falls</h3>
+          <h3>Closest past late falls</h3>
           <p className="ssf-sub">Matched on rain, lows and highs over the same 30 days. Then race weekend went its own way:</p>
           <ul>
             {closest.map((w) => {
               const p = SCENARIO_BY_KEY[patternOf(w.d)];
               return (
                 <li key={w.y}>
-                  <b>Fall {w.y - 1}</b> → {w.y} race: <span style={{ color: p.color, fontWeight: 600 }}>{p.name}</span>
+                  <b>Late fall {w.y - 1}</b> → {w.y} race: <span style={{ color: p.color, fontWeight: 600 }}>{p.name}</span>
                   {w.note ? ` (${w.note.toLowerCase()})` : ""}
                 </li>
               );
@@ -159,13 +160,9 @@ export function SeasonSoFar() {
         <div className="ssf-card">
           <h3>Does it predict race week?</h3>
           <p>
-            Not much. Since {S.correlation.from}, a wet early winter has only slightly raised the odds of a wet race weekend,
-            and warm December nights have said almost nothing about race-morning lows. One cold front decides a four-day
+            Not much. Since {S.correlation.from}, a wet late fall has only slightly raised the odds of a wet race weekend,
+            and warm late-fall nights have said almost nothing about race-morning lows. One cold front decides a four-day
             window. Read this as a check that El Niño has arrived, not as a forecast.
-          </p>
-          <p className="ssf-sub">
-            Correlation with Jan race-week weather over {S.correlation.n} years: rain {S.correlation.rain.toFixed(2)}, lows{" "}
-            {S.correlation.lo.toFixed(2)} (1 would be a perfect match, 0 no link).
           </p>
         </div>
       </div>

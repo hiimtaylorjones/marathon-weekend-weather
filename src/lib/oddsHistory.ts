@@ -118,7 +118,7 @@ function oddsLine(s: OddsSnapshot): string {
   return SCENARIOS.filter((x) => s.odds[x.key] > 0)
     .sort((a, b) => s.odds[b.key] - s.odds[a.key])
     .map((x) => `${pctText(s.odds[x.key])} ${x.short.toLowerCase()}`)
-    .join(", ");
+    .join("; ");
 }
 
 /** What the odds rest on, in a few words, e.g. "NOAA's January outlook (issued Dec 17)". */
@@ -131,15 +131,15 @@ export function basisLabel(s: OddsSnapshot): string {
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const shortDate = (iso: string) => `${MONTHS[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}`;
 
-/** The outlook's two leans in plain words. */
+/** The outlook's two leans in plain words, to follow "it" or the outlook's name. */
 export function outlookText(o: Outlook): string {
-  return `${chanceText(o.prcp, "prcp")}; ${chanceText(o.temp, "temp")}`;
+  return `${chanceText(o.prcp, "prcp")}, and ${chanceText(o.temp, "temp")}`;
 }
 
 const sameOutlook = (a?: Outlook, b?: Outlook) => !!a && !!b && a.product === b.product && a.issued === b.issued;
 
 function basisNote(s: OddsSnapshot): string {
-  if (s.basis === "outlook" && s.outlook) return `${basisLabel(s)}: ${outlookText(s.outlook)}.`;
+  if (s.basis === "outlook" && s.outlook) return `${basisLabel(s)} ${outlookText(s.outlook)}.`;
   if (s.basis === "forecast")
     return `The National Weather Service forecast now covers all four race days. The odds come from the ${s.years.length} past race weekends that look most like it (${s.years.join(", ")}).`;
   return `No outlook covers race week, so the odds come from the ${s.years.length} race weekends in strong El Niño winters (${s.years.join(", ")}).`;
