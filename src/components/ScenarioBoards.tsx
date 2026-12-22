@@ -39,11 +39,9 @@ export function ScenarioBoards({ odds, climateShare, forecastHourly }: Props) {
               <div className="odds">
                 <div className="num">{pct(odds[s.key])}</div>
                 <small>
-                  {sum.strongYears.length
-                    ? `Strong El Niño race years: ${sum.strongYears.length} of ${strongTotal}`
-                    : 'No strong El Niño precedent'}
+                  Strong El Niño race years: {sum.strongYears.length} of {strongTotal}
                   <br />
-                  all strong El Niño Januaries: {pct(climateShare[s.key])}
+                  All strong El Niño Januaries: {pct(climateShare[s.key])}
                 </small>
               </div>
             </div>

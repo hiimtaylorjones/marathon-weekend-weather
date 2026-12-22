@@ -17,10 +17,10 @@ const climateShare = Object.fromEntries(
 
 /** Which past race weekends today's odds come from; it changes with what the odds are based on. */
 function oddsSource(now: OddsSnapshot): string {
-  if (now.basis === "forecast") return `They come from the ${now.years.length} past race weekends that look most like it (${now.years.join(", ")})`;
+  if (now.basis === "forecast") return `The odds come from the ${now.years.length} past race weekends that look most like it (${now.years.join(", ")})`;
   if (now.basis === "outlook")
-    return `They use all ${RACE_WEEKENDS.length} race weekends since 1994, with the ones that fit the latest outlook counting more`;
-  return `They come from the ${now.years.length} race weekends in strong El Niño winters`;
+    return `The odds use all ${RACE_WEEKENDS.length} race weekends since 1994, with the ones that fit the latest outlook counting more`;
+  return `The odds come from the ${now.years.length} race weekends in strong El Niño winters`;
 }
 
 async function LiveSections() {
@@ -42,6 +42,8 @@ async function LiveSections() {
   const now = currentOdds(forecast);
   const lead = SCENARIOS.find((s) => s.key === leaderOf(now))!;
   const tied = SCENARIOS.filter((s) => now.odds[s.key] === now.odds[lead.key]);
+  // A lead of 5 points or less is too small to call clear.
+  const close = SCENARIOS.some((s) => s.key !== lead.key && now.odds[lead.key] - now.odds[s.key] < 0.055);
   return (
     <>
       <section className="band" id="scenarios">
@@ -51,14 +53,14 @@ async function LiveSections() {
           <h2>
             {tied.length > 1
               ? `Right now it's close: ${tied.map((s) => s.name.toLowerCase()).join(" or ").replace(/ or (?=.* or )/g, ", ")}, at ${Math.round(now.odds[lead.key] * 100)}% each`
-              : `Right now, ${lead.name.toLowerCase()} is most likely, at ${Math.round(now.odds[lead.key] * 100)}%`}
+              : `Most likely right now${close ? ", but only just" : ""}: ${lead.name.toLowerCase()} (${Math.round(now.odds[lead.key] * 100)}%)`}
           </h2>
           <p className="cap" style={{ maxWidth: "none" }}>
-            Big odds are today&apos;s odds, based on {basisLabel(now)}. {oddsSource(now)}, and
-            they update every morning.
-            Below them: how many race weekends had that pattern, the {strongRace.length} race weekends in strong El Niño
-            winters ({strongRace.map((w) => w.y).join(", ")}), and all {strongClimate.length} strong El Niño Januaries
-            since 1950. Day figures are the typical morning low and afternoon high (°F) on race weekends with that pattern.
+            The big number on each card is today&apos;s chance, updated every morning and based on {basisLabel(now)}.{" "}
+            {oddsSource(now)}. The smaller numbers show how often that weather has happened before: across all{" "}
+            {RACE_WEEKENDS.length} race weekends, in the {strongRace.length} during a strong El Niño (
+            {strongRace.map((w) => w.y).join(", ")}), and in all {strongClimate.length} strong El Niño Januaries since
+            1950. Temperatures are the typical morning low and afternoon high (°F).
           </p>
           <div className="key" style={{ margin: "0 0 14px", alignItems: "center" }}>
             <span>

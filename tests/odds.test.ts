@@ -433,7 +433,7 @@ describe("oddsChanges", () => {
   it("logs only the start when nothing changes", () => {
     const c = oddsChanges([base("2026-12-08", EL), base("2026-12-09", EL), base("2026-12-10", EL)]);
     assert.equal(c.length, 1);
-    assert.match(c[0].text, /75% rainy front, 25% cold and dry/);
+    assert.match(c[0].text, /75% rainy front; 25% cold and dry/);
   });
   it("notes when the forecast reaches race week, and the new odds", () => {
     const c = oddsChanges([
@@ -442,7 +442,7 @@ describe("oddsChanges", () => {
     ]);
     assert.equal(c[1].date, "2026-12-31");
     assert.match(c[1].text, /forecast now covers all four race days/);
-    assert.match(c[1].text, /Odds now: 50% rainy front, 50% front, then cold/);
+    assert.match(c[1].text, /Odds now: 50% rainy front; 50% rain and cold/);
   });
   it("names a new outlook and what it says", () => {
     const o1 = { ...ol("monthly", "2026-12-17", 70) };
@@ -451,8 +451,8 @@ describe("oddsChanges", () => {
       base("2026-12-18", EL, { basis: "outlook", years: [], outlook: o1 }),
       base("2026-12-19", { rain: 0.27, front: 0.29, cold: 0.27, dry: 0.17 }, { basis: "outlook", years: [], outlook: o2 }),
     ]);
-    assert.match(c[0].text, /January outlook \(issued Dec 17\): 70% chance it's wetter than normal/);
-    assert.match(c[1].text, /New outlook\. NOAA's Week 3-4 outlook \(issued Dec 18\): 50% chance it's wetter than normal; no lean either way on temperature/);
+    assert.match(c[0].text, /January outlook \(issued Dec 17\) says a wetter than normal stretch is 70% likely/);
+    assert.match(c[1].text, /New outlook\. NOAA's 3-to-4-week outlook \(issued Dec 18\) says a wetter than normal stretch is 50% likely, and doesn't favor warm or cold/);
   });
   it("names a new most-likely scenario", () => {
     const c = oddsChanges([base("2027-01-01", EL), base("2027-01-02", { rain: 0.17, front: 0, cold: 0.83, dry: 0 })]);

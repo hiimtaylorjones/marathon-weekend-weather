@@ -124,10 +124,10 @@ export const SCENARIO_IMPACT: Record<ScenarioKey, ScenarioImpact> = {
     ],
     layers: {
       start:
-        "A poncho or trash bag over your race kit. Skip the sweatshirt: it soaks up water and you won't need the warmth.",
+        "A poncho or trash bag over your race clothes. Skip the sweatshirt: it soaks up water and you won't need the warmth.",
       shed: "Ditch the poncho in the corral just before your group starts, or at the first mile if it's still pouring.",
       finish:
-        "A dry shirt and socks in your bag. Damp kit gets cold fast once you stop.",
+        "A dry shirt and socks in your bag. Damp clothes get cold fast once you stop.",
     },
     footing:
       "Painted lines, metal plates, drain covers, park pavers and boardwalk planks get slick, and the field bunches up at tight turns and puddles. Shorten your stride on corners.",
@@ -173,7 +173,7 @@ export const SCENARIO_IMPACT: Record<ScenarioKey, ScenarioImpact> = {
     ],
     layers: {
       start:
-        "Poncho on the wet day. On the cold days, a throwaway sweatshirt, gloves and an ear band over a kit about 15°F too cool for the start.",
+        "Poncho on the wet day. On the cold days, dress as if it were 15°F warmer than it is, with a throwaway sweatshirt, gloves and an ear band on top.",
       shed: "Gloves and ear band come off around mile 3. The sweatshirt goes in the corral or the first mile.",
       finish:
         "A warm, dry layer right away. The wind gets you once you stop moving.",
@@ -202,7 +202,7 @@ export const SCENARIO_IMPACT: Record<ScenarioKey, ScenarioImpact> = {
     morning: "cold",
     verdict:
       "About the same as a mild morning. Cold doesn't make the field faster here.",
-    goal: "Past cold starts showed no notable change in finish times compared with mild ones. Being too bundled or too chilled costs more than the cold itself.",
+    goal: "Past cold starts showed no clear change in finish times compared with mild ones. Being too bundled or too chilled costs more than the cold itself.",
     stages: [
       {
         when: "In the corral",
@@ -223,13 +223,13 @@ export const SCENARIO_IMPACT: Record<ScenarioKey, ScenarioImpact> = {
     ],
     layers: {
       start:
-        "A kit about 15°F too cool for the start, under a throwaway fleece, gloves and an ear band. Add a mylar blanket or hand warmers for the wait.",
+        "Dress as if it were 15°F warmer than it is, with a throwaway fleece, gloves and an ear band on top. Add a mylar blanket or hand warmers for the wait.",
       shed: "The fleece goes in the corral or the first mile. Gloves and ear band by mile 3 to 5. Arm sleeves can be pushed down after sunrise.",
       finish: "A warm layer and dry socks right after the finish.",
     },
     climate: {
       warm: {
-        verdict: "This will feel properly cold to you.",
+        verdict: "This will feel really cold to you.",
         feel: "A 38°F start is colder than almost any morning you've trained in.",
         pace: "Expect the first miles to feel stiff, then settle into your normal pace.",
         layers:

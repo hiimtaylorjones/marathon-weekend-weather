@@ -68,17 +68,15 @@ export function HourlyPanel({ series, dayIndex, color, title, caption, forecast,
       </div>
       <div className="hread">
         <div>
-          <b>{r.startTemp ?? "–"}°</b>around the first start (about 5 AM)
+          <b>{r.startTemp ?? "–"}°</b>around 5 AM, near the start
         </div>
         <div>
           <b>{r.endTemp ?? "–"}°</b>around {hourLabel(r.endHour)}, near the end of the race window
         </div>
         <div>
-          <b>
-            {r.yearsWithRain} of {r.years}
-          </b>
-          {r.years > 1 ? "years " : ""}with rain during race hours
-          {r.yearsWithThunder ? `, ${r.yearsWithThunder} with thunder` : ""}
+          <b>{r.years > 1 ? `${r.yearsWithRain} of ${r.years}` : r.yearsWithRain ? "Rain" : "No rain"}</b>
+          {r.years > 1 ? "years with rain during race hours" : "during race hours"}
+          {r.yearsWithThunder ? (r.years > 1 ? `, ${r.yearsWithThunder} with thunder` : ", with thunder") : ""}
         </div>
         <div>
           <b>{r.startDewPoint ?? "–"}°</b>dew point at the start{dewNote(r.startDewPoint)}

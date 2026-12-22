@@ -33,7 +33,7 @@ export const RACE_GEAR: RaceGear[] = [
     base: [
       "Bib and pins",
       "Tested shoes and socks",
-      "Running kit you've worn on a long run",
+      "Running clothes you've worn on a long run",
       "Anti-chafe on feet, seams and straps",
       "Throwaway layer for the corral",
       "One gel or chews if you fuel on hour-long runs",
@@ -45,7 +45,7 @@ export const RACE_GEAR: RaceGear[] = [
     base: [
       "Bib and pins",
       "Tested shoes and socks",
-      "Running kit you've worn on a long run",
+      "Running clothes you've worn on a long run",
       "Anti-chafe everywhere that rubs, plus blister patches",
       "Fuel for 2 to 4 hours: 2 or 3 gels or chews, electrolyte tabs",
       "Throwaway layer for the corral",
@@ -54,12 +54,12 @@ export const RACE_GEAR: RaceGear[] = [
     ],
   },
   {
-    race: "Full",
+    race: "Marathon",
     distance: "26.2 miles",
     base: [
       "Bib and pins",
       "Your best-tested shoes and socks",
-      "Running kit you've worn past 18 miles",
+      "Running clothes you've worn past 18 miles",
       "Anti-chafe everywhere that rubs, plus a pocket stick to reapply mid-race",
       "Fuel for 4 to 7 hours: a gel every 30 to 45 minutes, plus electrolytes or salt",
       "Throwaway layers for a 4:30 start that can be cool even in a warm year",
@@ -76,7 +76,7 @@ export const MULTI_RACE_GEAR: string[] = [
   "At least one pair of running socks per race, plus spares",
   "One cheap throwaway layer per morning, or a thrift-store bag of them",
   "A full-size tube of anti-chafe; four mornings use more than you expect",
-  "Zip bags for phone and fuel, and a laundry bag for damp kit",
+  "Zip bags for phone and fuel, and a laundry bag for damp clothes",
   "Sandals, compression or a roller for recovery between races",
   "Snacks and electrolytes for the afternoons: four 3 AM wake-ups add up",
 ];
@@ -117,20 +117,20 @@ export const SCENARIO_GEAR: Record<ScenarioKey, ScenarioGear> = {
           text: "Patience and a layer for a weather hold: storms shortened the 2024 half, and lightning can delay or stop a start",
         },
       ],
-      Full: [
+      Marathon: [
         { kind: "add", text: "Dry socks in a pocket zip bag for a mid-race change if your feet are soaked" },
         { kind: "add", text: "A full dry change of clothes for after the finish" },
       ],
     },
   },
   front: {
-    headline: "Pack two kits: rain gear for the wet days and cold-weather layers for the days after the front clears.",
+    headline: "Pack two outfits: rain gear for the wet days and cold-weather layers for the days after the front clears.",
     all: [
       { kind: "add", text: "Poncho or trash bag for the wet mornings" },
       { kind: "add", text: "Throwaway sweatshirt, pants and gloves for the cold, windy mornings" },
       { kind: "add", text: "Mylar blanket or a second trash bag to block wind in the corral" },
       { kind: "swap", text: "Shorts for tights or capris if a start is in the 30s" },
-      { kind: "skip", text: "Deciding early: check each evening's forecast and lay out that morning's kit" },
+      { kind: "skip", text: "Deciding early: check each evening's forecast and lay out that morning's clothes" },
     ],
     byRace: {
       "5K": [{ kind: "add", text: "A spare pair of shoes, in case the first days are the wet ones" }],
@@ -141,7 +141,7 @@ export const SCENARIO_GEAR: Record<ScenarioKey, ScenarioGear> = {
           text: "Both a poncho and a warm throwaway: in 2017 lightning cancelled the wet half and the marathon started at 36°F the next day",
         },
       ],
-      Full: [
+      Marathon: [
         { kind: "add", text: "Arm sleeves, gloves and an ear band you can peel off as it warms" },
         { kind: "add", text: "Warm, dry clothes right after the finish: a cold wind chills you fast once you stop" },
       ],
@@ -154,14 +154,14 @@ export const SCENARIO_GEAR: Record<ScenarioKey, ScenarioGear> = {
       { kind: "add", text: "Hand warmers and a mylar blanket for the corral" },
       { kind: "add", text: "Lip balm: dry air and wind" },
       { kind: "swap", text: "Short sleeves for long sleeves or arm sleeves if a start is in the 30s" },
-      { kind: "swap", text: "Your outfit for one that's about 15°F too cool for the start: you'll warm up running" },
+      { kind: "swap", text: "Your usual outfit for a lighter one: dress as if it were 15°F warmer than it is, since you'll warm up running" },
       { kind: "skip", text: "The poncho and the cooling towel" },
     ],
     byRace: {
       "5K": [{ kind: "add", text: "Keep the warm layer on until your group starts; a short race never fully warms you" }],
       "10K": [{ kind: "add", text: "Gloves you're happy to toss once your hands warm up" }],
       Half: [{ kind: "add", text: "Arm sleeves you can push down as the sun comes up" }],
-      Full: [
+      Marathon: [
         { kind: "add", text: "Sunscreen anyway: a near-freezing start can still be in the 60s by the last finishers" },
         { kind: "add", text: "A warm layer and dry socks for after the finish" },
       ],
@@ -181,7 +181,7 @@ export const SCENARIO_GEAR: Record<ScenarioKey, ScenarioGear> = {
       "5K": [{ kind: "add", text: "Water before the start: the late groups finish near 9:00 in sun" }],
       "10K": [{ kind: "add", text: "A handheld or extra fluid if you sweat heavily" }],
       Half: [{ kind: "add", text: "Extra salt or electrolytes for the second half, after sunrise" }],
-      Full: [
+      Marathon: [
         { kind: "add", text: "A slower plan with walk breaks: 2020's marathon was shortened in record heat" },
         { kind: "add", text: "Ice or cold water in your hat or towel at aid stations in the late miles, where it's offered" },
       ],

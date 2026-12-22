@@ -38,7 +38,7 @@ export const PRODUCT_ORDER: OutlookProduct[] = ["seasonal", "monthly", "week34",
 export const PRODUCT_INFO: Record<OutlookProduct, { name: string; when: string }> = {
   seasonal: { name: "3-month winter outlook", when: "third Thursday of each month" },
   monthly: { name: "January outlook", when: "mid-December, updated Dec 31" },
-  week34: { name: "Week 3-4 outlook", when: "Fridays, about 3 weeks ahead" },
+  week34: { name: "3-to-4-week outlook", when: "Fridays, about 3 weeks ahead" },
   "8-14": { name: "8-14 day outlook", when: "daily, from about Dec 27" },
   "6-10": { name: "6-10 day outlook", when: "daily, from about Jan 1" },
 };
@@ -116,14 +116,17 @@ export function outlookOdds(o: Pick<Outlook, "temp" | "prcp">, weekends = RACE_W
   ) as Record<ScenarioKey, number>;
 }
 
-/** Plain words for one outlook value, e.g. "70% chance of a wetter than normal stretch". */
+/**
+ * Plain words for one outlook value, written to follow "it" or the outlook's name, e.g. "says a wetter than normal
+ * stretch is 70% likely" or "doesn't favor warm or cold".
+ */
 export function chanceText(c: Chance, kind: "temp" | "prcp"): string {
-  const word =
+  if (c.cat === "EC") return kind === "temp" ? "doesn't favor warm or cold" : "doesn't favor wet or dry";
+  const what =
     kind === "temp"
-      ? { Above: "warmer than normal", Below: "colder than normal", Normal: "near-normal temperatures" }
-      : { Above: "wetter than normal", Below: "drier than normal", Normal: "near-normal rain" };
-  if (c.cat === "EC") return kind === "temp" ? "no lean either way on temperature" : "no lean either way on rain";
-  return `${c.prob}% chance ${kind === "temp" ? "it runs" : "it's"} ${word[c.cat]}`;
+      ? { Above: "a warmer than normal stretch is", Below: "a colder than normal stretch is", Normal: "near-normal temperatures are" }
+      : { Above: "a wetter than normal stretch is", Below: "a drier than normal stretch is", Normal: "near-normal rain is" };
+  return `says ${what[c.cat]} ${c.prob}% likely`;
 }
 
 // ---- Track record in past race weeks ----

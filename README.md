@@ -9,7 +9,7 @@ An independent fan project. Not affiliated with or endorsed by Disney or runDisn
 ## Pages
 
 - `/` **Potential scenarios**: the forecast and odds tracker (a side panel with the live race-week forecast, how the scenario odds have shifted, and which outlooks they rest on), the four scenario boards (tap a day for hour-by-hour readings, with the forecast drawn on top once it's in range), and the look-alike finder, pre-filled from the forecast.
-- `/season` **Current El Niño season**: the last 30 days in Orlando next to the same 30 days before every past race weekend.
+- `/season` **Current El Niño season**: 30 late-fall days in Orlando next to the same 30 days before every past race weekend.
 - `/history` **Past race weekends**: every race weekend since 1994, newest first, with day and hour detail.
 
 ## How it works
@@ -28,9 +28,9 @@ Each race weekend (Thursday to Sunday ending on that year's marathon) is sorted 
 | Scenario | Rule |
 | --- | --- |
 | Mild, with a rainy front | a day with 0.10" or more rain, no morning at or below 45°F |
-| A front, then a cold snap | both |
+| Rain and a cold snap | both |
 | Cold and dry | a morning at or below 45°F, no wet day |
-| Warm and dry all week | neither |
+| Warm, no rain | neither |
 
 Strong El Niño means a December to February ONI of 1.4 or more. Afternoon highs don't change the scenario; they show up as flags (80°F or more, or a day at 60°F or below). Cutoffs live in `THRESHOLDS` in `src/lib/data.ts`, and the expected ONI for 2027 in `TARGET`.
 

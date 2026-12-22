@@ -46,7 +46,7 @@ export const RACE_DAYS: RaceDay[] = [
   { day: "Sat", race: "Half", window: [5, 9.75], windowNote: "Half race window 5:00 to 9:45 AM, at the 16-minute-mile pace limit" },
   {
     day: "Sun",
-    race: "Full",
+    race: "Marathon",
     window: [4.5, 12.5],
     windowNote:
       "Marathon race window 4:30 AM to 12:30 PM: the last corral leaves around 5:30 and has 7 hours at the 16-minute-mile limit",
@@ -70,11 +70,11 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     key: "front",
-    name: "A front, then a cold snap",
-    short: "Front, then cold",
+    name: "Rain and a cold snap",
+    short: "Rain and cold",
     color: "var(--front)",
     blurb:
-      "Rain early, then the front clears and the weekend turns cold and windy. In 2017 lightning cancelled the half on the wet Saturday, and the marathon started at 36°F the next day.",
+      "Rain on at least one day and at least one morning at 45°F or below. In 2017 lightning cancelled the half on the wet Saturday, and the marathon started at 36°F the next day.",
     plan: [
       "Poncho for the first days",
       "Throwaway sweatshirt, pants and gloves for the weekend",
@@ -98,8 +98,8 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     key: "dry",
-    name: "Warm and dry all week",
-    short: "Warm and dry",
+    name: "Warm, no rain",
+    short: "Warm, no rain",
     color: "var(--warm)",
     blurb:
       "No real rain and no cold morning. Starts near 60°F, highs in the 80s. 2020 ran a shortened marathon in record heat.",

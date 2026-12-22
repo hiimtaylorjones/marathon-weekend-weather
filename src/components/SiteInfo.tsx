@@ -59,7 +59,8 @@ export function SiteInfo() {
             <li>Weather is from Orlando International Airport, the nearest long-running station to the race courses.</li>
             <li>A “wet” day has 0.10″ or more of rain. A “cold” morning is 45°F or below.</li>
             <li>
-              A strong El Niño means a December to February Oceanic Niño Index of 1.4 or more. The usual cutoff is 1.5;
+              The El Niño index on this site is the Oceanic Niño Index (ONI). A strong El Niño means a December to
+              February index of 1.4 or more. The usual cutoff is 1.5;
               we go slightly lower so that 2010, at 1.47, counts.
             </li>
           </ul>
