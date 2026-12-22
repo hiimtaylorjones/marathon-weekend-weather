@@ -212,7 +212,7 @@ export function OddsTracker({ today }: { today: OddsSnapshot }) {
               The odds come from the {now.years.length} past race weekends that look most like it ({now.years.join(", ")}).
             </>
           ) : (
-            <>No outlook covers race week, so the odds come from the race weekends in Strong El Niño winters.</>
+            <>No outlook covers race week, so the odds come from the race weekends in strong El Niño winters.</>
           )}
           {nowSkill && (
             <>

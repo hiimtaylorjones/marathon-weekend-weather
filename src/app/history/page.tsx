@@ -1,24 +1,11 @@
 import type { Metadata } from "next";
 import { Timeline } from "@/components/Timeline";
-import { SEASON_RANGE, SeasonSoFar } from "@/components/SeasonSoFar";
 import { RACE_ERA_LABEL } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Every Marathon Weekend since 1994 · Marathon Weekend Weather Odds" };
 
 export default function HistoryPage() {
   return (
-    <>
-    <section className="band" id="season">
-      <div className="wrap">
-        <span className="era race">This winter so far</span>
-        <h2>Is El Niño showing up in Orlando?</h2>
-        <p>
-          The last 30 days at Orlando airport ({SEASON_RANGE}), next to the same 30 days before every Marathon Weekend
-          since 1994.
-        </p>
-        <SeasonSoFar />
-      </div>
-    </section>
     <section className="band" id="weekends">
       <div className="wrap">
         <span className="era race">{RACE_ERA_LABEL}</span>
@@ -31,6 +18,5 @@ export default function HistoryPage() {
         <Timeline />
       </div>
     </section>
-    </>
   );
 }

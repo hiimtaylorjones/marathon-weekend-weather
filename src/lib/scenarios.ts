@@ -195,6 +195,6 @@ export interface LikelyScenario {
   key: ScenarioKey;
   /** Why this one is picked, for display. */
   reason: string;
-  /** What the pick rests on: an outlook, the NWS forecast or Strong El Niño history. */
+  /** What the pick rests on: an outlook, the NWS forecast or strong El Niño history. */
   source: "outlook" | "forecast" | "elnino";
 }

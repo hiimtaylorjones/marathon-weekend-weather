@@ -50,6 +50,7 @@
 :root .rank .y{font-size:24px}
 :root .tile .ty{font-size:18px}
 @media(max-width:820px){:root .side{border-right:0;border-bottom:3px solid var(--ink);gap:8px;padding:10px 12px}:root .tab{white-space:normal;text-align:center;padding:8px 6px}:root .tab b{font-size:15px}:root .tab[aria-current=page]{box-shadow:3px 3px 0 var(--ink)}}
+@media(max-width:600px){:root .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;padding:8px 12px 10px}:root .tab{display:flex;align-items:center;justify-content:center;padding:4px 6px}:root .tab b{font-size:13px}}
 @media(max-width:600px){:root .top::before{display:none}:root .top{padding-bottom:96px}}
 /* Weather gear guidance */
 .gseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
