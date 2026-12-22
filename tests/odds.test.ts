@@ -452,7 +452,7 @@ describe("oddsChanges", () => {
       base("2026-12-19", { rain: 0.27, front: 0.29, cold: 0.27, dry: 0.17 }, { basis: "outlook", years: [], outlook: o2 }),
     ]);
     assert.match(c[0].text, /January outlook \(issued Dec 17\): 70% chance it's wetter than normal/);
-    assert.match(c[1].text, /New outlook\. NOAA's Week 3-4 outlook \(issued Dec 18\): 50% chance it's wetter than normal; temperature: no lean/);
+    assert.match(c[1].text, /New outlook\. NOAA's Week 3-4 outlook \(issued Dec 18\): 50% chance it's wetter than normal; no lean either way on temperature/);
   });
   it("names a new most-likely scenario", () => {
     const c = oddsChanges([base("2027-01-01", EL), base("2027-01-02", { rain: 0.17, front: 0, cold: 0.83, dry: 0 })]);

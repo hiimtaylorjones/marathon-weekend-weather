@@ -122,7 +122,7 @@ export function chanceText(c: Chance, kind: "temp" | "prcp"): string {
     kind === "temp"
       ? { Above: "warmer than normal", Below: "colder than normal", Normal: "near-normal temperatures" }
       : { Above: "wetter than normal", Below: "drier than normal", Normal: "near-normal rain" };
-  if (c.cat === "EC") return kind === "temp" ? "temperature: no lean either way" : "rain: no lean either way";
+  if (c.cat === "EC") return kind === "temp" ? "no lean either way on temperature" : "no lean either way on rain";
   return `${c.prob}% chance ${kind === "temp" ? "it runs" : "it's"} ${word[c.cat]}`;
 }
 
