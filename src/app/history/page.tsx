@@ -11,7 +11,7 @@ export default function HistoryPage() {
     <section className="band" id="season">
       <div className="wrap">
         <span className="era race">This winter so far</span>
-        <h2>Is El Niño showing up in Orlando?</h2>
+        <h2>How is the El Niño showing up in Orlando this year?</h2>
         <p>
           The last 30 days at Orlando airport ({SEASON_RANGE}), next to the same 30 days before every Marathon Weekend
           since 1994.
