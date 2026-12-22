@@ -50,13 +50,13 @@ async function LiveSections() {
           <p className="cap" style={{ maxWidth: "none" }}>
             Big odds are today&apos;s odds, based on {basisLabel(now)}. They use all {RACE_WEEKENDS.length} race
             weekends since 1994, with the ones that fit the latest outlook counting more, and they update every morning.
-            Below them: how many race weekends had that pattern, the {strongRace.length} race weekends in Strong El Niño
-            winters ({strongRace.map((w) => w.y).join(", ")}), and all {strongClimate.length} Strong El Niño Januaries
+            Below them: how many race weekends had that pattern, the {strongRace.length} race weekends in strong El Niño
+            winters ({strongRace.map((w) => w.y).join(", ")}), and all {strongClimate.length} strong El Niño Januaries
             since 1950. Day figures are the typical morning low and afternoon high (°F) on race weekends with that pattern.
           </p>
           <div className="key" style={{ margin: "0 0 14px", alignItems: "center" }}>
             <span>
-              <span className="yr s">2024</span>A Strong El Niño winter, like the one forecast for 2027
+              <span className="yr s">2024</span>A strong El Niño winter, like the one forecast for 2027
             </span>
             <span>
               <span className="yr">2023</span>Other race years

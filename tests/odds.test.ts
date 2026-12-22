@@ -123,7 +123,7 @@ describe("race weekend data", () => {
     for (const w of RACE_WEEKENDS) assert.equal(w.oni, DJF.get(w.y), `${w.y} ONI`);
   });
 
-  it("finds the four Strong El Niño race years", () => {
+  it("finds the four strong El Niño race years", () => {
     assert.deepEqual(
       THROUGH_2026.filter((w) => isStrong(w.oni)).map((w) => w.y),
       [1998, 2010, 2016, 2024],
@@ -153,7 +153,7 @@ describe("patternOf", () => {
   it("agrees with a hand-written copy of the rules for every race year", () => {
     for (const w of RACE_WEEKENDS) assert.equal(patternOf(w.d), rawPattern(rawWindow(w.dates[3])), String(w.y));
   });
-  it("gives the known patterns for the Strong El Niño years", () => {
+  it("gives the known patterns for the strong El Niño years", () => {
     const got = Object.fromEntries(THROUGH_2026.filter((w) => isStrong(w.oni)).map((w) => [w.y, patternOf(w.d)]));
     assert.deepEqual(got, { 1998: "rain", 2010: "cold", 2016: "rain", 2024: "rain" });
   });
@@ -308,7 +308,7 @@ describe("outlookSkill", () => {
 
 describe("snapshotOdds with no outlook and no forecast", () => {
   const snap = snapshotOdds([], "2026-12-20", THROUGH_2026, []);
-  it("uses the Strong El Niño race years", () => {
+  it("uses the strong El Niño race years", () => {
     assert.equal(snap.basis, "elnino");
     assert.deepEqual(snap.years, [1998, 2010, 2016, 2024]);
   });

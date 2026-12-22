@@ -185,7 +185,7 @@ export function ElNinoExplainer() {
             the central Pacific sits above normal, in °C. +0.5 is the start of El Niño, +1.5 is strong and +2.0 is very
             strong. “Super El Niño” is not an official category; it is the nickname for the very strong events, like
             1982-83, 1997-98 and 2015-16. This site calls a winter strong at a December to February ONI of{" "}
-            {THRESHOLDS.strongOni} or more.
+            {THRESHOLDS.strongOni} or more, slightly below the usual +1.5, so that 2010 (at +1.47) counts.
           </p>
         </section>
 

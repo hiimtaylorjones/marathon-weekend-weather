@@ -14,7 +14,7 @@ import type { Forecast, ForecastDay, RaceWeekend, ScenarioKey } from "./types";
  * 2. Once the National Weather Service 7-day forecast covers all four race days: the share among the past race
  *    weekends that look most like that forecast (the same years the look-alike finder lists).
  *
- * With neither, the odds fall back to the race weekends in Strong El Niño winters, as in the page headline.
+ * With neither, the odds fall back to the race weekends in strong El Niño winters, as in the page headline.
  */
 export interface OddsSnapshot {
   /** Local (Eastern) date, YYYY-MM-DD. */
@@ -24,7 +24,7 @@ export interface OddsSnapshot {
   forecastDays: number;
   /** Chance of each scenario, 0 to 1, rounded to 2 places. */
   odds: Record<ScenarioKey, number>;
-  /** The past race years the odds come from: the look-alikes or the Strong El Niño years. Empty for outlooks, which use every race year. */
+  /** The past race years the odds come from: the look-alikes or the strong El Niño years. Empty for outlooks, which use every race year. */
   years: number[];
   /** The outlook used, when basis is "outlook". */
   outlook?: Outlook;
@@ -125,7 +125,7 @@ function oddsLine(s: OddsSnapshot): string {
 export function basisLabel(s: OddsSnapshot): string {
   if (s.basis === "outlook" && s.outlook) return `NOAA's ${PRODUCT_INFO[s.outlook.product].name} (issued ${shortDate(s.outlook.issued)})`;
   if (s.basis === "forecast") return "the National Weather Service forecast";
-  return "Strong El Niño race years";
+  return "strong El Niño race years";
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -142,7 +142,7 @@ function basisNote(s: OddsSnapshot): string {
   if (s.basis === "outlook" && s.outlook) return `${basisLabel(s)}: ${outlookText(s.outlook)}.`;
   if (s.basis === "forecast")
     return `The National Weather Service forecast now covers all four race days. The odds come from the ${s.years.length} past race weekends that look most like it (${s.years.join(", ")}).`;
-  return `No outlook covers race week, so the odds come from the ${s.years.length} race weekends in Strong El Niño winters (${s.years.join(", ")}).`;
+  return `No outlook covers race week, so the odds come from the ${s.years.length} race weekends in strong El Niño winters (${s.years.join(", ")}).`;
 }
 
 /** Plain-language notes on each day something changed, oldest first. */
