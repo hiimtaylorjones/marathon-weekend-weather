@@ -47,7 +47,7 @@ async function LiveSections() {
               ? `Right now it's close: ${tied.map((s) => s.name.toLowerCase()).join(" or ").replace(/ or (?=.* or )/g, ", ")}, at ${Math.round(now.odds[lead.key] * 100)}% each`
               : `Right now, ${lead.name.toLowerCase()} is most likely, at ${Math.round(now.odds[lead.key] * 100)}%`}
           </h2>
-          <p className="cap">
+          <p className="cap" style={{ maxWidth: "none" }}>
             Big odds are today&apos;s odds, based on {basisLabel(now)}. They use all {RACE_WEEKENDS.length} race
             weekends since 1994, with the ones that fit the latest outlook counting more, and they update every morning.
             Below them: how many race weekends had that pattern, the {strongRace.length} race weekends in Strong El Niño
@@ -56,7 +56,7 @@ async function LiveSections() {
           </p>
           <div className="key" style={{ margin: "0 0 14px", alignItems: "center" }}>
             <span>
-              <span className="yr s">2024</span>Coral year = a Strong El Niño winter, like the one forecast for 2027
+              <span className="yr s">2024</span>A Strong El Niño winter, like the one forecast for 2027
             </span>
             <span>
               <span className="yr">2023</span>Other race years
