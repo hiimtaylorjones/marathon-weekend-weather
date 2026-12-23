@@ -1,901 +1,670 @@
 {
- "start": "2026-11-19",
- "end": "2026-12-18",
+ "start": "2026-11-23",
+ "end": "2026-12-22",
  "days": 30,
  "now": {
-  "hi": 74.9,
-  "lo": 61.2,
-  "rain": 6.09,
-  "wet": 7
+  "hi": 74.1,
+  "lo": 59.3,
+  "rain": 3.72,
+  "wet": 6
  },
  "normal": {
-  "hi": 75.5,
-  "lo": 55.4,
-  "rain": 2.11,
-  "wet": 3.2
+  "hi": 74.9,
+  "lo": 54.5,
+  "rain": 2.3,
+  "wet": 3.4
  },
  "normalPeriod": "1991-2020",
  "correlation": {
-  "lo": 0.14,
-  "rain": 0.23,
-  "n": 69,
+  "lo": 0.13,
+  "rain": 0.15,
+  "n": 71,
   "from": 1952
  },
  "closest": [
-  2009,
+  1994,
   2023,
-  1999
+  2009
  ],
  "years": [
   {
    "fall": 1952,
    "race": null,
    "oni": 0.25,
-   "hi": 70.0,
-   "lo": 49.3,
-   "rain": 1.2,
-   "wet": 2,
-   "raceWeekend": null
+   "hi": 70.5,
+   "lo": 48.8,
+   "rain": 0.37,
+   "wet": 1
   },
   {
    "fall": 1953,
    "race": null,
    "oni": 0.41,
-   "hi": 73.1,
-   "lo": 56.7,
-   "rain": 5.03,
-   "wet": 8,
-   "raceWeekend": null
+   "hi": 72.1,
+   "lo": 55.0,
+   "rain": 4.93,
+   "wet": 7
   },
   {
    "fall": 1954,
    "race": null,
    "oni": -0.5,
-   "hi": 70.5,
-   "lo": 47.8,
-   "rain": 1.56,
-   "wet": 4,
-   "raceWeekend": null
+   "hi": 68.5,
+   "lo": 45.5,
+   "rain": 1.49,
+   "wet": 4
   },
   {
    "fall": 1955,
    "race": null,
    "oni": -1.17,
-   "hi": 72.3,
-   "lo": 53.1,
+   "hi": 71.9,
+   "lo": 52.6,
    "rain": 1.09,
-   "wet": 3,
-   "raceWeekend": null
+   "wet": 3
   },
   {
    "fall": 1956,
    "race": null,
    "oni": -0.27,
-   "hi": 74.8,
-   "lo": 52.4,
+   "hi": 75.2,
+   "lo": 53.0,
    "rain": 0.04,
-   "wet": 0,
-   "raceWeekend": null
+   "wet": 0
   },
   {
    "fall": 1957,
    "race": null,
    "oni": 1.69,
-   "hi": 72.1,
-   "lo": 49.4,
-   "rain": 1.67,
-   "wet": 3,
-   "raceWeekend": null
+   "hi": 71.5,
+   "lo": 48.5,
+   "rain": 1.64,
+   "wet": 4
   },
   {
    "fall": 1958,
    "race": null,
    "oni": 0.6,
-   "hi": 75.5,
-   "lo": 57.3,
+   "hi": 74.1,
+   "lo": 55.1,
    "rain": 0.93,
-   "wet": 2,
-   "raceWeekend": null
+   "wet": 2
   },
   {
    "fall": 1959,
    "race": null,
    "oni": 0.02,
-   "hi": 70.9,
-   "lo": 52.1,
-   "rain": 0.74,
-   "wet": 4,
-   "raceWeekend": null
+   "hi": 69.9,
+   "lo": 50.7,
+   "rain": 0.63,
+   "wet": 3
   },
   {
    "fall": 1960,
    "race": null,
    "oni": 0.0,
-   "hi": 73.4,
-   "lo": 53.8,
-   "rain": 0.75,
-   "wet": 2,
-   "raceWeekend": null
+   "hi": 70.9,
+   "lo": 51.2,
+   "rain": 0.83,
+   "wet": 2
   },
   {
    "fall": 1961,
    "race": null,
    "oni": -0.16,
-   "hi": 77.9,
-   "lo": 59.5,
-   "rain": 0.52,
-   "wet": 2,
-   "raceWeekend": null
+   "hi": 77.2,
+   "lo": 59.3,
+   "rain": 1.96,
+   "wet": 3
   },
   {
    "fall": 1962,
    "race": null,
    "oni": -0.33,
-   "hi": 66.9,
-   "lo": 48.3,
-   "rain": 0.3,
-   "wet": 1,
-   "raceWeekend": null
+   "hi": 66.4,
+   "lo": 46.8,
+   "rain": 0.11,
+   "wet": 0
   },
   {
    "fall": 1963,
    "race": null,
    "oni": 0.95,
-   "hi": 70.3,
-   "lo": 51.2,
+   "hi": 68.1,
+   "lo": 48.8,
    "rain": 1.33,
-   "wet": 4,
-   "raceWeekend": null
+   "wet": 4
   },
   {
    "fall": 1964,
    "race": null,
    "oni": -0.51,
-   "hi": 75.3,
-   "lo": 55.6,
+   "hi": 74.4,
+   "lo": 54.8,
    "rain": 2.46,
-   "wet": 4,
-   "raceWeekend": null
+   "wet": 4
   },
   {
    "fall": 1965,
    "race": null,
    "oni": 1.24,
-   "hi": 72.7,
-   "lo": 52.2,
-   "rain": 1.07,
-   "wet": 3,
-   "raceWeekend": null
+   "hi": 71.1,
+   "lo": 51.3,
+   "rain": 2.33,
+   "wet": 4
   },
   {
    "fall": 1966,
    "race": null,
    "oni": -0.46,
-   "hi": 70.0,
-   "lo": 50.8,
+   "hi": 69.3,
+   "lo": 49.2,
    "rain": 1.2,
-   "wet": 3,
-   "raceWeekend": null
+   "wet": 3
   },
   {
    "fall": 1967,
    "race": null,
    "oni": -0.62,
-   "hi": 80.0,
-   "lo": 60.1,
-   "rain": 2.07,
-   "wet": 3,
-   "raceWeekend": null
+   "hi": 81.2,
+   "lo": 62,
+   "rain": 2.06,
+   "wet": 3
   },
   {
    "fall": 1968,
    "race": null,
    "oni": 0.98,
-   "hi": 69.4,
-   "lo": 46.5,
-   "rain": 0.46,
-   "wet": 1,
-   "raceWeekend": null
+   "hi": 71.6,
+   "lo": 48.9,
+   "rain": 0.54,
+   "wet": 2
   },
   {
    "fall": 1969,
    "race": null,
    "oni": 0.46,
-   "hi": 71.0,
-   "lo": 52.6,
-   "rain": 3.25,
-   "wet": 2,
-   "raceWeekend": null
+   "hi": 70.5,
+   "lo": 51.9,
+   "rain": 3.6,
+   "wet": 3
   },
   {
    "fall": 1970,
    "race": null,
    "oni": -1.29,
-   "hi": 75.0,
-   "lo": 50.2,
+   "hi": 74.8,
+   "lo": 50,
    "rain": 0.15,
-   "wet": 0,
-   "raceWeekend": null
+   "wet": 0
   },
   {
    "fall": 1974,
    "race": null,
    "oni": -0.56,
-   "hi": 70.9,
-   "lo": 48.9,
-   "rain": 1.81,
-   "wet": 3,
-   "raceWeekend": null
+   "hi": 70.2,
+   "lo": 48.2,
+   "rain": 1.77,
+   "wet": 4
   },
   {
    "fall": 1975,
    "race": null,
    "oni": -1.49,
-   "hi": 75.3,
-   "lo": 51.8,
-   "rain": 0.21,
-   "wet": 1,
-   "raceWeekend": null
+   "hi": 72.8,
+   "lo": 49.1,
+   "rain": 0.33,
+   "wet": 2
   },
   {
    "fall": 1976,
    "race": null,
    "oni": 0.71,
-   "hi": 72.8,
-   "lo": 52.1,
-   "rain": 2.31,
-   "wet": 8,
-   "raceWeekend": null
+   "hi": 72.7,
+   "lo": 50.6,
+   "rain": 2.06,
+   "wet": 7
   },
   {
    "fall": 1977,
    "race": null,
    "oni": 0.71,
-   "hi": 77.2,
-   "lo": 57.4,
-   "rain": 4.41,
-   "wet": 8,
-   "raceWeekend": null
+   "hi": 74.9,
+   "lo": 54.9,
+   "rain": 4.91,
+   "wet": 9
   },
   {
    "fall": 1978,
    "race": null,
    "oni": 0.19,
-   "hi": 80.6,
-   "lo": 58.2,
+   "hi": 80.2,
+   "lo": 56.9,
    "rain": 0.46,
-   "wet": 2,
-   "raceWeekend": null
+   "wet": 2
   },
   {
    "fall": 1979,
    "race": null,
    "oni": 0.62,
-   "hi": 75.4,
-   "lo": 55.7,
-   "rain": 1.83,
-   "wet": 5,
-   "raceWeekend": null
+   "hi": 74.1,
+   "lo": 54.5,
+   "rain": 1.76,
+   "wet": 5
   },
   {
    "fall": 1980,
    "race": null,
    "oni": -0.27,
    "hi": 73.7,
-   "lo": 50.4,
-   "rain": 2.95,
-   "wet": 5,
-   "raceWeekend": null
+   "lo": 50.5,
+   "rain": 3.22,
+   "wet": 6
   },
   {
    "fall": 1981,
    "race": null,
    "oni": -0.05,
-   "hi": 72.8,
-   "lo": 46.0,
+   "hi": 71.3,
+   "lo": 45.1,
    "rain": 0.76,
-   "wet": 2,
-   "raceWeekend": null
+   "wet": 3
   },
   {
    "fall": 1982,
    "race": null,
    "oni": 2.14,
-   "hi": 79.4,
-   "lo": 60.3,
+   "hi": 77.8,
+   "lo": 57.0,
    "rain": 1.02,
-   "wet": 4,
-   "raceWeekend": null
+   "wet": 4
   },
   {
    "fall": 1983,
    "race": null,
    "oni": -0.63,
-   "hi": 76.6,
-   "lo": 55.8,
-   "rain": 3.5,
-   "wet": 5,
-   "raceWeekend": null
+   "hi": 75.4,
+   "lo": 56.5,
+   "rain": 2.58,
+   "wet": 5
   },
   {
    "fall": 1984,
    "race": null,
    "oni": -1.01,
-   "hi": 74.1,
-   "lo": 53.9,
-   "rain": 2.04,
-   "wet": 4,
-   "raceWeekend": null
+   "hi": 74.8,
+   "lo": 53.6,
+   "rain": 0.68,
+   "wet": 2
   },
   {
    "fall": 1985,
    "race": null,
    "oni": -0.4,
-   "hi": 77.4,
-   "lo": 59.6,
-   "rain": 3.56,
-   "wet": 5,
-   "raceWeekend": null
+   "hi": 74.5,
+   "lo": 55.6,
+   "rain": 3.5,
+   "wet": 5
   },
   {
    "fall": 1986,
    "race": null,
    "oni": 1.18,
-   "hi": 80.2,
-   "lo": 62.6,
-   "rain": 0.89,
-   "wet": 2,
-   "raceWeekend": null
+   "hi": 79.3,
+   "lo": 62.0,
+   "rain": 1.12,
+   "wet": 3
   },
   {
    "fall": 1987,
    "race": null,
    "oni": 0.63,
-   "hi": 72.8,
-   "lo": 54.4,
-   "rain": 4.19,
-   "wet": 5,
-   "raceWeekend": null
+   "hi": 73.9,
+   "lo": 55.1,
+   "rain": 2.7,
+   "wet": 4
   },
   {
    "fall": 1988,
    "race": null,
    "oni": -1.64,
-   "hi": 73.2,
-   "lo": 53.8,
-   "rain": 7.28,
-   "wet": 5,
-   "raceWeekend": null
+   "hi": 71.9,
+   "lo": 51.1,
+   "rain": 5.19,
+   "wet": 4
   },
   {
    "fall": 1989,
    "race": null,
    "oni": 0.18,
-   "hi": 72.2,
-   "lo": 49.9,
-   "rain": 3.45,
-   "wet": 5,
-   "raceWeekend": null
+   "hi": 70.6,
+   "lo": 49.8,
+   "rain": 5.01,
+   "wet": 7
   },
   {
    "fall": 1990,
    "race": null,
    "oni": 0.35,
-   "hi": 76.3,
-   "lo": 53.9,
-   "rain": 1.14,
-   "wet": 2,
-   "raceWeekend": null
+   "hi": 77.2,
+   "lo": 55.3,
+   "rain": 1.11,
+   "wet": 2
   },
   {
    "fall": 1991,
    "race": null,
    "oni": 1.54,
-   "hi": 77.0,
-   "lo": 57.4,
+   "hi": 75.8,
+   "lo": 55.6,
    "rain": 0.33,
-   "wet": 2,
-   "raceWeekend": null
+   "wet": 2
   },
   {
    "fall": 1992,
    "race": null,
    "oni": 0.13,
-   "hi": 74.2,
-   "lo": 55.1,
-   "rain": 3.33,
-   "wet": 6,
-   "raceWeekend": null
+   "hi": 74.1,
+   "lo": 53.8,
+   "rain": 2.89,
+   "wet": 4
   },
   {
    "fall": 1993,
    "race": 1994,
    "oni": 0.07,
-   "hi": 73.2,
-   "lo": 54.2,
-   "rain": 0.22,
-   "wet": 0,
-   "raceWeekend": {
-    "hi": 65.8,
-    "lo": 46.3,
-    "rain": 1.12,
-    "wet": 1
-   }
+   "hi": 72.4,
+   "lo": 52.1,
+   "rain": 0.23,
+   "wet": 0
   },
   {
    "fall": 1994,
    "race": 1995,
    "oni": 0.88,
-   "hi": 76.9,
-   "lo": 60.4,
-   "rain": 1.18,
-   "wet": 2,
-   "raceWeekend": {
-    "hi": 68.7,
-    "lo": 47.5,
-    "rain": 0.19,
-    "wet": 1
-   }
+   "hi": 75.3,
+   "lo": 58.9,
+   "rain": 2.9,
+   "wet": 5
   },
   {
    "fall": 1995,
    "race": 1996,
    "oni": -0.88,
-   "hi": 76.2,
-   "lo": 54.7,
-   "rain": 1.34,
-   "wet": 1,
-   "raceWeekend": {
-    "hi": 67.0,
-    "lo": 42.0,
-    "rain": 0.21,
-    "wet": 1
-   }
+   "hi": 74.9,
+   "lo": 54.1,
+   "rain": 1.75,
+   "wet": 2
   },
   {
    "fall": 1996,
    "race": 1997,
    "oni": -0.41,
-   "hi": 75.1,
-   "lo": 52.8,
-   "rain": 2.48,
-   "wet": 3,
-   "raceWeekend": {
-    "hi": 80.5,
-    "lo": 55.7,
-    "rain": 0.0,
-    "wet": 0
-   }
+   "hi": 72.7,
+   "lo": 50.3,
+   "rain": 2.53,
+   "wet": 3
   },
   {
    "fall": 1997,
    "race": 1998,
    "oni": 2.22,
-   "hi": 71.7,
-   "lo": 55.1,
-   "rain": 8.66,
-   "wet": 9,
-   "raceWeekend": {
-    "hi": 70.7,
-    "lo": 54.2,
-    "rain": 0.95,
-    "wet": 1
-   }
+   "hi": 71.3,
+   "lo": 54.1,
+   "rain": 8.8,
+   "wet": 10
   },
   {
    "fall": 1998,
    "race": 1999,
    "oni": -1.51,
-   "hi": 80.0,
-   "lo": 58.9,
+   "hi": 79.6,
+   "lo": 58.0,
    "rain": 0.25,
-   "wet": 1,
-   "raceWeekend": {
-    "hi": 71.7,
-    "lo": 47.5,
-    "rain": 0.28,
-    "wet": 1
-   }
+   "wet": 1
   },
   {
    "fall": 1999,
    "race": 2000,
    "oni": -1.47,
-   "hi": 75.1,
-   "lo": 56.1,
-   "rain": 3.16,
-   "wet": 5,
-   "raceWeekend": {
-    "hi": 78.5,
-    "lo": 58.8,
-    "rain": 0.0,
-    "wet": 0
-   }
+   "hi": 75,
+   "lo": 55.4,
+   "rain": 2.98,
+   "wet": 5
   },
   {
    "fall": 2000,
    "race": 2001,
    "oni": -0.76,
-   "hi": 74.3,
-   "lo": 52.2,
-   "rain": 2.05,
-   "wet": 4,
-   "raceWeekend": {
-    "hi": 63.0,
-    "lo": 32.9,
-    "rain": 0.0,
-    "wet": 0
-   }
+   "hi": 73,
+   "lo": 50.8,
+   "rain": 2.08,
+   "wet": 4
   },
   {
    "fall": 2001,
    "race": 2002,
    "oni": -0.15,
-   "hi": 80.8,
-   "lo": 61.7,
-   "rain": 0.71,
-   "wet": 2,
-   "raceWeekend": {
-    "hi": 60.8,
-    "lo": 38.5,
-    "rain": 0.03,
-    "wet": 0
-   }
+   "hi": 80,
+   "lo": 60.3,
+   "rain": 0.37,
+   "wet": 1
   },
   {
    "fall": 2002,
    "race": 2003,
    "oni": 0.9,
-   "hi": 70.9,
-   "lo": 51.0,
-   "rain": 5.93,
-   "wet": 6,
-   "raceWeekend": {
-    "hi": 68.5,
-    "lo": 46.8,
-    "rain": 0.0,
-    "wet": 0
-   }
+   "hi": 70.2,
+   "lo": 49.9,
+   "rain": 6.37,
+   "wet": 7
   },
   {
    "fall": 2003,
    "race": 2004,
    "oni": 0.34,
-   "hi": 72.8,
-   "lo": 51.6,
-   "rain": 1.79,
-   "wet": 2,
-   "raceWeekend": {
-    "hi": 68.5,
-    "lo": 42.2,
-    "rain": 0.04,
-    "wet": 0
-   }
+   "hi": 70.9,
+   "lo": 49.6,
+   "rain": 1.56,
+   "wet": 1
   },
   {
    "fall": 2004,
    "race": 2005,
    "oni": 0.62,
-   "hi": 75.1,
-   "lo": 55.1,
+   "hi": 73.3,
+   "lo": 52.8,
    "rain": 1.22,
-   "wet": 4,
-   "raceWeekend": {
-    "hi": 81.0,
-    "lo": 58.5,
-    "rain": 0.02,
-    "wet": 0
-   }
+   "wet": 4
   },
   {
    "fall": 2005,
    "race": 2006,
    "oni": -0.86,
-   "hi": 72.9,
-   "lo": 54.4,
-   "rain": 2.23,
-   "wet": 3,
-   "raceWeekend": {
-    "hi": 65.0,
-    "lo": 41.0,
-    "rain": 0.0,
-    "wet": 0
-   }
+   "hi": 71.3,
+   "lo": 52.8,
+   "rain": 2.17,
+   "wet": 4
   },
   {
    "fall": 2006,
    "race": 2007,
    "oni": 0.62,
-   "hi": 75.0,
-   "lo": 56.4,
-   "rain": 2.19,
-   "wet": 2,
-   "raceWeekend": {
-    "hi": 82.0,
-    "lo": 65.2,
-    "rain": 0.0,
-    "wet": 0
-   }
+   "hi": 77.4,
+   "lo": 58.7,
+   "rain": 2.61,
+   "wet": 3
   },
   {
    "fall": 2007,
    "race": 2008,
    "oni": -1.76,
-   "hi": 78.8,
-   "lo": 57.7,
-   "rain": 0.7,
-   "wet": 2,
-   "raceWeekend": {
-    "hi": 80.5,
-    "lo": 58.2,
-    "rain": 0.22,
-    "wet": 1
-   }
+   "hi": 78.1,
+   "lo": 57.4,
+   "rain": 0.77,
+   "wet": 2
   },
   {
    "fall": 2008,
    "race": 2009,
    "oni": -0.89,
-   "hi": 73.0,
-   "lo": 49.9,
-   "rain": 1.24,
-   "wet": 2,
-   "raceWeekend": {
-    "hi": 75.2,
-    "lo": 46.5,
-    "rain": 0.0,
-    "wet": 0
-   }
+   "hi": 74.1,
+   "lo": 51.2,
+   "rain": 1.23,
+   "wet": 2
   },
   {
    "fall": 2009,
    "race": 2010,
    "oni": 1.47,
-   "hi": 76.2,
-   "lo": 58.9,
+   "hi": 73.8,
+   "lo": 56.3,
    "rain": 5.35,
-   "wet": 6,
-   "raceWeekend": {
-    "hi": 51.0,
-    "lo": 30.7,
-    "rain": 0.04,
-    "wet": 0
-   }
+   "wet": 6
   },
   {
    "fall": 2010,
    "race": 2011,
    "oni": -1.29,
-   "hi": 70.2,
-   "lo": 47.8,
-   "rain": 1.29,
-   "wet": 2,
-   "raceWeekend": {
-    "hi": 67.7,
-    "lo": 45.5,
-    "rain": 0.26,
-    "wet": 1
-   }
+   "hi": 68.7,
+   "lo": 45.5,
+   "rain": 1.2,
+   "wet": 2
   },
   {
    "fall": 2011,
    "race": 2012,
    "oni": -0.71,
-   "hi": 77.4,
-   "lo": 57.4,
-   "rain": 0.69,
-   "wet": 2,
-   "raceWeekend": {
-    "hi": 72.8,
-    "lo": 40.7,
-    "rain": 0.0,
-    "wet": 0
-   }
+   "hi": 76.9,
+   "lo": 55.9,
+   "rain": 0.67,
+   "wet": 2
   },
   {
    "fall": 2012,
    "race": 2013,
    "oni": -0.24,
-   "hi": 77.0,
-   "lo": 56.2,
-   "rain": 0.73,
-   "wet": 1,
-   "raceWeekend": {
-    "hi": 83.0,
-    "lo": 59.8,
-    "rain": 0.0,
-    "wet": 0
-   }
+   "hi": 77.5,
+   "lo": 55.5,
+   "rain": 0.81,
+   "wet": 1
   },
   {
    "fall": 2013,
    "race": 2014,
    "oni": -0.24,
-   "hi": 78.4,
-   "lo": 58.2,
-   "rain": 0.62,
-   "wet": 2,
-   "raceWeekend": {
-    "hi": 77.2,
-    "lo": 61.5,
-    "rain": 0.7,
-    "wet": 2
-   }
+   "hi": 78.8,
+   "lo": 56.6,
+   "rain": 0.29,
+   "wet": 1
   },
   {
    "fall": 2014,
    "race": 2015,
    "oni": 0.73,
-   "hi": 73.3,
-   "lo": 53.2,
-   "rain": 4.17,
-   "wet": 5,
-   "raceWeekend": {
-    "hi": 66.8,
-    "lo": 45.3,
-    "rain": 0.08,
-    "wet": 0
-   }
+   "hi": 74.5,
+   "lo": 54,
+   "rain": 4.77,
+   "wet": 7
   },
   {
    "fall": 2015,
    "race": 2016,
    "oni": 2.5,
-   "hi": 79.4,
-   "lo": 61.9,
-   "rain": 3.17,
-   "wet": 5,
-   "raceWeekend": {
-    "hi": 72.3,
-    "lo": 57.0,
-    "rain": 0.53,
-    "wet": 2
-   }
+   "hi": 78.6,
+   "lo": 60.2,
+   "rain": 0.54,
+   "wet": 2
   },
   {
    "fall": 2016,
    "race": 2017,
    "oni": -0.08,
-   "hi": 79.6,
-   "lo": 57.2,
-   "rain": 1.01,
-   "wet": 2,
-   "raceWeekend": {
-    "hi": 70.5,
-    "lo": 46.2,
-    "rain": 0.87,
-    "wet": 2
-   }
+   "hi": 79.9,
+   "lo": 58.9,
+   "rain": 2.5,
+   "wet": 4
   },
   {
    "fall": 2017,
    "race": 2018,
    "oni": -0.71,
-   "hi": 76.5,
-   "lo": 54.2,
-   "rain": 0.46,
-   "wet": 1,
-   "raceWeekend": {
-    "hi": 58.0,
-    "lo": 35.1,
-    "rain": 0.0,
-    "wet": 0
-   }
+   "hi": 76.9,
+   "lo": 54.7,
+   "rain": 0.42,
+   "wet": 1
   },
   {
    "fall": 2018,
    "race": 2019,
    "oni": 0.99,
-   "hi": 73.6,
-   "lo": 54.5,
-   "rain": 3.24,
-   "wet": 5,
-   "raceWeekend": {
-    "hi": 73.5,
-    "lo": 50.5,
-    "rain": 0.0,
-    "wet": 0
-   }
+   "hi": 72.4,
+   "lo": 53.6,
+   "rain": 6.94,
+   "wet": 6
   },
   {
    "fall": 2019,
    "race": 2020,
    "oni": 0.71,
-   "hi": 77.2,
-   "lo": 54.8,
-   "rain": 3.0,
-   "wet": 7,
-   "raceWeekend": {
-    "hi": 82.5,
-    "lo": 61.7,
-    "rain": 0.03,
-    "wet": 0
-   }
+   "hi": 76.9,
+   "lo": 55.6,
+   "rain": 3.44,
+   "wet": 8
   },
   {
    "fall": 2020,
    "race": null,
    "oni": -0.99,
-   "hi": 72.8,
-   "lo": 53.9,
-   "rain": 0.64,
-   "wet": 2,
-   "raceWeekend": null
+   "hi": 72.0,
+   "lo": 52.3,
+   "rain": 0.92,
+   "wet": 3
   },
   {
    "fall": 2021,
    "race": 2022,
    "oni": -0.76,
-   "hi": 78.9,
-   "lo": 59.0,
-   "rain": 1.17,
-   "wet": 5,
-   "raceWeekend": {
-    "hi": 79.0,
-    "lo": 57.0,
-    "rain": 0.0,
-    "wet": 0
-   }
+   "hi": 78.5,
+   "lo": 58.2,
+   "rain": 2.11,
+   "wet": 4
   },
   {
    "fall": 2022,
    "race": 2023,
    "oni": -0.55,
-   "hi": 78.4,
-   "lo": 61.2,
-   "rain": 0.86,
-   "wet": 2,
-   "raceWeekend": {
-    "hi": 75.8,
-    "lo": 52.5,
-    "rain": 0.1,
-    "wet": 0
-   }
+   "hi": 77.9,
+   "lo": 60.6,
+   "rain": 0.95,
+   "wet": 2
   },
   {
    "fall": 2023,
    "race": 2024,
    "oni": 1.84,
-   "hi": 75.7,
-   "lo": 58.6,
-   "rain": 3.4,
-   "wet": 4,
-   "raceWeekend": {
-    "hi": 72.2,
-    "lo": 54.0,
-    "rain": 0.67,
-    "wet": 1
-   }
+   "hi": 73.8,
+   "lo": 56.8,
+   "rain": 3.36,
+   "wet": 4
   },
   {
    "fall": 2024,
    "race": 2025,
    "oni": -0.46,
-   "hi": 75.1,
-   "lo": 51.9,
+   "hi": 74.5,
+   "lo": 50.9,
    "rain": 0.48,
-   "wet": 1,
-   "raceWeekend": {
-    "hi": 64.5,
-    "lo": 41.0,
-    "rain": 0.02,
-    "wet": 0
-   }
+   "wet": 1
   },
   {
    "fall": 2025,
    "race": 2026,
    "oni": -0.39,
-   "hi": 77.6,
-   "lo": 56.5,
+   "hi": 77.3,
+   "lo": 55.9,
    "rain": 3.13,
-   "wet": 3,
-   "raceWeekend": {
-    "hi": 82.3,
-    "lo": 59.3,
-    "rain": 0.01,
-    "wet": 0
-   }
+   "wet": 3
   }
  ]
 }
