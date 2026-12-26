@@ -34,7 +34,7 @@ import {
   snapshotOdds,
   type OddsSnapshot,
 } from "../src/lib/oddsHistory";
-import { isStrong, patternOf, rankLookalikes, summarizeScenarios } from "../src/lib/scenarios";
+import { elNinoLabel, isStrong, patternOf, rankLookalikes, summarizeScenarios } from "../src/lib/scenarios";
 import type { DailyObs, ForecastDay, ScenarioKey } from "../src/lib/types";
 
 const ROOT = resolve(__dirname, "..");
@@ -128,6 +128,17 @@ describe("race weekend data", () => {
       THROUGH_2026.filter((w) => isStrong(w.oni)).map((w) => w.y),
       [1998, 2010, 2016, 2024],
     );
+  });
+
+  it("labels every race winter as no, regular or strong El Niño", () => {
+    const yearsWith = (label: string) => THROUGH_2026.filter((w) => elNinoLabel(w.oni) === label).map((w) => w.y);
+    assert.deepEqual(yearsWith("Strong El Niño"), [1998, 2010, 2016, 2024]);
+    assert.deepEqual(yearsWith("El Niño"), [1995, 2003, 2005, 2007, 2015, 2019, 2020]);
+    assert.equal(yearsWith("No El Niño").length, THROUGH_2026.length - 11);
+    assert.equal(elNinoLabel(0.5), "El Niño");
+    assert.equal(elNinoLabel(0.49), "No El Niño");
+    assert.equal(elNinoLabel(1.4), "Strong El Niño");
+    assert.equal(elNinoLabel(1.39), "El Niño");
   });
 });
 

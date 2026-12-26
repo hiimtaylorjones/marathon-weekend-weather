@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { HOURLY, NO_RACE, RACE_DAYS, RACE_WEEKENDS, SCENARIOS, THRESHOLDS } from "@/lib/data";
-import { dayOfMonth, oniText } from "@/lib/format";
-import { heatFlags, isStrong, isWet, marathonDay, patternOf, rainInches, SCENARIO_BY_KEY } from "@/lib/scenarios";
+import { dayOfMonth } from "@/lib/format";
+import { elNinoLabel, heatFlags, isStrong, isWet, marathonDay, patternOf, rainInches, SCENARIO_BY_KEY } from "@/lib/scenarios";
 import type { RaceWeekend } from "@/lib/types";
 import { HourlyPanel } from "./HourlyPanel";
 import { DROP_PATH, RainDrop } from "./RainDrop";
@@ -47,8 +47,7 @@ function YearDetail({ w }: { w: RaceWeekend }) {
         {w.y} · <span style={{ color: p.color }}>{p.name}</span>
       </h3>
       <div className="cap">
-        Marathon {marathonDay(w)} · El Niño index {oniText(w.oni)}
-        {isStrong(w.oni) ? " · strong El Niño" : ""}
+        Marathon {marathonDay(w)} · {elNinoLabel(w.oni)}
       </div>
       {w.note && (
         <p style={{ margin: "6px 0 0" }}>
@@ -87,7 +86,7 @@ function YearDetail({ w }: { w: RaceWeekend }) {
 
 export function Timeline() {
   const newest = RACE_WEEKENDS.reduce((a, b) => (b.y > a.y ? b : a)).y;
-  const [selected, setSelected] = useState(2024);
+  const [selected, setSelected] = useState(newest);
   const years: number[] = [];
   for (let y = newest; y >= 1994; y--) years.push(y);
   const sel = RACE_WEEKENDS.find((w) => w.y === selected);
