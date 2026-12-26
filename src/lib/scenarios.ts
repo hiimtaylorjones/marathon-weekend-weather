@@ -23,6 +23,12 @@ export function isStrong(oni: number, cutoff = THRESHOLDS.strongOni): boolean {
   return oni >= cutoff;
 }
 
+/** El Niño index as a plain label. La Niña winters count as "No El Niño". */
+export function elNinoLabel(oni: number): "No El Niño" | "El Niño" | "Strong El Niño" {
+  if (isStrong(oni)) return "Strong El Niño";
+  return oni >= THRESHOLDS.elNinoOni ? "El Niño" : "No El Niño";
+}
+
 /** Sort a four-day window into one scenario, using morning lows and rain. */
 export function patternOf(days: readonly DailyObs[]): ScenarioKey {
   const wet = days.some(isWet);

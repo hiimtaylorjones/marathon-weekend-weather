@@ -22,6 +22,7 @@ export const NO_RACE: Record<number, string> = { 2021: "No in-person race" };
 export const THRESHOLDS = {
   wetInches: 0.1,
   coldLowF: 45,
+  elNinoOni: 0.5,
   strongOni: 1.4,
   hotHighF: 80,
   coolHighF: 60,
