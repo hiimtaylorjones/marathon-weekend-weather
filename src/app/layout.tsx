@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Bowlby_One, Rubik } from "next/font/google";
 import { Sidebar } from "@/components/Sidebar";
 import { SiteInfo } from "@/components/SiteInfo";
-import { RACE_WEEKENDS } from "@/lib/data";
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css";
 import "./theme.css";
@@ -26,9 +25,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="wrap">
             <h1>How will Marathon Weekend 2027 feel?</h1>
             <p className="lede">
-              Four pre-dawn starts, Thursday January 7 to Sunday January 10, in what may be the strongest El Niño on
-              record. The race has run since 1994, so this site is built on the {RACE_WEEKENDS.length} Marathon Weekends that actually
-              happened.
+              This year, Disney Marathon Weekend will be experienced through one of the strongest El Niño weather
+              patterns on record. Can we look to the past to accurately predict race week conditions?
             </p>
             <div className="facts">
               <span>
