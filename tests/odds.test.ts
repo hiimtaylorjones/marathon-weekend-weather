@@ -31,6 +31,7 @@ import {
   LOOKALIKE_COUNT,
   ODDS_HISTORY,
   oddsChanges,
+  oddsSummary,
   snapshotOdds,
   type OddsSnapshot,
 } from "../src/lib/oddsHistory";
@@ -476,6 +477,35 @@ describe("oddsChanges", () => {
   it("notes a new El Niño reading", () => {
     const c = oddsChanges([base("2027-01-01", EL), base("2027-01-02", EL, { oni: { season: "OND", year: 2026, value: 2.9 } })]);
     assert.match(c[1].text, /New El Niño reading: \+2\.9 \(was \+2\.7\)/);
+  });
+});
+
+describe("oddsSummary", () => {
+  const front = (x: number) => ({ rain: 0.2, front: x, cold: 0.1, dry: 0.1 });
+  it("says when the leading scenario became more likely", () => {
+    assert.equal(
+      oddsSummary([base("2026-12-20", front(0.3)), base("2026-12-27", front(0.45))]),
+      "The current odds are predicting a rainy front and a cold snap. That has become more likely over the past week, up from 30% to 45%.",
+    );
+  });
+  it("says when it became less likely", () => {
+    assert.match(oddsSummary([base("2026-12-20", front(0.4)), base("2026-12-27", front(0.29))]), /less likely over the past week, down from 40% to 29%\.$/);
+  });
+  it("calls a move of a point or two steady", () => {
+    assert.match(oddsSummary([base("2026-12-20", front(0.31)), base("2026-12-27", front(0.29))]), /held steady over the past week, at 29%\.$/);
+  });
+  it("uses the last reading before a missing day", () => {
+    const h = [base("2026-12-18", front(0.4)), base("2026-12-21", front(0.29)), base("2026-12-27", front(0.29))];
+    assert.match(oddsSummary(h), /down from 40% to 29%/);
+  });
+  it("leaves the trend out with less than a week of readings", () => {
+    assert.equal(oddsSummary([base("2026-12-27", front(0.4))]), "The current odds are predicting a rainy front and a cold snap.");
+  });
+  it("names every scenario on a tie", () => {
+    assert.equal(
+      oddsSummary([base("2026-12-27", { rain: 0.33, front: 0, cold: 0.33, dry: 0.17 })]),
+      "The current odds are split evenly between mild weather with a rainy front and cold, dry weather, at 33% each.",
+    );
   });
 });
 

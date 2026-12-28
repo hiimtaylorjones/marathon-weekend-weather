@@ -58,6 +58,7 @@ export const SCENARIOS: Scenario[] = [
   {
     key: "rain",
     name: "Mild, with a rainy front",
+    phrase: "mild weather with a rainy front",
     short: "Rainy front",
     color: "var(--rain)",
     blurb:
@@ -73,6 +74,7 @@ export const SCENARIOS: Scenario[] = [
     key: "front",
     name: "Rain and a cold snap",
     headline: "Rainy with a cold snap",
+    phrase: "a rainy front and a cold snap",
     short: "Rain and cold",
     color: "var(--front)",
     blurb:
@@ -87,6 +89,7 @@ export const SCENARIOS: Scenario[] = [
   {
     key: "cold",
     name: "Cold and dry",
+    phrase: "cold, dry weather",
     short: "Cold and dry",
     color: "var(--cold)",
     blurb:
@@ -101,6 +104,7 @@ export const SCENARIOS: Scenario[] = [
   {
     key: "dry",
     name: "Warm, no rain",
+    phrase: "warm weather with no rain",
     short: "Warm, no rain",
     color: "var(--warm)",
     blurb:
