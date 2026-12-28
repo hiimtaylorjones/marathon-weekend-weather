@@ -157,7 +157,7 @@ export function LookalikeFinder({ initial }: Props) {
             </button>
           ))}
         </div>
-        <div className="btns" style={{ marginTop: 12 }}>
+        <div className="btns" style={{ marginTop: 12, justifyContent: "center" }}>
           {initial && (
             <button className="btn" type="button" onClick={() => setFields(toFields(initial))}>
               Back to forecast
