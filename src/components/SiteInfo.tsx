@@ -37,9 +37,9 @@ export function SiteInfo() {
     <div className={ui.headerSlot}>
       <SidePanel
         variant="link"
-        label="Data sources + site info"
+        label="Site Info"
         titleId="site-info-title"
-        trigger="Data sources + site info"
+        trigger="Site Info"
       >
         <h2 id="site-info-title" className={ui.title}>
           About this site
