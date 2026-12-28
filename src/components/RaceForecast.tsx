@@ -18,14 +18,10 @@ const raceDays = (forecast: Forecast) =>
 
 /** The forecast at a glance, for the tracker's trigger card. Spans only, since it sits inside a button. */
 export function RaceForecastGlance({ forecast }: { forecast: Forecast }) {
-  if (forecast.status !== "ok") {
-    return (
-      <span>
-        {forecast.status === "out-of-range"
-          ? "The daily race-week forecast isn't out yet. It starts to appear here around December 31."
-          : "The daily race-week forecast couldn't be loaded just now."}
-      </span>
-    );
+  // A failed load is explained inside the panel, so the card leaves it out.
+  if (forecast.status === "error") return null;
+  if (forecast.status === "out-of-range") {
+    return <span>The daily race-week forecast isn&apos;t out yet. It starts to appear here around December 31.</span>;
   }
   return (
     <span className={s.glance}>
