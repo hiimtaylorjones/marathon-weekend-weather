@@ -10,8 +10,8 @@ import { forecastToInput, isStrong, patternOf } from "@/lib/scenarios";
 import type { ScenarioKey } from "@/lib/types";
 
 const strongClimate = CLIMATE.filter((c) => isStrong(c.oni));
-const climateShare = Object.fromEntries(
-  SCENARIOS.map((s) => [s.key, strongClimate.filter((c) => patternOf(c.d) === s.key).length / strongClimate.length]),
+const climateCounts = Object.fromEntries(
+  SCENARIOS.map((s) => [s.key, strongClimate.filter((c) => patternOf(c.d) === s.key).length]),
 ) as Record<ScenarioKey, number>;
 
 async function LiveSections() {
@@ -52,7 +52,7 @@ async function LiveSections() {
               <span className="yr">2023</span>Other race years
             </span>
           </div>
-          <ScenarioBoards odds={now.odds} climateShare={climateShare} forecastHourly={hourly} />
+          <ScenarioBoards odds={now.odds} climateCounts={climateCounts} climateTotal={strongClimate.length} forecastHourly={hourly} />
           <div style={{ marginTop: 28 }}>
             <ElNinoExplainer />
             <OddsTracker today={now} forecast={forecast} />

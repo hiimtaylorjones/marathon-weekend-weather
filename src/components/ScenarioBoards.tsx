@@ -9,13 +9,14 @@ import { HourlyPanel } from "./HourlyPanel";
 interface Props {
   /** Today's odds for each scenario (see currentOdds), shown as the big numbers. */
   odds: Record<ScenarioKey, number>;
-  /** Share of strong El Niño Januaries since 1950 with each pattern. */
-  climateShare: Record<ScenarioKey, number>;
+  /** How many strong El Niño Januaries since 1950 had each pattern, out of climateTotal. */
+  climateCounts: Record<ScenarioKey, number>;
+  climateTotal: number;
   /** Live forecast temperatures by race day (4 AM to 2 PM), when available. */
   forecastHourly?: ((number | null)[] | null)[];
 }
 
-export function ScenarioBoards({ odds, climateShare, forecastHourly }: Props) {
+export function ScenarioBoards({ odds, climateCounts, climateTotal, forecastHourly }: Props) {
   const [open, setOpen] = useState<Partial<Record<ScenarioKey, number>>>({});
   const total = RACE_WEEKENDS.length;
   const strongTotal = RACE_WEEKENDS.filter((w) => isStrong(w.oni)).length;
@@ -27,23 +28,30 @@ export function ScenarioBoards({ odds, climateShare, forecastHourly }: Props) {
         const s = SCENARIOS.find((x) => x.key === sum.key)!;
         const dayOpen = open[s.key];
         const series = dayOpen != null ? hourlyFor(sum.years, dayOpen) : [];
+        // How often this weather has happened before, as [label, count, out of].
+        const past: [string, number, number][] = [
+          ["All race weekends", sum.years.length, total],
+          ["Strong El Niño race years", sum.strongYears.length, strongTotal],
+          ["Strong El Niño Januaries", climateCounts[s.key], climateTotal],
+        ];
         return (
           <article key={s.key} className="board" style={{ "--c": s.color } as React.CSSProperties}>
             <div className="hd">
-              <div>
-                <h3>{s.name}</h3>
-                <div className="cap">
-                  {sum.years.length} of {total} race weekends ({pct(sum.share)})
-                </div>
-              </div>
+              <h3>{s.name}</h3>
               <div className="odds">
                 <div className="num">{pct(odds[s.key])}</div>
-                <small>
-                  Strong El Niño race years: {sum.strongYears.length} of {strongTotal}
-                  <br />
-                  Like {pct(climateShare[s.key])} of strong El Niño Januaries
-                </small>
+                <small>Today&apos;s chance</small>
               </div>
+              <dl className="past">
+                {past.map(([label, n, of]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>
+                      <b>{pct(n / of)}</b> <span>{n} of {of}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
             <div className="week">
               {RACE_DAYS.map((d, i) => {

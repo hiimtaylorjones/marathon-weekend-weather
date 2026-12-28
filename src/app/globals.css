@@ -17,10 +17,16 @@ p{margin:0 0 12px;max-width:70ch}
 .facts b{color:#fff}
 .boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px}
 .board{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg);display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--c)}
-.board .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.board .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
 .odds{text-align:right;flex:none}
 .odds .num{font-size:52px;line-height:.9;color:var(--c)}
-.odds small{display:block;max-width:240px;margin-left:auto;text-wrap:balance;font-size:13px;color:var(--mut);line-height:1.3}
+.odds small{display:block;font-size:13px;color:var(--mut);line-height:1.3}
+.board .hd h3{flex:1 1 0;min-width:0}
+.past{flex:1 0 100%;margin:0;font-size:14px;line-height:1.3}
+.past div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid rgba(251,244,227,.35)}
+.past div:last-child{padding-bottom:0}
+.past dd{margin:0;display:flex;gap:10px;font-variant-numeric:tabular-nums}
+.past dd span{min-width:58px;text-align:right}
 .board .like{display:flex;align-items:baseline;gap:6px}
 .board .like b{flex:none}
 .week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -60,7 +66,7 @@ svg text{font:13px var(--font-body),sans-serif;fill:var(--mut);paint-order:strok
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:6px}
 .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
-@media(max-width:600px){.odds .num{font-size:42px}.odds small{max-width:200px}.board{padding:16px}}
+@media(max-width:600px){.odds .num{font-size:42px}.board{padding:16px}}
 
 .era{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:10px}
 .era.race{background:var(--coral);color:#fff}
