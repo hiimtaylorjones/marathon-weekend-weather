@@ -39,7 +39,7 @@ async function LiveSections() {
         <div className="wrap">
           <span className="era race" style={{ textTransform: "uppercase" }}>Current prediction</span>
           <h2 style={{ textTransform: "uppercase" }}>
-            {tied.map((s) => s.headline ?? s.name).join(" or ")}
+            {tied.map((s) => s.name).join(" or ")}
           </h2>
           <p className="cap" style={{ maxWidth: "none" }}>
             {oddsSummary(historyWithToday(now))}

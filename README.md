@@ -29,7 +29,7 @@ Each race weekend (Thursday to Sunday ending on that year's marathon) is sorted 
 | Scenario | Rule |
 | --- | --- |
 | Mild, with a rainy front | a day with 0.10" or more rain, no morning at or below 45°F |
-| Rain and a cold snap | both |
+| Rainy with a cold snap | both |
 | Cold and dry | a morning at or below 45°F, no wet day |
 | Warm, no rain | neither |
 
