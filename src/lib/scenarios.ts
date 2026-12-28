@@ -80,6 +80,11 @@ export function summarizeScenarios(weekends: RaceWeekend[]): ScenarioSummary[] {
   });
 }
 
+/** A scenario's typical weekend as finder input. A day counts as rainy when at least half of the past years were wet. */
+export function typicalInput(typical: ScenarioSummary["typical"]): ForecastInput[] {
+  return typical.map((t) => ({ low: t.low, high: t.high, wet: t.wetShare >= 0.5 }));
+}
+
 /** Flags that use afternoon highs without changing the scenario. */
 export function heatFlags(w: RaceWeekend): string[] {
   const flags: string[] = [];

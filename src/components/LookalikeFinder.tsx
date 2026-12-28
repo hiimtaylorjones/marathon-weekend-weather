@@ -1,9 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { oniText } from "@/lib/format";
 import { RACE_DAYS, RACE_ERA_LABEL, RACE_WEEKENDS, TARGET } from "@/lib/data";
-import { isWet, marathonDay, patternOf, rankLookalikes, SCENARIO_BY_KEY, type ForecastInput } from "@/lib/scenarios";
+import {
+  isWet,
+  marathonDay,
+  patternOf,
+  rankLookalikes,
+  SCENARIO_BY_KEY,
+  summarizeScenarios,
+  typicalInput,
+  type ForecastInput,
+} from "@/lib/scenarios";
 import { RainDrop } from "./RainDrop";
 
 interface Props {
@@ -28,8 +38,14 @@ const toFields = (input: ForecastInput[] | null): Field[] =>
       }))
     : EMPTY;
 
-const fromArrays = (lows: number[], wets: number[], highs: number[]): Field[] =>
-  RACE_DAYS.map((_, i) => ({ low: String(lows[i]), high: String(highs[i]), wet: !!wets[i] }));
+/** One button per scenario, filled with the typical weekend shown on its card. */
+const PRESETS = summarizeScenarios(RACE_WEEKENDS).map((sum) => ({
+  scenario: SCENARIO_BY_KEY[sum.key],
+  fields: toFields(typicalInput(sum.typical)),
+}));
+
+const sameFields = (a: Field[], b: Field[]) =>
+  a.every((f, i) => f.low === b[i].low && f.high === b[i].high && f.wet === b[i].wet);
 
 export function LookalikeFinder({ initial }: Props) {
   const [fields, setFields] = useState<Field[]>(() => toFields(initial));
@@ -40,6 +56,7 @@ export function LookalikeFinder({ initial }: Props) {
     wet: f.wet,
   }));
   const matches = rankLookalikes(RACE_WEEKENDS, input, TARGET.expectedOni);
+  const picked = PRESETS.find((p) => sameFields(p.fields, fields));
   const given = input.filter((x) => x.low != null || x.high != null).length;
 
   // Animate re-ranking (FLIP): rows slide from their old slot to the new one; newly ranked rows fade in.
@@ -82,8 +99,8 @@ export function LookalikeFinder({ initial }: Props) {
         <h2>Which past race week will 2027 be most like?</h2>
         <p>
           {initial
-            ? "The boxes start with the latest National Weather Service forecast for race week. Change any value to see how the matches move."
-            : "With no forecast yet, the closest matches are the race years with the strongest El Niño. Once the forecast reaches race week (from about December 31), these boxes fill in by themselves. You can also type your own guesses."}
+            ? "The boxes start with the latest National Weather Service forecast for race week. Pick a scenario or change any value to see how the matches move."
+            : "With no forecast yet, the closest matches are the race years with the strongest El Niño. Once the forecast reaches race week (from about December 31), these boxes fill in by themselves. Until then, pick a scenario or type your own guesses."}
         </p>
         <div className="inrow">
           {RACE_DAYS.map((d, i) => (
@@ -126,13 +143,21 @@ export function LookalikeFinder({ initial }: Props) {
             </div>
           ))}
         </div>
-        <div className="btns">
-          <button className="btn" type="button" onClick={() => setFields(fromArrays([58, 60, 61, 52], [0, 0, 1, 0], [76, 78, 72, 68]))}>
-            Try: mild with rain Saturday
-          </button>
-          <button className="btn" type="button" onClick={() => setFields(fromArrays([52, 44, 33, 31], [1, 0, 0, 0], [70, 58, 52, 55]))}>
-            Try: freezing weekend
-          </button>
+        <div className="btns presets">
+          {PRESETS.map((p) => (
+            <button
+              key={p.scenario.key}
+              className="btn preset"
+              type="button"
+              aria-pressed={p === picked}
+              style={{ "--c": p.scenario.color } as React.CSSProperties}
+              onClick={() => setFields(p.fields)}
+            >
+              {p.scenario.name}
+            </button>
+          ))}
+        </div>
+        <div className="btns" style={{ marginTop: 12 }}>
           {initial && (
             <button className="btn" type="button" onClick={() => setFields(toFields(initial))}>
               Back to forecast
@@ -145,10 +170,17 @@ export function LookalikeFinder({ initial }: Props) {
         <p className="cap" style={{ marginTop: 14 }}>
           Closest match first. Each box is that day&apos;s low/high. <RainDrop /> marks a rainy day.
         </p>
+        <p className="cap">
+          Scenario buttons fill in the typical temperatures from the cards above, with rain on days when at least half of
+          those years were wet. For each year day by day and hour by hour, see{" "}
+          <Link href="/history" style={{ color: "inherit", fontWeight: 600 }}>Past Race Weekends</Link>.
+        </p>
       </div>
       <div>
         <div className="mode">
-          {given
+          {picked
+            ? `Matched on a typical "${picked.scenario.name}" weekend`
+            : given
             ? `Matched on the ${given} day${given > 1 ? "s" : ""} entered`
             : `Matched on El Niño strength only (this winter's index is forecast to be near +${TARGET.expectedOni.toFixed(1)})`}
           , across {RACE_WEEKENDS.length} race weekends.

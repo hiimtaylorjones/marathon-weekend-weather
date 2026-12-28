@@ -35,7 +35,7 @@ import {
   snapshotOdds,
   type OddsSnapshot,
 } from "../src/lib/oddsHistory";
-import { elNinoLabel, isStrong, patternOf, rankLookalikes, summarizeScenarios } from "../src/lib/scenarios";
+import { elNinoLabel, isStrong, patternOf, rankLookalikes, summarizeScenarios, typicalInput } from "../src/lib/scenarios";
 import type { DailyObs, ForecastDay, ScenarioKey } from "../src/lib/types";
 
 const ROOT = resolve(__dirname, "..");
@@ -202,6 +202,18 @@ const ol = (product: Outlook["product"], issued: string, prcpProb = 50): Outlook
   valid: "",
   temp: { cat: "EC", prob: 33 },
   prcp: { cat: "Above", prob: prcpProb },
+});
+
+describe("scenario buttons in the look-alike finder", () => {
+  for (const sum of summarizeScenarios(RACE_WEEKENDS)) {
+    const input = typicalInput(sum.typical);
+    it(`${sum.key}: fills in a weekend that is itself a ${sum.key} weekend`, () => {
+      assert.equal(patternOf(input.map((d): DailyObs => [d.low!, d.high, d.wet ? 0.5 : 0])), sum.key);
+    });
+    it(`${sum.key}: the closest match had that pattern`, () => {
+      assert.equal(patternOf(rankLookalikes(RACE_WEEKENDS, input, 2.5)[0].weekend.d), sum.key);
+    });
+  }
 });
 
 describe("thirdChances", () => {
