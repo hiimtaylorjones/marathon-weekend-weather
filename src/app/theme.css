@@ -36,6 +36,8 @@
 :root .yr{border:2px solid var(--ink);border-radius:4px}
 :root .yr.s,:root .era.race{background:#e5581c;border:2px solid var(--ink);color:#fbf4e3;border-radius:4px;box-shadow:2px 2px 0 var(--ink)}
 :root .match{background:#e7d3a6 !important;background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(29,43,45,.04) 22px 44px) !important;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+/* The last section meets the dark footer: its ink border would make the footer look taller beside the sidebar. */
+:root .match:last-child{border-bottom:0}
 :root .tile{border:2px solid var(--ink);border-top:7px solid var(--c);border-radius:4px;background:#fbf4e3}
 :root .tile.s{box-shadow:4px 4px 0 #e5581c}
 :root .btn,:root .inrow input[type=number]{border:2px solid var(--ink);border-radius:4px}
