@@ -25,7 +25,7 @@ export default function GearPage() {
         <Suspense fallback={<p className="cap">Loading the latest forecast…</p>}>
           <Guide />
         </Suspense>
-        <p className="cap" style={{ marginTop: 20 }}>
+        <p className="cap" style={{ marginTop: 20, maxWidth: "none" }}>
           General running advice, not official race guidance. Check the race-week forecast and official race
           communications for bag, gear check and weather rules.
         </p>
