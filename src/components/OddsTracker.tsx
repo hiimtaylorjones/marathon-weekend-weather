@@ -261,17 +261,6 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
         </section>
 
         <section className={ui.sec}>
-          <h3>What changed, and when</h3>
-          <ul className={s.log}>
-            {changes.map((c) => (
-              <li key={c.date}>
-                <b>{label(c.date)}</b> {c.text}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className={ui.sec}>
           <h3>Which outlooks are worth watching</h3>
           <p>
             NOAA&apos;s Climate Prediction Center gives the chance that a stretch runs warmer or colder, and wetter or
@@ -356,6 +345,17 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
               launch, were rebuilt from the outlooks NOAA had issued by each morning.
             </p>
           )}
+        </section>
+
+        <section className={ui.sec}>
+          <h3>Tracking methodology changelog</h3>
+          <ul className={s.log}>
+            {changes.map((c) => (
+              <li key={c.date}>
+                <b>{label(c.date)}</b> {c.text}
+              </li>
+            ))}
+          </ul>
         </section>
       </SidePanel>
     </div>
