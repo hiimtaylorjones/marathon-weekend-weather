@@ -7,7 +7,7 @@ const TABS = [
   { href: "/", title: "Potential scenarios", sub: "Trying to predict race week conditions for this year" },
   { href: "/season", title: "Current El Niño season", sub: "How this winter’s El Niño is showing up in Orlando so far" },
   { href: "/history", title: "Past race weekends", sub: "Every Marathon Weekend since 1994, day by day and hour by hour" },
-  { href: "/gear", title: "Weather and your race", sub: "Faster or slower, what race morning feels like, and how to layer" },
+  { href: "/gear", title: "Potential Race Impacts", sub: "Faster or slower, what race morning feels like, and how to layer" },
 ] as const;
 
 export function Sidebar() {
