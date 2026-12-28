@@ -143,6 +143,16 @@ export function LookalikeFinder({ initial }: Props) {
             </div>
           ))}
         </div>
+        <div className="btns" style={{ margin: "0 0 14px", justifyContent: "flex-end" }}>
+          {initial && (
+            <button className="btn" type="button" onClick={() => setFields(toFields(initial))}>
+              Back to forecast
+            </button>
+          )}
+          <button className="btn" type="button" onClick={() => setFields(EMPTY)}>
+            Clear
+          </button>
+        </div>
         <div className="btns presets">
           {PRESETS.map((p) => (
             <button
@@ -156,16 +166,6 @@ export function LookalikeFinder({ initial }: Props) {
               {p.scenario.name}
             </button>
           ))}
-        </div>
-        <div className="btns" style={{ marginTop: 12, justifyContent: "center" }}>
-          {initial && (
-            <button className="btn" type="button" onClick={() => setFields(toFields(initial))}>
-              Back to forecast
-            </button>
-          )}
-          <button className="btn" type="button" onClick={() => setFields(EMPTY)}>
-            Clear
-          </button>
         </div>
         <p className="cap" style={{ marginTop: 14 }}>
           Closest match first. Each box is that day&apos;s low/high. <RainDrop /> marks a rainy day.
