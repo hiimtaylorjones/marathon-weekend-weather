@@ -1,4 +1,4 @@
-/** Checks for the Current El Niño season tab: its summary text and the shape of its daily data file. */
+/** Checks for the Current El Niño Season tab: its summary text and the shape of its daily data file. */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
