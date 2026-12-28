@@ -59,7 +59,7 @@ async function LiveSections() {
           </p>
           <div className="key" style={{ margin: "0 0 14px", alignItems: "center" }}>
             <span>
-              <span className="yr s">2024</span>A strong El Niño winter, like the one forecast for 2027
+              <span className="yr s">2024</span>A strong El Niño winter
             </span>
             <span>
               <span className="yr">2023</span>Other race years
