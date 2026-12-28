@@ -41,6 +41,8 @@ export interface Scenario {
   name: string;
   /** Wording for the current prediction headline, when it differs from the name. */
   headline?: string;
+  /** Wording that completes "The current odds are predicting ...". */
+  phrase: string;
   short: string;
   color: string;
   blurb: string;

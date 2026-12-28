@@ -175,3 +175,26 @@ export function oddsChanges(history: OddsSnapshot[]): OddsChange[] {
   });
   return out;
 }
+
+/** The last saved reading from at least `days` days before `date`. */
+function readingBefore(history: OddsSnapshot[], date: string, days: number): OddsSnapshot | undefined {
+  const cutoff = new Date(Date.parse(date) - days * 86_400_000).toISOString().slice(0, 10);
+  return history.findLast((s) => s.date <= cutoff);
+}
+
+/** Two short sentences for the top of the page: what the odds favor today, and how that moved over the past week. */
+export function oddsSummary(history: OddsSnapshot[]): string {
+  const now = history.at(-1)!;
+  const key = leaderOf(now);
+  const tied = SCENARIOS.filter((s) => now.odds[s.key] === now.odds[key]);
+  if (tied.length > 1) {
+    return `The current odds are split evenly between ${tied.map((s) => s.phrase).join(" and ")}, at ${pctText(now.odds[key])} each.`;
+  }
+  const opening = `The current odds are predicting ${tied[0].phrase}.`;
+  const before = readingBefore(history, now.date, 7);
+  if (!before) return opening;
+  const change = Math.round((now.odds[key] - before.odds[key]) * 100);
+  // A move of a point or two is too small to call a trend.
+  if (Math.abs(change) < 3) return `${opening} That chance has held steady over the past week, at ${pctText(now.odds[key])}.`;
+  return `${opening} That has become ${change > 0 ? "more" : "less"} likely over the past week, ${change > 0 ? "up" : "down"} from ${pctText(before.odds[key])} to ${pctText(now.odds[key])}.`;
+}

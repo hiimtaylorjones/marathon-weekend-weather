@@ -53,6 +53,15 @@ export function SiteInfo() {
           <h3>How the numbers work</h3>
           <ul className={ui.list}>
             <li>
+              The big number on each scenario card is today’s chance. It updates every morning from the latest NOAA
+              outlook, then from the National Weather Service forecast once that covers all four race days.
+            </li>
+            <li>
+              The smaller numbers on the cards show how often that weather has happened before: across all race
+              weekends, in strong El Niño race years, and in every strong El Niño January since 1950. Temperatures are
+              the typical morning low and afternoon high (°F).
+            </li>
+            <li>
               A race weekend is the Thursday to Sunday ending on each year’s marathon date, back to the first race in
               1994.
             </li>
