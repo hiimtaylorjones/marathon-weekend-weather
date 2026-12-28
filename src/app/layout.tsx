@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="band top">
           <SiteInfo />
           <div className="wrap">
-            <h1>How will Marathon Weekend 2027 feel?</h1>
+            <h1>How will Marathon Weekend 2027 actually feel?</h1>
             <p className="lede">
               This year, Disney Marathon Weekend will be experienced through one of the strongest El Niño weather
               patterns on record. Can we look to the past to accurately predict race week conditions?
