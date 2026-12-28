@@ -3,7 +3,7 @@ import { ElNinoExplainer } from "@/components/ElNinoExplainer";
 import { LookalikeFinder } from "@/components/LookalikeFinder";
 import { OddsTracker } from "@/components/OddsTracker";
 import { ScenarioBoards } from "@/components/ScenarioBoards";
-import { CLIMATE, RACE_ERA_LABEL, RACE_WEEKENDS, SCENARIOS, TARGET } from "@/lib/data";
+import { CLIMATE, RACE_WEEKENDS, SCENARIOS, TARGET } from "@/lib/data";
 import { getRaceForecast } from "@/lib/forecast";
 import { basisLabel, currentOdds, leaderOf, type OddsSnapshot } from "@/lib/oddsHistory";
 import { forecastToInput, isStrong, patternOf } from "@/lib/scenarios";
@@ -46,9 +46,9 @@ async function LiveSections() {
     <>
       <section className="band" id="scenarios">
         <div className="wrap">
-          <span className="era race">{RACE_ERA_LABEL}</span>
+          <span className="era race" style={{ textTransform: "uppercase" }}>Current prediction</span>
           <h2 style={{ textTransform: "uppercase" }}>
-            Current prediction: {tied.map((s) => s.headline ?? s.name).join(" or ")}
+            {tied.map((s) => s.headline ?? s.name).join(" or ")}
           </h2>
           <p className="cap" style={{ maxWidth: "none" }}>
             The big number on each card is today&apos;s chance, updated every morning and based on {basisLabel(now)}.{" "}
