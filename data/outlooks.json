@@ -4,6 +4,8 @@
   "2027-01-10"
  ],
  "checkedFiles": [
+  "814temp_20261227.zip",
+  "814temp_20261228.zip",
   "monthupd_temp_202608.zip",
   "monthupd_temp_202609.zip",
   "monthupd_temp_202610.zip",
@@ -72,6 +74,32 @@
    "product": "week34",
    "issued": "2026-12-18",
    "valid": "2027-01-02 to 2027-01-15",
+   "temp": {
+    "cat": "EC",
+    "prob": 33
+   },
+   "prcp": {
+    "cat": "Above",
+    "prob": 50
+   }
+  },
+  {
+   "product": "8-14",
+   "issued": "2026-12-27",
+   "valid": "2027-01-04 to 2027-01-10",
+   "temp": {
+    "cat": "Above",
+    "prob": 40
+   },
+   "prcp": {
+    "cat": "Above",
+    "prob": 60
+   }
+  },
+  {
+   "product": "8-14",
+   "issued": "2026-12-28",
+   "valid": "2027-01-05 to 2027-01-11",
    "temp": {
     "cat": "EC",
     "prob": 33
