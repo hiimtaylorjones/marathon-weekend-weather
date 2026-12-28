@@ -99,8 +99,8 @@ export function LookalikeFinder({ initial }: Props) {
         <h2>Which past race week will 2027 be most like?</h2>
         <p>
           {initial
-            ? "The boxes start with the latest National Weather Service forecast for race week. Pick a scenario or change any value to see how the matches move."
-            : "With no forecast yet, the closest matches are the race years with the strongest El Niño. Once the forecast reaches race week (from about December 31), these boxes fill in by themselves. Until then, pick a scenario or type your own guesses."}
+            ? "Filled in from the latest forecast. Pick a scenario or change any value."
+            : "Pick a scenario or enter your own temperatures."}
         </p>
         <div className="inrow">
           {RACE_DAYS.map((d, i) => (
