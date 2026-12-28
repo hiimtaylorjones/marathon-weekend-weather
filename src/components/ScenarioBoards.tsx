@@ -82,12 +82,14 @@ export function ScenarioBoards({ odds, climateShare, forecastHourly }: Props) {
             )}
             <p style={{ margin: 0 }}>{s.blurb}</p>
             <div className="like">
-              <b>Similar to:</b>{" "}
-              {[...sum.years].reverse().map((w) => (
-                <span key={w.y} className={`yr${isStrong(w.oni) ? " s" : ""}`}>
-                  {w.y}
-                </span>
-              ))}
+              <b>Similar to:</b>
+              <div>
+                {[...sum.years].reverse().map((w) => (
+                  <span key={w.y} className={`yr${isStrong(w.oni) ? " s" : ""}`}>
+                    {w.y}
+                  </span>
+                ))}
+              </div>
             </div>
           </article>
         );
