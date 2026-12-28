@@ -32,6 +32,9 @@
 }
 .badge {
   flex: none;
+  /* Wide enough for "Background", so stacked cards line up. */
+  min-width: 132px;
+  text-align: center;
   font-family: var(--font-cond), sans-serif;
   font-size: 13px;
   text-transform: uppercase;
