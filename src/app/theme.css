@@ -40,6 +40,8 @@
 :root .tile.s{box-shadow:4px 4px 0 #e5581c}
 :root .btn,:root .inrow input[type=number]{border:2px solid var(--ink);border-radius:4px}
 :root .btn{box-shadow:3px 3px 0 var(--ink);background:#fbf4e3;font-weight:600}
+:root .btn.preset{border-left:10px solid var(--c)}
+:root .btn.preset[aria-pressed=true]{background:var(--c);border-color:var(--ink);color:#fbf4e3}
 :root .rank li{border-bottom:2px dashed rgba(29,43,45,.35)}
 :root .foot{background:#1d2b2d;color:#d9cfb6;border-top:0}
 :root .foot p{color:#d9cfb6}
