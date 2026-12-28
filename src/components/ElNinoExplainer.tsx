@@ -1,7 +1,7 @@
 import { RACE_WEEKENDS, SCENARIOS, THRESHOLDS } from "@/lib/data";
 import { ensoComparison, latestOni, type EnsoPoint } from "@/lib/enso";
-import { oniText } from "@/lib/format";
-import { SCENARIO_BY_KEY, pct } from "@/lib/scenarios";
+import { pacificF, pacificText } from "@/lib/format";
+import { elNinoLabel, SCENARIO_BY_KEY, pct } from "@/lib/scenarios";
 import { SidePanel } from "./SidePanel";
 import ui from "./SidePanel.module.css";
 import s from "./ElNinoExplainer.module.css";
@@ -62,7 +62,7 @@ function stack(points: EnsoPoint[]) {
 
 function OniStrip({ points, now }: { points: EnsoPoint[]; now: { label: string; value: number } | null }) {
   const dots = stack(points);
-  const ticks = [-2, -1, 0, 1, 2, 3];
+  const ticks = [-3, -2, -1, 0, 1, 2, 3, 4, 5]; // °F from normal
   const axisY = H - PAD.b;
   const nowX = now ? x(Math.min(now.value, MAX)) : null;
   return (
@@ -70,13 +70,13 @@ function OniStrip({ points, now }: { points: EnsoPoint[]; now: { label: string; 
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="oni-strip-title oni-strip-desc" className={s.svg}>
         <title id="oni-strip-title">El Niño strength of every Marathon Weekend winter since 1994</title>
         <desc id="oni-strip-desc">
-          Each dot is one race weekend placed by its December to February Oceanic Niño Index and colored by its weather
+          Each dot is one race weekend placed by how much warmer or cooler than normal the central Pacific ran from December to February, and colored by its weather
           pattern.{" "}
           {points
             .filter((p) => p.oni >= THRESHOLDS.strongOni)
-            .map((p) => `${p.y}: El Niño index ${oniText(p.oni)}, ${SCENARIO_BY_KEY[p.pattern].short}.`)
+            .map((p) => `${p.y}: ${pacificText(p.oni)}, ${SCENARIO_BY_KEY[p.pattern].short}.`)
             .join(" ")}
-          {now ? ` This winter so far: ${now.value.toFixed(2)}.` : ""}
+          {now ? ` This winter so far: ${pacificText(now.value)}.` : ""}
         </desc>
         <rect
           x={x(THRESHOLDS.strongOni)}
@@ -94,15 +94,15 @@ function OniStrip({ points, now }: { points: EnsoPoint[]; now: { label: string; 
         <line x1={PAD.l} x2={W - PAD.r} y1={axisY} y2={axisY} className={s.axis} />
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={x(t)} x2={x(t)} y1={axisY} y2={axisY + 5} className={s.axis} />
-            <text x={x(t)} y={axisY + 24} textAnchor="middle" className={s.tick}>
-              {t > 0 ? `+${t}` : t}
+            <line x1={x(t / 1.8)} x2={x(t / 1.8)} y1={axisY} y2={axisY + 5} className={s.axis} />
+            <text x={x(t / 1.8)} y={axisY + 24} textAnchor="middle" className={s.tick}>
+              {t > 0 ? `+${t}°` : `${t}°`}
             </text>
           </g>
         ))}
         {dots.map(({ p, cx, cy }) => (
           <circle key={p.y} cx={cx} cy={cy} r={R} fill={SCENARIO_BY_KEY[p.pattern].color} className={s.dot}>
-            <title>{`${p.y}: El Niño index ${oniText(p.oni)}, ${SCENARIO_BY_KEY[p.pattern].name}`}</title>
+            <title>{`${p.y}: ${elNinoLabel(p.oni)}, ${SCENARIO_BY_KEY[p.pattern].name}`}</title>
           </circle>
         ))}
         {dots
@@ -116,8 +116,7 @@ function OniStrip({ points, now }: { points: EnsoPoint[]; now: { label: string; 
           <g>
             <line x1={nowX} x2={nowX} y1={PAD.t - 12} y2={axisY} className={s.now} />
             <text x={nowX - 6} y={PAD.t - 16} textAnchor="end" className={s.nowLabel}>
-              2027 so far {now.value > 0 ? "+" : ""}
-              {now.value.toFixed(2)}
+              2027 so far: {pacificText(now.value)}
             </text>
           </g>
         )}
@@ -129,7 +128,7 @@ function OniStrip({ points, now }: { points: EnsoPoint[]; now: { label: string; 
             {sc.short}
           </span>
         ))}
-        <span className={s.axisNote}>Axis: December to February El Niño index, °C</span>
+        <span className={s.axisNote}>How far the central Pacific ran from normal, December to February (°F)</span>
       </figcaption>
     </figure>
   );
@@ -156,7 +155,7 @@ export function ElNinoExplainer() {
               <b>What is El Niño, and why is 2027 a strange year to predict?</b>
               <span>
                 Only {strong.n} of {RACE_WEEKENDS.length} Marathon Weekends ran in a strong El Niño.
-                {now ? ` This winter’s reading is +${now.value.toFixed(1)}.` : ""}
+                {now ? ` Right now the central Pacific is running ${pacificText(now.value)}.` : ""}
               </span>
             </span>
             <span className={ui.arrow} aria-hidden>
@@ -182,11 +181,11 @@ export function ElNinoExplainer() {
             thunderstorms form, which bends the jet streams over North America for a whole winter.
           </p>
           <p>
-            Forecasters measure it with the Oceanic Niño Index (ONI): how far a three-month average of sea temperature in
-            the central Pacific sits above normal, in °C. This site calls it the El Niño index. +0.5 is the start of El Niño, +1.5 is strong and +2.0 is very
+            Forecasters measure its strength by how much warmer than normal the central Pacific runs over three months. At{" "}
+            {pacificF(0.5)} warmer, it counts as El Niño. At {pacificF(1.5)} it is strong, and at {pacificF(2)} it is very
             strong. “Super El Niño” is not an official category; it is the nickname for the very strong events, like
-            1982-83, 1997-98 and 2015-16. This site calls a winter strong at a December to February index of{" "}
-            {THRESHOLDS.strongOni} or more, slightly below the usual +1.5, so that 2010 (at +1.47) counts.
+            1982-83, 1997-98 and 2015-16. This site calls a winter strong at {pacificF(THRESHOLDS.strongOni)} or more from
+            December to February, slightly below the usual cutoff, so that 2010 counts.
           </p>
         </section>
 
@@ -222,9 +221,9 @@ export function ElNinoExplainer() {
           <p>
             {now ? (
               <>
-                The latest El Niño index ({now.label}) is <b>+{now.value.toFixed(2)}</b>.{" "}
+                In the latest reading ({now.label}), the central Pacific ran <b>{pacificText(now.value)}</b>.{" "}
                 {aboveAll && top
-                  ? `That is already above every winter the race has run in; the strongest was ${top.y} at +${top.oni.toFixed(2)}.`
+                  ? `That is already above every winter the race has run in; the strongest was ${top.y}, at ${pacificF(top.oni)}.`
                   : ""}{" "}
               </>
             ) : null}
@@ -240,7 +239,7 @@ export function ElNinoExplainer() {
             {strongYears
               .slice()
               .sort((a, b) => a.y - b.y)
-              .map((w) => `${w.y} (+${w.oni.toFixed(2)})`)
+              .map((w) => w.y)
               .join(", ")}
             . That is too few to build odds on, so the odds draw on all {RACE_WEEKENDS.length} race weekends.
           </p>
@@ -272,8 +271,8 @@ export function ElNinoExplainer() {
           {strongestAllRain && weakestStrong && (
             <p>
               Intensity may matter too. The three strongest winters ({strongestThree.map((w) => w.y).join(", ")}, all
-              +1.8 or higher) were all mild, rainy-front weekends. The only cold one, {weakestStrong.y}, was barely
-              strong at +{weakestStrong.oni.toFixed(2)}, and an Arctic outbreak gave it the coldest starts in race
+              more than 3°F above normal) were all mild, rainy-front weekends. The only cold one, {weakestStrong.y}, only just
+              counted as strong, and an Arctic outbreak gave it the coldest starts in race
               history. That hints that a stronger El Niño makes a wet, mild week more likely, but it is three
               weekends, not proof.
             </p>

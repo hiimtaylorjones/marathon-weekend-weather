@@ -488,7 +488,7 @@ describe("oddsChanges", () => {
   });
   it("notes a new El Niño reading", () => {
     const c = oddsChanges([base("2027-01-01", EL), base("2027-01-02", EL, { oni: { season: "OND", year: 2026, value: 2.9 } })]);
-    assert.match(c[1].text, /New El Niño reading: \+2\.9 \(was \+2\.7\)/);
+    assert.match(c[1].text, /New El Niño reading: the central Pacific is running 5\.2°F warmer than normal \(was 4\.9°F\)\./);
   });
 });
 

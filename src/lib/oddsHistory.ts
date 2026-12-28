@@ -1,6 +1,7 @@
 import historyFile from "../../data/odds-history.json";
 import oniFile from "../../data/oni-latest.json";
 import { RACE_WEEKENDS, SCENARIOS, TARGET } from "./data";
+import { pacificF, pacificText } from "./format";
 import { outlookFor, outlookOdds, OUTLOOKS, PRODUCT_INFO, chanceText, type Outlook } from "./outlooks";
 import { forecastToInput, isStrong, patternOf, rankLookalikes, type LikelyScenario } from "./scenarios";
 import type { Forecast, ForecastDay, RaceWeekend, ScenarioKey } from "./types";
@@ -156,7 +157,7 @@ export function oddsChanges(history: OddsSnapshot[]): OddsChange[] {
     }
     const notes: string[] = [];
     if (s.oni.season !== prev.oni.season || s.oni.year !== prev.oni.year || s.oni.value !== prev.oni.value) {
-      notes.push(`New El Niño reading: +${s.oni.value.toFixed(1)} (was +${prev.oni.value.toFixed(1)}).`);
+      notes.push(`New El Niño reading: the central Pacific is running ${pacificText(s.oni.value)} (was ${pacificF(prev.oni.value)}).`);
     }
     if (s.basis !== prev.basis || (s.basis === "outlook" && !sameOutlook(s.outlook, prev.outlook))) {
       notes.push(s.basis === "outlook" && prev.basis === "outlook" ? `New outlook. ${basisNote(s)}` : basisNote(s));

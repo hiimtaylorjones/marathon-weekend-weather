@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
-import { oniText } from "@/lib/format";
 import { RACE_DAYS, RACE_ERA_LABEL, RACE_WEEKENDS, TARGET } from "@/lib/data";
 import {
+  elNinoLabel,
   isWet,
   marathonDay,
   patternOf,
@@ -182,7 +182,7 @@ export function LookalikeFinder({ initial }: Props) {
             ? `Matched on a typical "${picked.scenario.name}" weekend`
             : given
             ? `Matched on the ${given} day${given > 1 ? "s" : ""} entered`
-            : `Matched on El Niño strength only (this winter's index is forecast to be near +${TARGET.expectedOni.toFixed(1)})`}
+            : `Matched on El Niño strength only (this winter's is forecast to be very strong)`}
           , across {RACE_WEEKENDS.length} race weekends.
         </div>
         <ol className="rank" ref={listRef} style={{ position: "relative" }}>
@@ -203,7 +203,7 @@ export function LookalikeFinder({ initial }: Props) {
                   {p.short}
                 </span>
                 <div className="sub">
-                  Race weekend, marathon {marathonDay(w)} · El Niño index {oniText(w.oni)}
+                  Marathon {marathonDay(w)} · {elNinoLabel(w.oni)}
                   {given ? ` · match score ${score.toFixed(1)} (lower is closer)` : ""}
                   {w.note ? ` · ${w.note}` : ""}
                 </div>

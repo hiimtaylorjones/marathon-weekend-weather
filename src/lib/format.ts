@@ -4,8 +4,12 @@ export function hourLabel(h: number): string {
   return h > 12 ? `${h - 12} PM` : `${h} AM`;
 }
 
-/** El Niño index with its sign, e.g. "+2.22" or "-0.76". */
-export const oniText = (oni: number) => `${oni > 0 ? "+" : ""}${oni.toFixed(2)}`;
+/**
+ * El Niño strength (ONI, °C) as how far the central Pacific runs from normal in °F, e.g. "4.9°F warmer than normal".
+ * A difference converts at 1.8 °F per °C, with no 32-degree offset.
+ */
+export const pacificF = (oni: number) => `${Math.abs(oni * 1.8).toFixed(1)}°F`;
+export const pacificText = (oni: number) => `${pacificF(oni)} ${oni < 0 ? "cooler" : "warmer"} than normal`;
 
 /** "2027-01-07" -> 7 */
 export const dayOfMonth = (iso: string) => Number(iso.slice(8, 10));
