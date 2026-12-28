@@ -39,6 +39,8 @@ export type ScenarioKey = "rain" | "front" | "cold" | "dry";
 export interface Scenario {
   key: ScenarioKey;
   name: string;
+  /** Wording for the "Current prediction" headline, when it differs from the name. */
+  headline?: string;
   short: string;
   color: string;
   blurb: string;

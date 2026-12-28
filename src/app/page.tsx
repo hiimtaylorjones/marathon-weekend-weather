@@ -42,18 +42,13 @@ async function LiveSections() {
   const now = currentOdds(forecast);
   const lead = SCENARIOS.find((s) => s.key === leaderOf(now))!;
   const tied = SCENARIOS.filter((s) => now.odds[s.key] === now.odds[lead.key]);
-  // A lead of 5 points or less is too small to call clear.
-  const close = SCENARIOS.some((s) => s.key !== lead.key && now.odds[lead.key] - now.odds[s.key] < 0.055);
   return (
     <>
       <section className="band" id="scenarios">
         <div className="wrap">
-          <ElNinoExplainer />
           <span className="era race">{RACE_ERA_LABEL}</span>
-          <h2>
-            {tied.length > 1
-              ? `Right now it's close: ${tied.map((s) => s.name.toLowerCase()).join(" or ").replace(/ or (?=.* or )/g, ", ")}, at ${Math.round(now.odds[lead.key] * 100)}% each`
-              : `Most likely right now${close ? ", but only just" : ""}: ${lead.name.toLowerCase()} (${Math.round(now.odds[lead.key] * 100)}%)`}
+          <h2 style={{ textTransform: "uppercase" }}>
+            Current prediction: {tied.map((s) => s.headline ?? s.name).join(" or ")}
           </h2>
           <p className="cap" style={{ maxWidth: "none" }}>
             The big number on each card is today&apos;s chance, updated every morning and based on {basisLabel(now)}.{" "}
@@ -70,8 +65,11 @@ async function LiveSections() {
               <span className="yr">2023</span>Other race years
             </span>
           </div>
-          <OddsTracker today={now} forecast={forecast} />
           <ScenarioBoards odds={now.odds} climateShare={climateShare} forecastHourly={hourly} />
+          <div style={{ marginTop: 28 }}>
+            <ElNinoExplainer />
+            <OddsTracker today={now} forecast={forecast} />
+          </div>
         </div>
       </section>
       <section className="band match" id="lookalike" style={{ background: "var(--panel)" }}>
