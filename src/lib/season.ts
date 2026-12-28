@@ -1,4 +1,4 @@
-/** Plain-language summary of the last 30 days in Orlando, for the Current El Niño season tab. */
+/** Plain-language summary of the last 30 days in Orlando, for the Current El Niño Season tab. */
 
 export interface Window30 {
   /** Average high and low, °F. */
