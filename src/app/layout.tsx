@@ -41,7 +41,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span>
                 <b>Marathon</b> Sun Jan 10
               </span>
-              <span>First starts 4:30 AM, EPCOT</span>
             </div>
           </div>
         </header>
