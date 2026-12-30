@@ -244,7 +244,7 @@ def main() -> None:
 def archive() -> None:
     """For each past race week since 2013, the last outlook of each kind that covered it before race week.
 
-    The site uses these to show how much each kind of outlook helped in past years (see outlookSkill in
+    The tests use these to check how much each kind of outlook helped in past years (see outlookSkill in
     src/lib/outlooks.ts). Seasonal: issued in November. Monthly: January outlook issued mid-December. The
     daily and weekly ones: the latest issue that covered all four race days.
     """

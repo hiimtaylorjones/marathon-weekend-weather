@@ -79,18 +79,9 @@
   font-weight: 700;
   fill: var(--ink);
 }
-.zone {
-  fill: var(--ink);
-  fill-opacity: 0.05;
-}
 .race {
   fill: var(--mustard);
   fill-opacity: 0.35;
-}
-.zoneLabel {
-  font-size: 11px;
-  font-weight: 600;
-  fill: var(--ink);
 }
 
 .log {

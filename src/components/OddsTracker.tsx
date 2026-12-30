@@ -1,6 +1,6 @@
 import { RACE_WEEKENDS, SCENARIOS, TARGET } from "@/lib/data";
 import { basisLabel, historyWithToday, leaderOf, oddsChanges, outlookText, type OddsSnapshot } from "@/lib/oddsHistory";
-import { outlookSkill, PRODUCT_INFO } from "@/lib/outlooks";
+import { PRODUCT_INFO } from "@/lib/outlooks";
 import { summarizeScenarios } from "@/lib/scenarios";
 import type { Forecast } from "@/lib/types";
 import { RaceForecast, RaceForecastGlance } from "./RaceForecast";
@@ -8,8 +8,6 @@ import { SidePanel } from "./SidePanel";
 import ui from "./SidePanel.module.css";
 import s from "./OddsTracker.module.css";
 
-/** NOAA's 8-14 day outlook, the first with a track record for race week, covers all four race days from about here. */
-const PROVEN_FROM = "2026-12-27";
 const RACE_START = TARGET.dates[0];
 const RACE_END = TARGET.dates[3];
 
@@ -46,11 +44,10 @@ function OddsChart({ history }: { history: OddsSnapshot[] }) {
   const x = (day: number) => left + (day - first) * col;
   const y = (share: number) => top + plotH * (1 - share);
   const byDay = new Map(history.map((h) => [toDay(h.date), h]));
-  const reach = toDay(PROVEN_FROM);
   const raceStart = toDay(RACE_START);
-  // A date label each week, and on the forecast and race-week markers.
+  // A date label each week, and on the race-week marker.
   const ticks = Array.from({ length: n }, (_, i) => first + i).filter(
-    (d) => (d - first) % 7 === 0 && Math.abs(d - reach) > 2 && Math.abs(d - raceStart) > 2,
+    (d) => (d - first) % 7 === 0 && Math.abs(d - raceStart) > 2,
   );
 
   return (
@@ -59,12 +56,8 @@ function OddsChart({ history }: { history: OddsSnapshot[] }) {
         Each day&apos;s scenario odds from {label(history[0].date)} to today, stacked to 100%, with the days ahead to
         the marathon left empty. The table below lists the same numbers.
       </desc>
-      {/* Forecast window and race week */}
-      <rect x={x(reach)} y={top} width={x(last + 1) - x(reach)} height={plotH} className={s.zone} />
+      {/* Race week */}
       <rect x={x(raceStart)} y={top} width={x(last + 1) - x(raceStart)} height={plotH} className={s.race} />
-      <text x={x(reach) + 4} y={top - 8} className={s.zoneLabel}>
-        Outlooks with a track record
-      </text>
       {[0, 0.25, 0.5, 0.75, 1].map((g) => (
         <g key={g}>
           <line x1={left} x2={W - right} y1={y(g)} y2={y(g)} className={s.grid} />
@@ -120,9 +113,6 @@ function OddsChart({ history }: { history: OddsSnapshot[] }) {
           {label(fromDay(d))}
         </text>
       ))}
-      <text x={x(reach) + col / 2} y={H - bottom + 16} className={s.axis} textAnchor="middle">
-        {label(PROVEN_FROM)}
-      </text>
       <text x={x(raceStart) + (x(last + 1) - x(raceStart)) / 2} y={H - bottom + 16} className={s.axisBold} textAnchor="middle">
         Race week
       </text>
@@ -153,7 +143,6 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
   const changes = oddsChanges(history).reverse();
   const anyRebuilt = history.some((h) => h.rebuilt);
   const firstRecorded = history.find((h) => !h.rebuilt);
-  const nowSkill = outlookSkill().find((k) => k.product === now.outlook?.product);
 
   return (
     <div className={ui.slot}>
@@ -212,12 +201,6 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
             </>
           ) : (
             <>No outlook covers race week, so the odds come from the race weekends in strong El Niño winters.</>
-          )}
-          {nowSkill && (
-            <>
-              {" "}
-              This kind of outlook helped in {nowSkill.helped} of the last {nowSkill.races} race weeks checked.
-            </>
           )}
         </p>
 
