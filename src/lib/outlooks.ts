@@ -35,12 +35,12 @@ export const OUTLOOKS = (outlookFile as unknown as { outlooks: Outlook[] }).outl
 /** From the broadest outlook to the most detailed. A more detailed one replaces a broader one once issued. */
 export const PRODUCT_ORDER: OutlookProduct[] = ["seasonal", "monthly", "week34", "8-14", "6-10"];
 
-export const PRODUCT_INFO: Record<OutlookProduct, { name: string; when: string }> = {
-  seasonal: { name: "3-month winter outlook", when: "third Thursday of each month" },
-  monthly: { name: "January outlook", when: "mid-December, updated Dec 31" },
-  week34: { name: "3-to-4-week outlook", when: "Fridays, about 3 weeks ahead" },
-  "8-14": { name: "8-14 day outlook", when: "daily, from about Dec 27" },
-  "6-10": { name: "6-10 day outlook", when: "daily, from about Jan 1" },
+export const PRODUCT_INFO: Record<OutlookProduct, { name: string }> = {
+  seasonal: { name: "3-month winter outlook" },
+  monthly: { name: "January outlook" },
+  week34: { name: "3-to-4-week outlook" },
+  "8-14": { name: "8-14 day outlook" },
+  "6-10": { name: "6-10 day outlook" },
 };
 
 /** The most detailed outlook issued before `date` (NOAA posts in the afternoon; the site reads them the next morning). */

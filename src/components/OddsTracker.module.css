@@ -158,28 +158,6 @@
   border-left: 2px dashed var(--ink);
   border-radius: 0;
 }
-.skill {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13.5px;
-  margin: 4px 0 8px;
-}
-.skill th,
-.skill td {
-  text-align: left;
-  vertical-align: top;
-  padding: 6px 6px;
-  border-bottom: 1px solid rgba(29, 43, 45, 0.2);
-}
-.skill thead th {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--mut);
-}
-.skill tr[aria-current="true"] {
-  background: rgba(233, 178, 48, 0.3);
-}
 
 /* The race-week forecast: a one-line-per-day glance on the trigger card, and day cards in the panel. */
 .glance {

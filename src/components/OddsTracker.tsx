@@ -1,6 +1,6 @@
 import { RACE_WEEKENDS, SCENARIOS, TARGET } from "@/lib/data";
 import { basisLabel, historyWithToday, leaderOf, oddsChanges, outlookText, type OddsSnapshot } from "@/lib/oddsHistory";
-import { outlookSkill, PRODUCT_INFO, PRODUCT_ORDER, type OutlookProduct } from "@/lib/outlooks";
+import { outlookSkill, PRODUCT_INFO } from "@/lib/outlooks";
 import { summarizeScenarios } from "@/lib/scenarios";
 import type { Forecast } from "@/lib/types";
 import { RaceForecast, RaceForecastGlance } from "./RaceForecast";
@@ -153,9 +153,7 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
   const changes = oddsChanges(history).reverse();
   const anyRebuilt = history.some((h) => h.rebuilt);
   const firstRecorded = history.find((h) => !h.rebuilt);
-  const skill = outlookSkill();
-  const skillOf = (p: OutlookProduct) => skill.find((k) => k.product === p);
-  const nowSkill = now.outlook ? skillOf(now.outlook.product) : undefined;
+  const nowSkill = outlookSkill().find((k) => k.product === now.outlook?.product);
 
   return (
     <div className={ui.slot}>
@@ -257,57 +255,6 @@ export function OddsTracker({ today, forecast }: { today: OddsSnapshot; forecast
           <OddsChart history={history} />
           <p className={ui.fine}>
             Each column is one day; hover or tap it for the numbers. The empty columns are the days still to come.
-          </p>
-        </section>
-
-        <section className={ui.sec}>
-          <h3>Which outlooks are worth watching</h3>
-          <p>
-            NOAA&apos;s Climate Prediction Center gives the chance that a stretch runs warmer or colder, and wetter or
-            drier, than normal. Each new one replaces a broader one. To see how much each kind has helped, we took the
-            one NOAA issued before each past race week since 2013 and checked it against what happened. &ldquo;Helped&rdquo;
-            means it raised the odds of the weather that race week got; &ldquo;hurt&rdquo; means it lowered them.
-          </p>
-          <table className={s.skill}>
-            <thead>
-              <tr>
-                <th scope="col">Outlook</th>
-                <th scope="col">Covers race week</th>
-                <th scope="col">Past race weeks</th>
-              </tr>
-            </thead>
-            <tbody>
-              {PRODUCT_ORDER.map((p) => {
-                const k = skillOf(p);
-                return (
-                  <tr key={p} aria-current={now.outlook?.product === p ? "true" : undefined}>
-                    <th scope="row">{PRODUCT_INFO[p].name}</th>
-                    <td>{PRODUCT_INFO[p].when}</td>
-                    <td>
-                      {k ? (
-                        <>
-                          <b>
-                            Helped in {k.helped} of {k.races} years
-                          </b>
-                          , hurt in {k.hurt}{k.races < 8 ? " (too few years to tell)" : ""}
-                        </>
-                      ) : (
-                        "No past outlooks to check"
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-              <tr aria-current={now.basis === "forecast" ? "true" : undefined}>
-                <th scope="row">National Weather Service 7-day forecast</th>
-                <td>about Jan 3</td>
-                <td>Matched day by day to the most similar past race weekends</td>
-              </tr>
-            </tbody>
-          </table>
-          <p className={ui.fine}>
-            So the odds should move most from about {label(PROVEN_FROM)}, when the 8-14 day outlook reaches race week.
-            Outlooks speak to a week or more at a time, so they lean the odds but can&apos;t say which day it rains.
           </p>
         </section>
 
