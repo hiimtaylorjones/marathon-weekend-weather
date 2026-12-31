@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { RACE_DAYS, RACE_WEEKENDS, SCENARIOS } from "@/lib/data";
-import { hourlyFor, isStrong, pct, raceWindow, summarizeScenarios } from "@/lib/scenarios";
-import type { ScenarioKey } from "@/lib/types";
+import { clock } from "@/lib/format";
+import { hourlyFor, isStrong, pct, raceWindow, summarizeScenarios, type HourlySeries } from "@/lib/scenarios";
+import type { ForecastDay, ScenarioKey } from "@/lib/types";
 import { HourlyPanel } from "./HourlyPanel";
 
 interface Props {
@@ -12,11 +13,21 @@ interface Props {
   /** How many strong El Niño Januaries since 1950 had each pattern, out of climateTotal. */
   climateCounts: Record<ScenarioKey, number>;
   climateTotal: number;
-  /** Live forecast temperatures by race day (4 AM to 2 PM), when available. */
-  forecastHourly?: ((number | null)[] | null)[];
+  /** Live forecast by race day, when available. */
+  forecastDays?: (ForecastDay | null)[];
 }
 
-export function ScenarioBoards({ odds, climateCounts, climateTotal, forecastHourly }: Props) {
+/** What the lines are, and how much the starts really varied behind the typical one. */
+function typicalCaption(series: HourlySeries[], dayIndex: number): string {
+  const starts = series.map((x) => x.t[0]).filter((t): t is number => t != null);
+  const [from, to] = raceWindow(dayIndex, true).window;
+  const lo = Math.min(...starts);
+  const hi = Math.max(...starts);
+  const range = starts.length > 1 && lo !== hi ? ` Starts ranged from ${lo}° to ${hi}°.` : "";
+  return `Race hours, ${clock(from)} to ${clock(to)}. Typical of ${series.length} past race weekend${series.length === 1 ? "" : "s"} like this.${range}`;
+}
+
+export function ScenarioBoards({ odds, climateCounts, climateTotal, forecastDays }: Props) {
   const [open, setOpen] = useState<Partial<Record<ScenarioKey, number>>>({});
   const total = RACE_WEEKENDS.length;
   const strongTotal = RACE_WEEKENDS.filter((w) => isStrong(w.oni)).length;
@@ -76,16 +87,16 @@ export function ScenarioBoards({ odds, climateCounts, climateTotal, forecastHour
                 );
               })}
             </div>
-            <div className="tapnote">Tap a day to see it hour by hour, 4 AM to 3 PM.</div>
+            <div className="tapnote">Tap a day to see race hours, hour by hour.</div>
             {dayOpen != null && (
               <HourlyPanel
                 series={series}
                 dayIndex={dayOpen}
                 color={s.color}
-                forecast={forecastHourly?.[dayOpen] ?? null}
+                forecast={forecastDays?.[dayOpen] ?? null}
                 upcoming
                 title={`${RACE_DAYS[dayOpen].day} · ${RACE_DAYS[dayOpen].race}, hour by hour`}
-                caption={`${series.length} race weekends with this pattern: ${series.map((x) => x.y).join(", ")}. Thin lines are single years; the bold line is the typical year. ${raceWindow(dayOpen, true).windowNote}.`}
+                caption={typicalCaption(series, dayOpen)}
               />
             )}
             <p style={{ margin: 0 }}>{s.blurb}</p>

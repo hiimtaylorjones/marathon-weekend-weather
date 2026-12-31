@@ -4,6 +4,13 @@ export function hourLabel(h: number): string {
   return h > 12 ? `${h - 12} PM` : `${h} AM`;
 }
 
+/** Decimal local hours as a clock time: 4.5 -> "4:30 AM", 12.5 -> "12:30 PM". */
+export function clock(h: number): string {
+  const m = Math.round((h % 1) * 60);
+  const [hour, half] = hourLabel(Math.floor(h)).split(" ");
+  return `${hour}:${String(m).padStart(2, "0")} ${half}`;
+}
+
 /**
  * El Niño strength (ONI, °C) as how far the central Pacific runs from normal in °F, e.g. "4.9°F warmer than normal".
  * A difference converts at 1.8 °F per °C, with no 32-degree offset.

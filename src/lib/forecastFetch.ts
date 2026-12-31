@@ -39,8 +39,8 @@ export function buildForecastDays(periods: NwsPeriod[], hourly: NwsPeriod[], dat
     if (!night && !day) return [];
     const pops = [night, day].map((p) => p?.probabilityOfPrecipitation?.value).filter((v): v is number => v != null);
     const hours = hourly.filter((p) => localDate(p.startTime) === date);
-    const byHour = (h: number) => hours.find((p) => localHour(p.startTime) === h)?.temperature ?? null;
-    const series = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(byHour);
+    const byHour = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map((h) => hours.find((p) => localHour(p.startTime) === h));
+    const series = byHour.map((p) => p?.temperature ?? null);
     return [
       {
         date,
@@ -49,6 +49,9 @@ export function buildForecastDays(periods: NwsPeriod[], hourly: NwsPeriod[], dat
         pop: pops.length ? Math.max(...pops) : null,
         summary: [night?.shortForecast, day?.shortForecast].filter(Boolean).join(", then "),
         hourly: series.some((v) => v != null) ? series : null,
+        hourlySky: byHour.some(Boolean)
+          ? byHour.map((p) => (p ? { text: p.shortForecast, pop: p.probabilityOfPrecipitation?.value ?? null } : null))
+          : null,
       },
     ];
   });

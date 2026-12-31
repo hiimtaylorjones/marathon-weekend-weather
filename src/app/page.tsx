@@ -17,11 +17,7 @@ const climateCounts = Object.fromEntries(
 async function LiveSections() {
   const forecast = await getRaceForecast();
   const ok = forecast.status === "ok" && forecast.days.length > 0;
-  const hourly = ok
-    ? TARGET.dates.map(
-        (date) => forecast.days.find((d) => d.date === date)?.hourly ?? null,
-      )
-    : undefined;
+  const forecastDays = ok ? TARGET.dates.map((date) => forecast.days.find((d) => d.date === date) ?? null) : undefined;
   const input = ok
     ? forecastToInput(
         TARGET.dates.map(
@@ -52,7 +48,7 @@ async function LiveSections() {
               <span className="yr">2023</span>Other race years
             </span>
           </div>
-          <ScenarioBoards odds={now.odds} climateCounts={climateCounts} climateTotal={strongClimate.length} forecastHourly={hourly} />
+          <ScenarioBoards odds={now.odds} climateCounts={climateCounts} climateTotal={strongClimate.length} forecastDays={forecastDays} />
           <div style={{ marginTop: 28 }}>
             <ElNinoExplainer />
             <OddsTracker today={now} forecast={forecast} />
