@@ -3,7 +3,7 @@
 import { RACE_DAYS } from "@/lib/data";
 import { hourLabel } from "@/lib/format";
 import { raceHours, type HourlySeries } from "@/lib/scenarios";
-import { pastThunder, STORM_CHANGES, stormOutlook, type StormOutlook } from "@/lib/storms";
+import { pastThunder, STORM_CHANGES, stormOutlook, type StormRisk } from "@/lib/storms";
 import type { ForecastDay } from "@/lib/types";
 import { HourlyChart } from "./HourlyChart";
 
@@ -20,13 +20,11 @@ interface Props {
   date?: string;
 }
 
-function forecastLine({ risk, chance }: StormOutlook): string {
-  if (risk === "none") return "No thunder in the 2027 forecast during race hours.";
-  const odds = chance != null ? ` (up to ${chance}% chance)` : "";
-  return risk === "watch"
-    ? `Slight chance of storms in the 2027 forecast${odds}. Worth watching.`
-    : `Storms are in the 2027 forecast during race hours${odds}. The race could be changed.`;
-}
+const RISK_TEXT: Record<StormRisk, string> = {
+  low: "A race change looks unlikely.",
+  watch: "Worth watching.",
+  possible: "High enough that the race could be changed.",
+};
 
 /** Thunder in words, since what matters is whether it could change the race. */
 function StormNote({ series, dayIndex, forecast, upcoming, date }: Omit<Props, "color" | "title" | "caption">) {
@@ -45,7 +43,11 @@ function StormNote({ series, dayIndex, forecast, upcoming, date }: Omit<Props, "
   return (
     <div className={`storm ${outlook?.risk ?? ""}`}>
       <b>Could storms change the race?</b>
-      {outlook && <p>{forecastLine(outlook)}</p>}
+      {outlook && (
+        <p>
+          2027 forecast: {outlook.chance}% chance of thunder during race hours. {RISK_TEXT[outlook.risk]}
+        </p>
+      )}
       <p>
         Thunder during race hours: {past.years} of {past.of} past years like this. runDisney has decided the day before, from the
         forecast: it cancelled the 2017 half and shortened the 2024 half.

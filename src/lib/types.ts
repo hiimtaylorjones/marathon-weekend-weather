@@ -68,8 +68,8 @@ export interface ForecastDay {
   summary: string;
   /** Forecast temperature for hours 4-14, when the hourly forecast reaches this day. */
   hourly: (number | null)[] | null;
-  /** Forecast wording and chance of rain for hours 4-14, alongside `hourly`. */
-  hourlySky?: ({ text: string; pop: number | null } | null)[] | null;
+  /** Chance of thunder for hours 4-14, 0-100. Null for hours the forecast doesn't reach. */
+  thunder?: (number | null)[] | null;
 }
 
 export interface Forecast {

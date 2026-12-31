@@ -9,35 +9,37 @@ import { pastThunder, STORM_CHANGES, stormOutlook } from "../src/lib/storms";
 
 const HALF = 2;
 const DATE = "2027-01-09";
-/** A Saturday forecast from the raw hourly periods: dry except for the given hours. */
-const saturday = (special: Record<number, [string, number]> = {}, hours = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]) => {
-  const at = (h: number) => `${DATE}T${String(h).padStart(2, "0")}:00:00-05:00`;
-  const hourly = hours.map((h) => ({
-    startTime: at(h),
-    endTime: at(h + 1),
-    isDaytime: h >= 6,
+/** A Saturday forecast built from grid values, given as [UTC start, length, chance of thunder]. 5 AM Eastern is 10:00 UTC. */
+const saturday = (...grid: [string, string, number][]) => {
+  const night = {
+    startTime: "2027-01-08T18:00:00-05:00",
+    endTime: `${DATE}T06:00:00-05:00`,
+    isDaytime: false,
     temperature: 60,
-    probabilityOfPrecipitation: { value: special[h]?.[1] ?? 5 },
-    shortForecast: special[h]?.[0] ?? "Mostly Cloudy",
-  }));
-  const day = { ...hourly[0], startTime: at(6), endTime: at(18), isDaytime: true };
-  return buildForecastDays([day], hourly, [DATE])[0];
+    shortForecast: "Cloudy",
+  };
+  return buildForecastDays([night], [], [DATE], grid.map(([from, length, value]) => ({ validTime: `${from}:00:00+00:00/${length}`, value })))[0];
 };
 
 describe("storm outlook for the half (5:00 to 9:45 AM)", () => {
-  it("is clear with no thunder, even when rain is likely", () => {
-    assert.deepEqual(stormOutlook(saturday({ 7: ["Rain Showers Likely", 70] }), HALF), { risk: "none", chance: null });
-  });
-  it("says watch below 30% and possible from 30%", () => {
-    assert.deepEqual(stormOutlook(saturday({ 7: ["Slight Chance Showers And Thunderstorms", 20] }), HALF), { risk: "watch", chance: 20 });
-    assert.deepEqual(stormOutlook(saturday({ 7: ["Chance Showers And Thunderstorms", 30] }), HALF), { risk: "possible", chance: 30 });
+  it("sorts the chance of thunder into low, watch and possible", () => {
+    const risk = (v: number) => stormOutlook(saturday(["2027-01-09T00", "P1D", v]), HALF);
+    assert.deepEqual(risk(4), { risk: "low", chance: 4 });
+    assert.deepEqual(risk(5), { risk: "watch", chance: 5 });
+    assert.deepEqual(risk(9), { risk: "watch", chance: 9 });
+    assert.deepEqual(risk(10), { risk: "possible", chance: 10 });
   });
   it("counts the 9 AM hour but not storms after the race", () => {
-    assert.equal(stormOutlook(saturday({ 9: ["Showers And Thunderstorms", 80] }), HALF)?.risk, "possible");
-    assert.equal(stormOutlook(saturday({ 10: ["Showers And Thunderstorms", 80] }), HALF)?.risk, "none");
+    // 14:00 UTC is 9 AM, 15:00 UTC is 10 AM.
+    assert.equal(stormOutlook(saturday(["2027-01-09T06", "PT8H", 0], ["2027-01-09T14", "PT6H", 40]), HALF)?.chance, 40);
+    assert.equal(stormOutlook(saturday(["2027-01-09T06", "PT9H", 0], ["2027-01-09T15", "PT6H", 40]), HALF)?.chance, 0);
+  });
+  it("reads lengths in days and hours", () => {
+    assert.equal(stormOutlook(saturday(["2027-01-07T12", "P1DT23H", 7], ["2027-01-09T11", "PT12H", 3]), HALF)?.chance, 7);
   });
   it("gives no answer until every race hour is covered", () => {
-    assert.equal(stormOutlook(saturday({}, [4, 5, 6]), HALF), null);
+    assert.equal(stormOutlook(saturday(["2027-01-09T06", "PT6H", 20]), HALF), null);
+    assert.equal(stormOutlook(saturday(), HALF), null);
     assert.equal(stormOutlook(null, HALF), null);
   });
 });
