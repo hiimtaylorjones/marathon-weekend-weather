@@ -7,6 +7,7 @@
   "814temp_20261227.zip",
   "814temp_20261228.zip",
   "814temp_20261229.zip",
+  "814temp_20261230.zip",
   "monthupd_temp_202608.zip",
   "monthupd_temp_202609.zip",
   "monthupd_temp_202610.zip",
@@ -117,6 +118,19 @@
    "temp": {
     "cat": "Normal",
     "prob": 36
+   },
+   "prcp": {
+    "cat": "Above",
+    "prob": 60
+   }
+  },
+  {
+   "product": "8-14",
+   "issued": "2026-12-30",
+   "valid": "2027-01-07 to 2027-01-13",
+   "temp": {
+    "cat": "EC",
+    "prob": 33
    },
    "prcp": {
     "cat": "Above",
