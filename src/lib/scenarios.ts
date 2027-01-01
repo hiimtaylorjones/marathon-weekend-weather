@@ -117,32 +117,31 @@ export function windowEndIndex(dayIndex: number, upcoming = false): number {
   return Math.min(HOURS.length - 1, Math.round(end - HOURS[0] - OBS_OFFSET));
 }
 
-export interface HourlyReadout {
-  startTemp: number | null;
-  endTemp: number | null;
-  endHour: number;
-  yearsWithRain: number;
-  yearsWithThunder: number;
-  startDewPoint: number | null;
+/** One hour on the race-morning chart. */
+export interface RaceHour {
+  /** Clock hour the reading is shown at (readings land about 7 minutes before it). */
+  hour: number;
+  temp: number | null;
+  dewPoint: number | null;
+  /** Years with rain in the hour before, out of the years with readings. */
+  rainYears: number;
   years: number;
 }
 
-export function hourlyReadout(series: HourlySeries[], dayIndex: number, upcoming = false): HourlyReadout {
+/** Typical temperature, dew point and rain for each hour of the race window. */
+export function raceHours(series: HourlySeries[], dayIndex: number, upcoming = false): RaceHour[] {
   const end = windowEndIndex(dayIndex, upcoming);
   const typicalAt = (k: number, field: "t" | "d") => {
     const v = series.map((s) => s[field][k]).filter((x): x is number => x != null);
     return v.length ? Math.round(median(v)) : null;
   };
-  const inWindow = (s: HourlySeries) => s.f.slice(0, end + 1);
-  return {
-    startTemp: typicalAt(0, "t"),
-    endTemp: typicalAt(end, "t"),
-    endHour: HOURS[end] + 1,
-    yearsWithRain: series.filter((s) => /[rT]/.test(inWindow(s))).length,
-    yearsWithThunder: series.filter((s) => inWindow(s).includes("T")).length,
-    startDewPoint: typicalAt(0, "d"),
+  return HOURS.slice(0, end + 1).map((h, k) => ({
+    hour: h + 1,
+    temp: typicalAt(k, "t"),
+    dewPoint: typicalAt(k, "d"),
+    rainYears: series.filter((s) => /[rT]/.test(s.f[k] ?? "")).length,
     years: series.length,
-  };
+  }));
 }
 
 export interface Match {

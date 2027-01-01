@@ -2,47 +2,42 @@
 
 import { useEffect, useRef, useState } from "react";
 import { hourLabel } from "@/lib/format";
-import { HOURS, median, OBS_OFFSET, raceWindow, type HourlySeries } from "@/lib/scenarios";
+import type { RaceHour } from "@/lib/scenarios";
+import { DROP_PATH } from "./RainDrop";
 
 type Values = (number | null)[];
 
 interface Props {
-  series: HourlySeries[];
-  dayIndex: number;
+  hours: RaceHour[];
   color: string;
-  /** Optional live forecast temperatures for the same hours, drawn on top. */
+  /** Live forecast temperatures for the same hours, drawn on top. */
   forecast?: Values | null;
   label: string;
-  /** Use the coming race's window (2027) instead of the past one. */
-  upcoming?: boolean;
 }
 
-const HEIGHT = 250;
+const PLOT_TOP = 24;
+const PLOT_H = 130;
+const RAIN_H = 110;
 
-function path(values: Values, x: (h: number) => number, y: (v: number) => number, offset = OBS_OFFSET): string {
-  let d = "";
-  let on = false;
-  values.forEach((v, k) => {
-    if (v == null) {
-      on = false;
-      return;
-    }
-    d += `${on ? "L" : "M"}${x(HOURS[k] + offset).toFixed(1)},${y(v).toFixed(1)}`;
-    on = true;
-  });
-  return d;
+/** One hour in words. */
+function describe(h: RaceHour, forecast?: number | null): string {
+  const parts = [
+    h.temp != null ? `${h.temp}°` : "no temperature reading",
+    h.dewPoint != null ? `dew point ${h.dewPoint}°` : null,
+    h.years > 1 ? `rain in ${h.rainYears} of ${h.years} years` : h.rainYears ? "rain" : "no rain",
+    forecast != null ? `2027 forecast ${forecast}°` : null,
+  ];
+  return `${hourLabel(h.hour)}: ${parts.filter(Boolean).join(", ")}`;
 }
 
-function typical(series: HourlySeries[], field: "t" | "d"): Values {
-  return HOURS.map((_, k) => {
-    const v = series.map((s) => s[field][k]).filter((x): x is number => x != null);
-    return v.length ? median(v) : null;
-  });
-}
-
-export function HourlyChart({ series, dayIndex, color, forecast, label, upcoming = false }: Props) {
+/**
+ * Two graphs on one set of hours: temperature and dew point on top, rain chance below. Pointing at, tapping or
+ * arrowing to an hour marks it in both and spells it out underneath.
+ */
+export function HourlyChart({ hours, color, forecast, label }: Props) {
   const box = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(0);
+  const [W, setWidth] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
 
   useEffect(() => {
     const el = box.current;
@@ -52,96 +47,130 @@ export function HourlyChart({ series, dayIndex, color, forecast, label, upcoming
     return () => ro.disconnect();
   }, []);
 
-  const W = width;
-  const H = HEIGHT;
-  const ml = 34;
-  const mr = 24;
-  const mt = 10;
-  const mb = 44;
-  const x = (h: number) => ml + ((h - 4.5) / 10.5) * (W - ml - mr);
+  // Room on the left for the rain scale; every hour gets an equal column.
+  const left = 34;
+  const col = (W - left) / hours.length;
+  const x = (k: number) => left + (k + 0.5) * col;
+  const temps = hours.map((h) => h.temp);
+  const dews = hours.map((h) => h.dewPoint);
+  const all = [...temps, ...dews, ...(forecast ?? [])].filter((v): v is number => v != null);
+  // At least 20 degrees tall, so a steady morning looks steady.
+  const mid = all.length ? (Math.min(...all) + Math.max(...all)) / 2 : 60;
+  const half = Math.max(10, all.length ? (Math.max(...all) - Math.min(...all)) / 2 : 10);
+  const y = (v: number) => PLOT_TOP + ((mid + half - v) / (2 * half)) * PLOT_H;
+  const line = (values: Values) => {
+    let d = "";
+    let on = false;
+    values.forEach((v, k) => {
+      if (v != null) d += `${on ? "L" : "M"}${x(k).toFixed(1)},${y(v).toFixed(1)}`;
+      on = v != null;
+    });
+    return d;
+  };
 
-  const all = series
-    .flatMap((s) => [...s.t, ...s.d])
-    .concat(forecast ?? [])
-    .filter((v): v is number => v != null);
-  const lo = all.length ? Math.floor((Math.min(...all) - 3) / 10) * 10 : 30;
-  const hi = all.length ? Math.ceil((Math.max(...all) + 3) / 10) * 10 : 90;
-  const y = (v: number) => mt + ((hi - v) / (hi - lo)) * (H - mt - mb);
-
-  const [w0, w1] = raceWindow(dayIndex, upcoming).window;
-  const n = series.length;
-  const step = W < 420 ? 2 : 1;
-  const grid: number[] = [];
-  for (let v = lo; v <= hi; v += 10) grid.push(v);
-  const base = H - mb + 20;
+  const single = hours[0]?.years === 1;
+  const anyRain = hours.some((h) => h.rainYears > 0);
+  const rainTitle = PLOT_TOP + PLOT_H + 46;
+  const shares = hours.map((h) => (h.years ? h.rainYears / h.years : 0));
+  // A half-height scale unless some hour goes past 50%, so ordinary chances are easy to compare.
+  const top = Math.max(...shares) > 0.5 ? 1 : 0.5;
+  const plotTop = rainTitle + 24;
+  const base = anyRain ? plotTop + (single ? 22 : RAIN_H) : rainTitle;
+  const H = base + 26;
+  const last = hours.length - 1;
+  // On phones a long race has no room for AM and PM on every hour.
+  const tight = col < 46;
 
   return (
-    <div className="hfig" ref={box}>
+    <div
+      className="hfig"
+      ref={box}
+      style={{ minHeight: H }}
+      tabIndex={0}
+      role="group"
+      aria-label="Race hours. Use the left and right arrow keys to pick an hour."
+      onPointerLeave={(e) => e.pointerType === "mouse" && setPicked(null)}
+      onKeyDown={(e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        const step = e.key === "ArrowRight" ? 1 : -1;
+        setPicked((p) => (p == null ? (step > 0 ? 0 : last) : Math.min(last, Math.max(0, p + step))));
+      }}
+    >
       {W > 0 && (
-        <svg role="img" aria-label={label} viewBox={`0 0 ${W} ${H}`}>
-          <rect x={x(w0)} y={mt} width={x(w1) - x(w0)} height={H - mt - mb} fill={color} opacity={0.08} />
-          <text x={x(w0) + 4} y={mt + 12} style={{ fill: "var(--ink)" }}>
-            Race on course
-          </text>
-          {grid.map((v) => (
-            <g key={v}>
-              <line x1={ml} x2={W - mr} y1={y(v)} y2={y(v)} stroke="var(--line)" />
-              <text x={ml - 6} y={y(v) + 4} textAnchor="end">
+        <svg role="img" aria-label={label} viewBox={`0 0 ${W} ${H}`} height={H}>
+          {picked != null && (
+            <rect x={x(picked) - col / 2} y={0} width={col} height={H} rx={4} fill="var(--panel)" />
+          )}
+          <path d={line(dews)} fill="none" stroke="var(--mut)" strokeWidth={2} strokeDasharray="4 4" />
+          <path d={line(temps)} fill="none" stroke={color} strokeWidth={3.5} strokeLinejoin="round" />
+          {forecast && <path d={line(forecast)} fill="none" stroke="var(--ink)" strokeWidth={2.5} strokeDasharray="9 5" />}
+          {temps.map((v, k) =>
+            v != null ? (
+              <text key={k} x={x(k)} y={y(v) - 10} textAnchor="middle" style={{ fill: "var(--ink)", fontWeight: 600 }}>
                 {v}°
-              </text>
-            </g>
-          ))}
-          {HOURS.map((h, k) =>
-            k % step === 0 ? (
-              <text key={h} x={x(h + 1)} y={H - mb + 38} textAnchor="middle">
-                {hourLabel(h + 1).replace(" ", "")}
               </text>
             ) : null,
           )}
-          {HOURS.map((h, k) => {
-            const rain = series.filter((s) => s.f[k] !== ".").length;
-            const thunder = series.filter((s) => s.f[k] === "T").length;
-            if (!rain) return null;
-            const bh = Math.max(7, (rain / n) * 18);
-            return (
-              <rect
-                key={h}
-                x={x(h + OBS_OFFSET) - 7}
-                y={base - bh}
-                width={14}
-                height={bh}
-                rx={2}
-                fill={thunder ? "var(--front)" : "var(--rain)"}
-              />
-            );
-          })}
-          <line x1={ml} x2={W - mr} y1={base} y2={base} stroke="var(--line)" />
-          {n > 1 ? (
-            <>
-              {series.map((s) => (
-                <path key={s.y} d={path(s.t, x, y)} fill="none" stroke={color} strokeWidth={1.2} opacity={0.28} />
-              ))}
-              <path d={path(typical(series, "d"), x, y)} fill="none" stroke="var(--mut)" strokeWidth={2} strokeDasharray="4 4" />
-              <path d={path(typical(series, "t"), x, y)} fill="none" stroke={color} strokeWidth={3.5} />
-            </>
-          ) : n === 1 ? (
-            <>
-              <path d={path(series[0].d, x, y)} fill="none" stroke="var(--mut)" strokeWidth={2} strokeDasharray="4 4" />
-              <path d={path(series[0].t, x, y)} fill="none" stroke={color} strokeWidth={3.5} />
-              {series[0].t.map((v, k) =>
-                v != null && k % 2 === 1 ? (
-                  <text key={k} x={x(HOURS[k] + OBS_OFFSET)} y={y(v) - 9} textAnchor="middle" style={{ fill: "var(--ink)" }}>
-                    {v}°
-                  </text>
-                ) : null,
-              )}
-            </>
-          ) : null}
-          {forecast && (
-            <path d={path(forecast, x, y, 0)} fill="none" stroke="var(--coral)" strokeWidth={3} strokeDasharray="8 5" />
+          {[0, last].map((k) =>
+            dews[k] != null ? (
+              <text key={k} x={x(k)} y={y(dews[k]!) + 19} textAnchor="middle">
+                {dews[k]}°
+              </text>
+            ) : null,
           )}
+          <text x={0} y={rainTitle} style={{ fill: "var(--ink)", fontWeight: 600 }}>
+            {single ? (anyRain ? "Rain" : "No rain during race hours") : anyRain ? "Rain chance" : "Rain chance: none of these years had rain in race hours"}
+          </text>
+          {anyRain && !single &&
+            [0.5, 1].map((f) => (
+              <g key={f}>
+                <line x1={left} x2={W} y1={base - f * RAIN_H} y2={base - f * RAIN_H} stroke="var(--dim)" strokeDasharray="2 4" />
+                <text x={left - 6} y={base - f * RAIN_H + 4} textAnchor="end">
+                  {Math.round(f * top * 100)}%
+                </text>
+              </g>
+            ))}
+          {anyRain &&
+            hours.map((h, k) => {
+              if (single)
+                return h.rainYears ? (
+                  <path key={h.hour} d={DROP_PATH} transform={`translate(${x(k) - 7} ${base - 23}) scale(1.4)`} fill="var(--rain)" />
+                ) : null;
+              const bh = (shares[k] / top) * RAIN_H;
+              const bw = Math.min(56, col * 0.66);
+              return (
+                <g key={h.hour} opacity={picked == null || picked === k ? 1 : 0.55}>
+                  {bh > 0 && <rect x={x(k) - bw / 2} y={base - bh} width={bw} height={bh} rx={3} fill="var(--rain)" />}
+                  <text x={x(k)} y={base - bh - 6} textAnchor="middle" style={bh ? { fill: "var(--ink)", fontWeight: 600 } : undefined}>
+                    {Math.round(shares[k] * 100)}%
+                  </text>
+                </g>
+              );
+            })}
+          {anyRain && <line x1={left} x2={W} y1={base} y2={base} stroke="var(--mut)" />}
+          {hours.map((h, k) => (
+            <text key={h.hour} x={x(k)} y={H - 6} textAnchor="middle">
+              {tight && k !== 0 && k !== last && h.hour !== 12 ? h.hour % 12 : hourLabel(h.hour).replace(" ", "")}
+            </text>
+          ))}
+          {hours.map((h, k) => (
+            <rect
+              key={h.hour}
+              x={x(k) - col / 2}
+              y={0}
+              width={col}
+              height={H}
+              fill="transparent"
+              onPointerEnter={() => setPicked(k)}
+              onPointerDown={() => setPicked(k)}
+            />
+          ))}
         </svg>
       )}
+      <p className="hpick" aria-live="polite">
+        {picked != null && hours[picked] ? describe(hours[picked], forecast?.[picked]) : "Pick an hour to compare."}
+      </p>
     </div>
   );
 }

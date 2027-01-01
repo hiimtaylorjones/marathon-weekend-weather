@@ -71,7 +71,7 @@ function YearDetail({ w }: { w: RaceWeekend }) {
       <div className="tapnote" style={{ marginTop: 6 }}>
         Tap a day for its hour-by-hour readings.
       </div>
-      {day != null && hourly && <HourlyPanel series={[{ y: w.y, ...hourly }]} dayIndex={day} color={p.color} />}
+      {day != null && hourly && <HourlyPanel series={[{ y: w.y, ...hourly }]} dayIndex={day} color={p.color} date={w.dates[day]} />}
       {day != null && !hourly && <p className="cap">No hourly readings for this day.</p>}
       <div>
         {heatFlags(w).map((f) => (
