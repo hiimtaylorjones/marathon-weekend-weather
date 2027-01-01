@@ -4,6 +4,7 @@
   "2027-01-10"
  ],
  "checkedFiles": [
+  "610temp_20261231.zip",
   "814temp_20261227.zip",
   "814temp_20261228.zip",
   "814temp_20261229.zip",
@@ -12,6 +13,7 @@
   "monthupd_temp_202609.zip",
   "monthupd_temp_202610.zip",
   "monthupd_temp_202611.zip",
+  "monthupd_temp_202612.zip",
   "seastemp_202608.zip",
   "seastemp_202609.zip",
   "seastemp_202610.zip",
@@ -128,6 +130,32 @@
    "product": "8-14",
    "issued": "2026-12-30",
    "valid": "2027-01-07 to 2027-01-13",
+   "temp": {
+    "cat": "EC",
+    "prob": 33
+   },
+   "prcp": {
+    "cat": "Above",
+    "prob": 60
+   }
+  },
+  {
+   "product": "monthly",
+   "issued": "2026-12-31",
+   "valid": "Jan 2027",
+   "temp": {
+    "cat": "EC",
+    "prob": 33
+   },
+   "prcp": {
+    "cat": "Above",
+    "prob": 60
+   }
+  },
+  {
+   "product": "6-10",
+   "issued": "2026-12-31",
+   "valid": "2027-01-06 to 2027-01-10",
    "temp": {
     "cat": "EC",
     "prob": 33
